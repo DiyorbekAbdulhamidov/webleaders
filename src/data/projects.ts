@@ -40,30 +40,30 @@ export const staticProjects: Project[] = [
     year: 2026,
     featured: true
   },
-  // {
-  //   slug: 'biohill',
-  //   name: '',
-  //   category: {
-  //     UZ: 'Ta’lim LMS Platformasi',
-  //     RU: 'Образовательная LMS-платформа',
-  //     EN: 'Educational LMS Platform'
-  //   },
-  //   desc: {
-  //     UZ: 'Yuqori yuklamalarga chidamli, ta’lim jarayonlarini raqamlashtiruvchi kompleks ta’lim platformasi.',
-  //     RU: 'Устойчивая к высоким нагрузкам комплексная образовательная платформа, цифровизирующая учебный процесс.',
-  //     EN: 'Highly scalable educational LMS engineered to digitalize academic operations at scale.'
-  //   },
-  //   longDesc: {
-  //     UZ: 'Hilal Edu — Toshkentdagi professional turk tili markazi uchun yaratilgan zamonaviy ta’lim platformasi. Kurslar katalogi, onlayn ro‘yxatdan o‘tish, daraja testlari va SEO-optimallashtirilgan kontent arxitekturasi orqali markaz organik trafikni bir necha barobar oshirdi. Sayt Next.js asosida qurilgan bo‘lib, Google PageSpeed’da yuqori ball bilan ishlaydi.',
-  //     RU: 'Hilal Edu — современная образовательная платформа для профессионального центра турецкого языка в Ташкенте. Каталог курсов, онлайн-запись, тесты уровня и SEO-оптимизированная контентная архитектура позволили центру кратно увеличить органический трафик. Сайт построен на Next.js и показывает высокие баллы в Google PageSpeed.',
-  //     EN: 'Hilal Edu is a modern educational platform for a professional Turkish language center in Tashkent. A course catalog, online enrollment, level tests and SEO-optimized content architecture multiplied the center\'s organic traffic. Built with Next.js, it scores high on Google PageSpeed.'
-  //   },
-  //   tech: ['Next.js', 'SEO', 'Shadcn UI', 'Tailwind CSS'],
-  //   images: ['/projects/biohill.webp', '/projects/biohill2.webp', '/projects/biohill4.webp', '/projects/biohill4.webp', '/projects/biohill5.webp'],
-  //   url: 'https://biohill.uz',
-  //   year: 2026,
-  //   featured: true
-  // },
+  {
+    slug: 'biohill',
+    name: 'BioHill',
+    category: {
+      UZ: 'Mahsulot Sayti',
+      RU: 'Сайт продукта',
+      EN: 'Product Website'
+    },
+    desc: {
+      UZ: 'Bo‘g‘im va suyaklar uchun tabiiy qo‘shimcha brendining uch tilli sayti: tarkib, video hikoyalar va ariza formasi.',
+      RU: 'Сайт бренда натуральной добавки для суставов и костей на трёх языках: состав, видеоистории и форма заявки.',
+      EN: 'A three-language website for a natural joint and bone supplement brand, with ingredients, video stories and a request form.'
+    },
+    longDesc: {
+      UZ: 'BioHill bo‘g‘im va suyaklar uchun o‘simlik ekstraktlari asosidagi biologik faol qo‘shimcha ishlab chiqaradi. Saytda mahsulot tarkibi, kimlar uchun mo‘ljallangani, mijozlarning video hikoyalari va aloqa alohida sahifalarga ajratilgan. Ko‘rgan odam shu yerning o‘zida qo‘ng‘iroq qiladi, Telegram’ga yozadi yoki ariza qoldiradi. Sayt o‘zbek, rus va ingliz tillarida ishlaydi, har bir til Google uchun alohida manzilda. Dizayn qora va oltin rangda, tungi rejim ham bor.',
+      RU: 'BioHill выпускает биологически активную добавку для суставов и костей на основе растительных экстрактов. Состав, информация о том, кому подходит продукт, видеоистории клиентов и контакты разнесены по отдельным страницам. Посетитель может сразу позвонить, написать в Telegram или оставить заявку. Сайт работает на узбекском, русском и английском, у каждого языка свой адрес для Google. Дизайн в чёрном и золотом, есть ночной режим.',
+      EN: 'BioHill makes a plant-extract supplement for joints and bones. Ingredients, who it is for, customer video stories and contacts each have their own page. Visitors can call, write on Telegram or leave a request right there. The site runs in Uzbek, Russian and English, with a separate address for each language so Google can index them. The design is black and gold, with a night mode.'
+    },
+    tech: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Framer Motion'],
+    images: ['/projects/biohill.webp', '/projects/biohill2.webp', '/projects/biohill3.webp', '/projects/biohill4.webp', '/projects/biohill5.webp'],
+    url: 'https://www.biohill.uz',
+    year: 2026,
+    featured: true
+  },
   {
     slug: 'hilaledu',
     name: 'Hilal Edu',
