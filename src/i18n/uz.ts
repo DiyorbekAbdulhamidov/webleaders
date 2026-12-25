@@ -1,207 +1,156 @@
-/**
- * O'zbekcha matnlar — standart til, statik import qilinadi.
- *
- * Bu fayl `Translations` tipining manbasi — RU va EN unga mos bo'lishi shart.
- */
-export const uz = {
+/** O'zbekcha matnlar. `Dict` tipi shundan olinadi, RU va EN unga mos bo'lishi shart. */
+const uz = {
   nav: {
     home: 'Bosh sahifa',
     services: 'Xizmatlar',
-    portfolio: 'Portfolio',
+    work: 'Portfolio',
     pricing: 'Narxlar',
     contact: 'Aloqa',
-    btn: 'Buyurtma berish'
+    cta: 'Buyurtma berish',
+    call: 'Qo‘ng‘iroq',
+    telegram: 'Telegram',
+    menu: 'Menyu',
+    close: 'Yopish',
+    lang: 'Til',
+    skip: 'Asosiy matnga o‘tish'
   },
   hero: {
-    badge: 'Webleaders — Raqamli Transformatsiya Bo‘yicha Strategik Hamkor',
-    title1: 'Biznesingizni Onlaynda',
-    title2: 'Yetakchiga Aylantiramiz.',
-    desc: 'Sotuvga ishlaydigan saytlar, CRM tizimlar va mobil ilovalar. Zamonaviy dizayn, yuqori tezlik va Google’da yuqori o‘rinlar — bitta jamoadan.',
-    btnPrimary: 'Loyihani Boshlash',
-    btnSecondary: 'Ishlarimizni Ko‘rish',
-    stats: [
-      { value: '40+', label: 'Muvaffaqiyatli loyiha' },
-      { value: '5+', label: 'Yillik tajriba' },
-      { value: '3', label: 'Tilda xizmat' },
-      { value: '24/7', label: 'Texnik yordam' }
-    ]
+    title: 'Sotadigan sayt yaratamiz',
+    lead: 'Toshkentda sayt, internet-do‘kon, CRM va mobil ilova ishlab chiqamiz. Narx va muddat shartnomada yoziladi.',
+    cta: 'Loyihani muhokama qilish',
+    strip: 'Biz qilgan saytlar'
+  },
+  work: {
+    title: 'Ishlarimiz',
+    lead: 'Har biri haqiqiy biznes uchun qilingan. Ko‘pini hozir ochib ko‘rishingiz mumkin.',
+    all: 'Barcha loyihalar',
+    open: 'Saytni ochish',
+    about: 'Loyiha haqida',
+    stack: 'Texnologiyalar',
+    year: 'Yil',
+    type: 'Yo‘nalish',
+    others: 'Boshqa loyihalar',
+    order: 'Shunga o‘xshash loyiha kerak',
+    screen: 'ekran',
+    filters: { all: 'Hammasi', web: 'Saytlar', ecommerce: 'Do‘konlar', crm: 'CRM va bron', education: 'Ta’lim' }
   },
   services: {
-    badge: 'Xizmatlar',
-    title: 'Biznesingiz Uchun',
-    subtitle: 'Kompleks Yechimlar',
-    desc: 'Strategik tahlildan to‘liq integratsiyagacha — biznesingizning raqamli o‘sishini ta’minlovchi xizmatlar.',
-    btnAll: 'Barcha xizmatlar',
-    list: [
-      { title: 'Veb-Sayt Yaratish', desc: 'Sotuvga yo‘naltirilgan landing va korporativ saytlar. Premium dizayn, yuqori tezlik va mijozni buyurtmaga yetaklovchi tuzilma.' },
-      { title: 'Mobil Ilovalar', desc: 'iOS va Android uchun yuqori unumdorlikka ega native va cross-platform ilovalar. Mijozlaringiz bilan doimiy aloqa kanali.' },
-      { title: 'CRM / ERP Tizimlar', desc: 'Biznes jarayonlarini avtomatlashtirish: mijozlar, moliya va xodimlar hisobini yagona tizimda boshqaring.' },
-      { title: 'SEO Optimizatsiya', desc: 'Google va Yandex’da yuqori o‘rinlar. Texnik audit, semantik yadro va kontent strategiyasi orqali barqaror organik trafik.' },
-      { title: 'E-Commerce', desc: 'Onlayn do‘kon va marketpleyslar. To‘lov tizimlari (Payme, Click, Uzum) va logistika integratsiyasi bilan to‘liq sikl.' },
-      { title: 'Texnik Qo‘llab-quvvatlash', desc: 'Saytingiz uzluksiz ishlashi uchun 24/7 monitoring, xavfsizlik yangilanishlari va doimiy rivojlantirish.' }
-    ]
-  },
-  whyUs: {
-    badge: 'Nega Biz',
-    title: 'Nega Aynan',
-    subtitle: 'Webleaders?',
-    desc: 'Biz shunchaki sayt yasamaymiz — biznesingizga daromad keltiradigan raqamli vosita quramiz va natija uchun javobgarlikni olamiz.',
-    list: [
-      { title: 'Tajribali Jamoa', desc: 'Loyihangiz ustida 5+ yillik tajribaga ega, xalqaro standartlarda ishlaydigan muhandislar ishlaydi.' },
-      { title: 'Mobile-First', desc: 'Trafikning 80% mobil qurilmalardan keladi. Saytlarimiz smartfonlarda native ilova kabi ishlaydi.' },
-      { title: 'Sotuvchi Dizayn', desc: 'Dizayn — bu daromad vositasi. Har bir element mijozni buyurtmaga yetaklaydigan qilib loyihalanadi.' },
-      { title: 'Maksimal Tezlik', desc: 'Sekundiga yuklanadigan sayt = yo‘qotilgan mijoz. Next.js texnologiyasi bilan lahzali yuklanish.' },
-      { title: 'Shartnoma va SLA', desc: 'Muddat va sifat shartnomada qayd etiladi. Shartlar buzilsa — moliyaviy kompensatsiya kafolatlanadi.' },
-      { title: 'Doimiy Qo‘llab-quvvatlash', desc: 'Topshirish — bu boshlanish. Saytingizni doimiy tahlil qilamiz va bozor talabiga moslab boramiz.' }
-    ]
+    title: 'Xizmatlar',
+    lead: 'Bitta sahifadan to‘liq tizimgacha. Nima kerakligini bilmasangiz, qo‘ng‘iroq qiling, birga aniqlaymiz.',
+    price: 'Narxi',
+    term: 'Muddati',
+    includes: 'Nimalar kiradi',
+    forWho: 'Kimga kerak',
+    cases: 'Shu yo‘nalishdagi ishlarimiz',
+    other: 'Boshqa xizmatlar',
+    more: 'Batafsil'
   },
   process: {
-    badge: 'Ish Jarayoni',
-    title: 'G‘oyadan Natijagacha',
-    subtitle: '4 Bosqich',
-    desc: 'Shaffof jarayon: har bir bosqichda nima bo‘layotganini bilib turasiz.',
+    title: 'Narx, muddat va javobgarlik shartnomada yoziladi',
+    lead: '5 yildan ortiq ishlaymiz, 40 dan ortiq loyiha topshirganmiz. Muddatni biz buzsak, kompensatsiya to‘laymiz.',
     steps: [
-      { num: '01', title: 'Tahlil va Strategiya', desc: 'Biznesingiz, raqobatchilar va auditoriyani o‘rganamiz. Aniq texnik topshiriq va reja tuzamiz.' },
-      { num: '02', title: 'Dizayn', desc: 'Brendingizga mos, sotuvga yo‘naltirilgan UI/UX dizayn. Tasdiqlagunizcha qayta ishlaymiz.' },
-      { num: '03', title: 'Dasturlash', desc: 'Zamonaviy texnologiyalarda toza kod. Har hafta jarayon haqida hisobot berib boramiz.' },
-      { num: '04', title: 'Ishga Tushirish', desc: 'Test, SEO sozlash, domen va hosting. Ishga tushgandan keyin ham yoningizda qolamiz.' }
+      { t: 'Tahlil', d: 'Biznesingiz, raqobatchilar va mijozlaringizni o‘rganamiz. Texnik topshiriq va reja tuzamiz.' },
+      { t: 'Dizayn', d: 'Brendingizga mos dizayn chizamiz. Siz tasdiqlaguningizcha ustida ishlaymiz.' },
+      { t: 'Dasturlash', d: 'Saytni quramiz va har hafta nima tayyor bo‘lganini ko‘rsatamiz.' },
+      { t: 'Ishga tushirish', d: 'Tekshiramiz, domen, hosting va SEO ni sozlaymiz. Keyin ham qo‘llab-quvvatlaymiz.' }
     ]
   },
   pricing: {
-    badge: 'Narxlar',
-    title: 'Investitsiya',
-    subtitle: 'Rejalari',
-    desc: 'Yashirin to‘lovlarsiz, aniq narxlar. Har bir reja — biznesingiz o‘sishiga qaratilgan investitsiya.',
-    btnAll: 'Barcha narxlar',
-    modalTitle: 'Buyurtma Berish',
-    modalDesc: 'rejasi bo‘yicha so‘rov qoldiring — 15 daqiqada aloqaga chiqamiz.',
-    formName: 'To‘liq Ismingiz',
-    formPhone: 'Telefon Raqamingiz',
-    btnSubmit: 'Yuborish',
-    btnLoading: 'Yuborilmoqda...',
-    btnSelect: 'Tanlash',
-    popular: 'ENG OMMABOP',
+    title: 'Narxlar',
+    lead: 'Yashirin to‘lov yo‘q. Aniq summa texnik topshiriqdan keyin shartnomada belgilanadi.',
+    popular: 'Ko‘p tanlanadi',
+    choose: 'Tanlash',
+    note: 'Qo‘llab-quvvatlash muddati tugagach, xohlasangiz, oyiga 500 ming so‘mga davom etamiz: hosting, zaxira nusxa, xavfsizlik yangilanishlari va kichik o‘zgartirishlar.',
     plans: [
       {
-        title: 'Start',
-        price: '1.5 mln',
-        currency: "so'm",
-        desc: 'Shaxsiy brend yoki kichik biznes uchun professional start.',
-        isPopular: false,
-        features: [
-          'Premium UI Landing Page (1 sahifa)',
-          'To‘liq Mobil Adaptatsiya',
-          'Telegram/Email’ga buyurtmalar',
-          '3 Ish Kunida Ishga Tushirish',
-          '1 Oy Texnik Qo‘llab-quvvatlash'
-        ]
+        id: 'start',
+        name: 'Start',
+        price: '1,5 mln',
+        unit: 'so‘mdan',
+        term: '3–5 ish kuni',
+        desc: 'Shaxsiy brend yoki kichik biznes uchun bitta sahifa.',
+        features: ['Landing, 1 sahifa', 'Telefonga to‘liq moslash', 'Arizalar Telegram yoki emailga tushadi', '1 oy texnik yordam']
       },
       {
-        title: 'Growth',
-        price: '4.5 mln',
-        currency: "so'm",
-        desc: 'O‘sish va masshtablanishni ko‘zlagan korxonalar uchun.',
-        isPopular: true,
-        features: [
-          'Korporativ Sayt (5+ sahifa)',
-          'Boshqaruv Paneli (CMS)',
-          'SEO Optimizatsiya',
-          'Tezlik Optimizatsiyasi',
-          '3 Oy VIP Support + Domen & Hosting'
-        ]
+        id: 'growth',
+        name: 'Growth',
+        price: '4,5 mln',
+        unit: 'so‘mdan',
+        term: '2–3 hafta',
+        desc: 'O‘sayotgan kompaniya uchun to‘liq sayt.',
+        features: ['Korporativ sayt, 5 va undan ortiq sahifa', 'Boshqaruv paneli (CMS)', 'SEO va tezlik optimizatsiyasi', 'Domen va hosting birinchi yil bizdan', '3 oy texnik yordam']
       },
       {
-        title: 'Enterprise',
-        price: '9.0 mln',
-        currency: "so'm",
-        desc: 'Murakkab tizimlar va maksimal avtomatlashtirish uchun.',
-        isPopular: false,
-        features: [
-          'E-Commerce yoki Katalog Tizimi',
-          'To‘lov Tizimlari (Payme, Click)',
-          'CRM/ERP Integratsiyasi',
-          'Ko‘p Tilli Interfeys (Uz/Ru/En)',
-          '6 Oy 24/7 Shaxsiy Menejer'
-        ]
+        id: 'enterprise',
+        name: 'Enterprise',
+        price: '9 mln',
+        unit: 'so‘mdan',
+        term: '1–2 oy',
+        desc: 'Internet-do‘kon, CRM va murakkab tizimlar uchun.',
+        features: ['Internet-do‘kon yoki katalog', 'Payme va Click to‘lovlari', 'CRM yoki ERP bilan ulash', 'O‘zbek, rus va ingliz tillari', 'Domen va hosting birinchi yil bizdan', '6 oy shaxsiy menejer']
       }
     ]
   },
   faq: {
-    badge: 'Savol-Javob',
-    title: 'Ko‘p Beriladigan',
-    subtitle: 'Savollar',
+    title: 'Savollar',
     items: [
-      { q: 'Sayt qancha vaqtda tayyor bo‘ladi?', a: 'Landing sahifa — 3-5 ish kuni, korporativ sayt — 2-3 hafta, murakkab tizimlar (CRM, e-commerce) — 1-2 oy. Aniq muddat texnik topshiriqdan keyin shartnomada belgilanadi.' },
-      { q: 'To‘lov qanday amalga oshiriladi?', a: 'Odatda 50% oldindan, 50% loyiha topshirilganda. Yirik loyihalarda bosqichma-bosqich to‘lov jadvali tuziladi. Naqd, pul o‘tkazma yoki bank hisobiga to‘lash mumkin.' },
-      { q: 'Domen va hosting kimning zimmasida?', a: 'Growth va Enterprise rejalarida birinchi yil domen va hosting bizdan sovg‘a. Keyingi yillarda ham sozlash va yangilashda to‘liq yordam beramiz.' },
-      { q: 'Sayt Google’da chiqadimi?', a: 'Ha. Barcha saytlarimiz SEO asoslari bilan topshiriladi: texnik optimizatsiya, meta-teglar, sitemap, tezlik. Growth va Enterprise rejalarida chuqur SEO ham kiradi.' },
-      { q: 'Tayyor saytga o‘zgartirish kirita olamanmi?', a: 'CMS boshqaruv paneli orqali matn, rasm va yangiliklarni o‘zingiz boshqarasiz. Murakkabroq o‘zgarishlar uchun support xizmatimiz doim yoningizda.' },
-      { q: 'Nega aynan sizni tanlashim kerak?', a: 'Biz natijaga ishlaymiz: portfolio’dagi har bir loyiha real biznesga xizmat qilmoqda. Shartnoma, aniq muddat va ishga tushgandan keyingi qo‘llab-quvvatlash — standartimiz.' }
+      { q: 'Sayt qancha vaqtda tayyor bo‘ladi?', a: 'Landing 3–5 ish kunida, korporativ sayt 2–3 haftada, CRM yoki internet-do‘kon 1–2 oyda tayyor bo‘ladi. Aniq muddat texnik topshiriqdan keyin shartnomada yoziladi.' },
+      { q: 'To‘lov qanday qilinadi?', a: 'Odatda 50% ish boshida, 50% topshirilganda. Yirik loyihada to‘lov bosqichlarga bo‘linadi. Naqd, karta yoki bank hisobiga o‘tkazish mumkin.' },
+      { q: 'Domen va hosting kimdan?', a: 'Growth va Enterprise tariflarida birinchi yil domen va hosting bizdan. Keyingi yillarda uzaytirish va sozlashda yordam beramiz.' },
+      { q: 'Sayt Google’da chiqadimi?', a: 'Ha. Har bir sayt meta-teglar, sitemap va tezlik sozlamalari bilan topshiriladi. Growth va Enterprise tariflariga chuqurroq SEO ham kiradi.' },
+      { q: 'Saytga o‘zim o‘zgartirish kirita olamanmi?', a: 'Growth va Enterprise tariflarida matn, rasm va yangiliklarni boshqaruv panelidan o‘zingiz almashtirasiz. Murakkabroq o‘zgarishni biz qilamiz.' }
     ]
   },
-  cta: {
-    title: 'Loyihangizni Muhokama Qilamizmi?',
-    desc: 'Bepul konsultatsiya oling — loyihangizni tahlil qilib, aniq narx va muddatni aytamiz. Majburiyatsiz.',
-    btn: 'Buyurtma Berish',
-    btnCall: 'Qo‘ng‘iroq Qilish',
-    telegram: 'Telegram’da yozish'
-  },
-  projects: {
-    badge: 'Portfolio',
-    title: 'Amalga Oshirilgan',
-    subtitle: 'Loyihalar',
-    desc: 'Har bir loyiha — real biznesga xizmat qilayotgan jonli mahsulot. Ko‘pchiligiga kirib ko‘rishingiz mumkin.',
-    btnView: 'Saytga Kirish',
-    btnDetails: 'Batafsil',
-    btnAll: 'Barcha loyihalar',
-    liveBadge: 'Jonli',
-    filterAll: 'Barchasi',
-    detail: {
-      overview: 'Loyiha Haqida',
-      stack: 'Texnologiyalar',
-      year: 'Yil',
-      category: 'Yo‘nalish',
-      visit: 'Saytga Kirish',
-      gallery: 'Galereya',
-      other: 'Boshqa Loyihalar',
-      back: 'Portfolio’ga qaytish',
-      orderSimilar: 'Shunga o‘xshash loyiha buyurtma qilish'
-    }
-  },
-  contactSection: {
-    badge: 'Aloqa',
-    title: 'Loyihangiz Bormi?',
-    subtitle: 'Gaplashamiz',
-    desc: 'Formani to‘ldiring — 15 daqiqa ichida aloqaga chiqamiz. Yoki to‘g‘ridan-to‘g‘ri qo‘ng‘iroq qiling.',
-    infoPhone: 'Telefon',
-    infoLoc: 'Manzil',
-    infoEmail: 'Email',
-    infoTelegram: 'Telegram',
-    formTitle: 'So‘rov Qoldirish',
-    inputName: 'Ismingiz',
-    inputPhone: 'Telefon',
-    inputMsg: 'Loyiha haqida',
-    placeholderMsg: 'Loyihangiz haqida qisqacha yozing...',
-    btnSubmit: 'Yuborish',
-    btnLoading: 'Yuborilmoqda...'
+  contact: {
+    title: 'Loyihangiz haqida gaplashamiz',
+    lead: 'Raqamingizni qoldiring. Ish vaqtida 15 daqiqa ichida qo‘ng‘iroq qilamiz, narx va muddatni aytamiz. Maslahat bepul.',
+    hours: 'Dushanbadan shanbagacha, 9:00–19:00',
+    address: 'Toshkent, Yashnobod tumani',
+    name: 'Ismingiz',
+    phone: 'Telefon raqamingiz',
+    need: 'Nima kerak?',
+    unsure: 'Hali aniq emas',
+    message: 'Izoh',
+    optional: 'ixtiyoriy',
+    planPrefix: 'Tarif',
+    refPrefix: 'Shunga o‘xshash loyiha',
+    send: 'Yuborish',
+    sending: 'Yuborilmoqda',
+    ok: 'Arizangiz keldi',
+    okText: 'Tez orada qo‘ng‘iroq qilamiz. Kutishni xohlamasangiz, o‘zingiz qo‘ng‘iroq qiling:',
+    errName: 'Ismingizni yozing',
+    errPhone: 'Raqamni to‘liq yozing: +998 va 9 ta raqam',
+    err: 'Ariza yuborilmadi. Qayta urinib ko‘ring yoki qo‘ng‘iroq qiling:'
   },
   footer: {
-    rights: 'Barcha huquqlar himoyalangan',
-    address: 'Toshkent sh., Yashnobod tumani',
+    desc: 'Toshkentdagi veb-studiya. Sayt, internet-do‘kon, CRM va mobil ilovalar.',
+    pages: 'Sahifalar',
     contact: 'Aloqa',
-    socials: 'Ijtimoiy tarmoqlar',
-    desc: 'Biznesingizni raqamli dunyoda yangi bosqichga olib chiquvchi IT kompaniya. Sifat, tezlik va natija.',
-    menuTitle: 'Sahifalar'
+    edu: 'O‘quv markazlari uchun'
   },
-  toast: {
-    success: 'Muvaffaqiyatli yuborildi! Tez orada aloqaga chiqamiz.',
-    error: 'Xatolik yuz berdi. Qayta urinib ko‘ring.',
-    nameError: 'To‘liq ismingizni kiriting',
-    phoneError: 'Telefon raqam formati noto‘g‘ri',
-    msgError: 'Xabar juda qisqa',
-    wait: 'Iltimos, biroz kuting...'
+  meta: {
+    home: {
+      title: 'Sayt yaratish Toshkentda, narxi 1,5 mln so‘mdan | Webleaders',
+      description: 'Toshkentda sayt, internet-do‘kon, CRM va mobil ilova yaratamiz. Landing 3–5 ish kunida, narxi 1,5 mln so‘mdan. Muddat shartnomada. +998 20 012 77 07'
+    },
+    services: {
+      title: 'Xizmatlar: sayt, internet-do‘kon, CRM, mobil ilova | Webleaders',
+      description: 'Webleaders xizmatlari: sayt yaratish, internet-do‘kon, CRM va ERP, mobil ilova, SEO va texnik yordam. Har birining narxi, muddati va tarkibi.'
+    },
+    work: {
+      title: 'Portfolio: biz yaratgan saytlar va tizimlar | Webleaders',
+      description: 'Oloy Meva, Hilal Edu, ToyBron, Lutsente va boshqa loyihalar. Webleaders yaratgan saytlar, internet-do‘konlar va CRM tizimlar.'
+    },
+    pricing: {
+      title: 'Sayt yaratish narxi 2026: 1,5 mln so‘mdan | Webleaders',
+      description: 'Landing 1,5 mln, korporativ sayt 4,5 mln, internet-do‘kon va CRM 9 mln so‘mdan. Har bir tarifga nima kirishi va qancha vaqt ketishi.'
+    },
+    contact: {
+      title: 'Aloqa va buyurtma berish | Webleaders',
+      description: 'Webleaders bilan bog‘lanish: +998 20 012 77 07, Telegram @webleadersuz. Toshkent, Yashnobod tumani. Dushanbadan shanbagacha, 9:00–19:00.'
+    }
   }
 }
 
-export type Translations = typeof uz
+export type Dict = typeof uz
 export default uz

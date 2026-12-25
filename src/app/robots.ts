@@ -1,15 +1,9 @@
 import type { MetadataRoute } from 'next'
+import { SITE } from '@/lib/site'
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: [
-      {
-        userAgent: '*',
-        allow: '/',
-        disallow: ['/api/']
-      }
-    ],
-    sitemap: 'https://webleaders.uz/sitemap.xml',
-    host: 'https://webleaders.uz'
+    rules: { userAgent: '*', allow: '/', disallow: '/api/' },
+    sitemap: `${SITE.url}/sitemap.xml`
   }
 }

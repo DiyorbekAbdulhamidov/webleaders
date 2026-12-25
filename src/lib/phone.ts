@@ -21,6 +21,9 @@ export function phoneDigits(value: string): string {
 export function formatPhone(value: string): string {
   let digits = phoneDigits(value)
 
+  // Brauzer raqamni kodsiz to'ldirsa (901234567), oldiga 998 qo'yamiz
+  if (digits.length === 9 && !digits.startsWith('998')) digits = '998' + digits
+
   // Foydalanuvchi prefiksni o'chirib yuborsa ham qayta tiklaymiz
   if (!digits.startsWith('998')) {
     digits = '998' + digits.replace(/^9{0,3}/, '')

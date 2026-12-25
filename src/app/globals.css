@@ -1,325 +1,166 @@
 @import "tailwindcss";
 
-:root {
-  --font-sans: var(--font-inter), 'Inter', system-ui, sans-serif;
-  --font-display: var(--font-grotesk), var(--font-inter), 'Inter', sans-serif;
-  --wl-ease: cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  font-family: var(--font-sans);
-  background-color: #050505;
-  color: #fff;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-}
-
-h1, h2, h3 {
-  font-family: var(--font-display);
-  letter-spacing: -0.02em;
-}
-
-/* Klaviatura fokus halqasi (accessibility) */
-:focus-visible {
-  outline: 2px solid rgba(34, 197, 94, 0.7);
-  outline-offset: 2px;
-  border-radius: 4px;
-}
-
 /* ==========================================================================
-   1. DEKORATIV YORUG'LIK DOG'LARI
-   --------------------------------------------------------------------------
-   Ilgari bular `bg-green-500/10 rounded-full blur-[150px]` edi. `filter: blur()`
-   brauzerni har bir kadrda alohida qatlam chizib, uni 150px radiusda yoyishga
-   majburlaydi — mobil GPU uchun eng qimmat operatsiyalardan biri.
-   radial-gradient ko'rinishi deyarli bir xil, lekin oddiy fon — narxi nol.
+   WEBLEADERS DIZAYN TIZIMI
+   Yashil logotipdan, qolgan ranglar portfoliodagi mijoz brendlaridan keladi.
    ========================================================================== */
-.wl-glow {
-  background-image: radial-gradient(closest-side, rgba(34, 197, 94, 0.10), transparent);
-}
-.wl-glow-soft {
-  background-image: radial-gradient(closest-side, rgba(34, 197, 94, 0.06), transparent);
-}
-.wl-glow-faint {
-  background-image: radial-gradient(closest-side, rgba(34, 197, 94, 0.035), transparent);
-}
-.wl-glow-deep {
-  background-image: radial-gradient(closest-side, rgba(20, 83, 45, 0.16), transparent);
-}
-.wl-glow-white {
-  background-image: radial-gradient(closest-side, rgba(255, 255, 255, 0.05), transparent);
-}
-.wl-glow-gold {
-  background-image: radial-gradient(closest-side, rgba(212, 175, 55, 0.10), transparent);
+@theme {
+  --font-sans: 'Sofia Sans', 'Sofia Sans Fallback', system-ui, sans-serif;
+  --font-display: 'Sofia Sans Condensed', 'Sofia Sans Condensed Fallback', 'Arial Narrow', sans-serif;
+
+  --color-green: #25d36e;
+  --color-green-hi: #46e287;
+  --color-ink: #06140d;
+  --color-deep: #052a1a;
+  --color-mist: #eef4f0;
+  --color-line: #d3ded8;
+  --color-mute: #485a50;
+
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* ==========================================================================
-   2. SCROLL-REVEAL — framer-motion o'rniga
-   --------------------------------------------------------------------------
-   Butun sayt bo'ylab `whileInView` animatsiyalari framer-motion'ga (41 KB gz)
-   bog'liq edi. Endi bitta umumiy IntersectionObserver (src/components/Reveal.tsx)
-   elementga `data-shown` qo'yadi, animatsiyani esa CSS bajaradi.
-
-   `.wl-js` klassi <html> ga inline skript orqali qo'yiladi. Ya'ni JS
-   ishlamasa element yashirilmaydi ham — sahifa hech qachon qora qolmaydi.
-   ========================================================================== */
-/*
-  Ataylab `transition` emas, `animation` ishlatilgan: transition ishlatilsa
-  u Tailwind'ning `transition-colors` / `hover:` effektlarini bosib ketardi.
-  `animation-fill-mode: backwards` — animatsiya tugagach element o'z
-  stillariga qaytadi, ya'ni `hover:-translate-y-1.5` kabi effektlar ishlaydi.
-*/
-.wl-js .wl-in {
-  opacity: 0;
-}
-.wl-js .wl-in[data-shown] {
-  opacity: 1;
-  animation: wl-in 0.6s var(--wl-ease) var(--wl-delay, 0s) backwards;
-}
-.wl-js .wl-in-left[data-shown] {
-  animation-name: wl-in-left;
-}
-.wl-js .wl-in-right[data-shown] {
-  animation-name: wl-in-right;
-}
-.wl-js .wl-in-zoom[data-shown] {
-  animation-name: wl-in-zoom;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    color: var(--color-ink);
+    background: #fff;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    line-height: 0.92;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  button, summary { cursor: pointer; }
+  ::selection { background: var(--color-ink); color: var(--color-green); }
+  :focus-visible { outline: 3px solid var(--color-ink); outline-offset: 3px; border-radius: 4px; }
+  .on-dark :focus-visible { outline-color: var(--color-green); }
 }
 
-@keyframes wl-in {
-  from { opacity: 0; transform: translateY(24px); }
-  to { opacity: 1; transform: none; }
-}
-@keyframes wl-in-left {
-  from { opacity: 0; transform: translateX(-28px); }
-  to { opacity: 1; transform: none; }
-}
-@keyframes wl-in-right {
-  from { opacity: 0; transform: translateX(28px); }
-  to { opacity: 1; transform: none; }
-}
-@keyframes wl-in-zoom {
-  from { opacity: 0; transform: scale(0.94); }
-  to { opacity: 1; transform: none; }
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 1520px;
+    margin-inline: auto;
+    padding-inline: clamp(16px, 4vw, 64px);
+  }
+  .band { padding-block: clamp(64px, 9vw, 144px); }
+
+  .h-xl { font-size: clamp(3.5rem, 11vw, 11rem); line-height: 0.86; }
+  .h-lg { font-size: clamp(3rem, 7.4vw, 7rem); line-height: 0.9; }
+  .h-md { font-size: clamp(2.25rem, 4.2vw, 4rem); }
+  .h-sm { font-size: clamp(1.75rem, 2.4vw, 2.25rem); line-height: 1; }
+  .lead { font-size: clamp(1.125rem, 1.45vw, 1.375rem); line-height: 1.45; max-width: 38em; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    min-height: 56px;
+    padding: 0.8125rem 1.75rem 0.6875rem;
+    border-radius: 6px;
+    font-weight: 700;
+    line-height: 1.15;
+    text-align: center;
+    transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
+  }
+  .btn-ink { background: var(--color-ink); color: #fff; }
+  .btn-ink:hover { background: #14382a; }
+  .btn-green { background: var(--color-green); color: var(--color-ink); }
+  .btn-green:hover { background: var(--color-green-hi); }
+  .btn-line { box-shadow: inset 0 0 0 2px currentColor; }
+  .btn-line:hover { background: var(--color-ink); color: #fff; }
+
+  .field {
+    width: 100%;
+    min-height: 56px;
+    padding: 0.875rem 1rem;
+    border-radius: 6px;
+    border: 2px solid var(--color-line);
+    background: #fff;
+    font-size: 1.0625rem;
+    color: var(--color-ink);
+    transition: border-color 0.2s;
+  }
+  .field:hover { border-color: #a9bab0; }
+  .field:focus { outline: none; border-color: var(--color-ink); }
+  select.field {
+    appearance: none;
+    padding-right: 3rem;
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' stroke='%2306140d' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 0.875rem center;
+  }
+  .field[aria-invalid='true'] { border-color: #c0202b; }
 }
 
-/* ==========================================================================
-   3. BIRINCHI EKRAN ANIMATSIYASI — sof CSS, JS kutmaydi
-   --------------------------------------------------------------------------
-   Ataylab `opacity` animatsiya qilinmaydi — faqat siljish. Sahifa fon
-   rejimida yuklansa (Telegram/Instagram ichki brauzeri) animatsiya soati
-   yurmaydi; opacity ishlatilsa kontent 0 da qotib qolar edi.
-   ========================================================================== */
-@keyframes wl-reveal {
-  from { transform: translateY(22px); }
+/* ---------- Bosh sahifa sarlavhasi ----------
+   Har til o'z uzunligiga yarasha kattalashadi, qatorni to'ldiradi. */
+.hero-title {
+  font-size: calc(var(--hero-sm) * 1vw);
+  line-height: var(--hero-lh);
+  text-transform: uppercase;
+  letter-spacing: -0.015em;
+}
+@media (min-width: 900px) {
+  /* 1520px dan keyin sahifa kengaymaydi, sarlavha ham to'xtaydi */
+  .hero-title { font-size: min(calc(var(--hero-lg) * 1vw), calc(var(--hero-lg) * 15.2px)); }
+}
+@keyframes rise {
+  from { transform: translateY(0.35em); }
   to { transform: none; }
 }
-.wl-reveal {
-  animation: wl-reveal 0.7s var(--wl-ease) both;
+.rise { animation: rise 0.9s var(--ease-out-quint) both; }
+
+/* ---------- Ishlar lentasi ----------
+   Sichqonchali qurilmada o'zi suriladi, telefonda barmoq bilan. */
+.strip { overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; }
+.strip::-webkit-scrollbar { display: none; }
+.strip-track { display: flex; width: max-content; }
+.strip-item { scroll-snap-align: center; }
+.strip-copy { display: none; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .strip { overflow: hidden; }
+  .strip-copy { display: flex; }
+  .strip-track { animation: strip 70s linear infinite; }
+  .strip:hover .strip-track, .strip:focus-within .strip-track { animation-play-state: paused; }
+}
+@keyframes strip { to { transform: translateX(-50%); } }
+
+/* Eski suratlarning o'ng chetida brauzer skrolli qolgan: shu chet kesiladi */
+.shot { transform: scale(1.012); transform-origin: 0 0; }
+
+/* ---------- Portfolio kartasi ---------- */
+.tile-shot { transition: transform 0.6s var(--ease-out-quint); }
+/* Ikkinchi surat faqat sichqoncha bilan ko'rinadi, telefonda yuklanmaydi ham */
+.tile-shot .alt { display: none; opacity: 0; transition: opacity 0.4s; }
+@media (hover: hover) {
+  .tile-shot .alt { display: block; }
+  .tile:hover .tile-shot { transform: translateY(-10px); }
+  .tile:hover .tile-shot .alt { opacity: 1; }
 }
 
-@keyframes wl-reveal-down {
-  from { transform: translateY(-14px); }
-  to { transform: none; }
-}
-.wl-reveal-down {
-  animation: wl-reveal-down 0.8s var(--wl-ease) both;
-}
+/* ---------- Savol-javob ---------- */
+details > summary { list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+details .plus { transition: transform 0.3s var(--ease-out-quint); }
+details[open] .plus { transform: rotate(45deg); }
 
-.wl-delay-1 { animation-delay: 0.12s; }
-.wl-delay-2 { animation-delay: 0.24s; }
-.wl-delay-3 { animation-delay: 0.36s; }
-.wl-delay-4 { animation-delay: 0.48s; }
-
-@keyframes fade-in-up {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-.animate-fade-in-up {
-  animation: fade-in-up 0.4s ease-out;
-}
-
-/* ==========================================================================
-   4. OCHILIB-YOPILADIGAN BLOKLAR — AnimatePresence o'rniga
-   ========================================================================== */
-
-/* Akkordeon: height:auto ni CSS bilan animatsiya qilish uchun grid hiylasi */
-.wl-collapse {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 0.32s var(--wl-ease);
-}
-.wl-collapse > * {
-  overflow: hidden;
-  min-height: 0;
-}
-.wl-collapse[data-open='true'] {
-  grid-template-rows: 1fr;
-}
-
-/* Umumiy "paydo bo'lish" paneli (dropdown, modal, suzuvchi menyu) */
-.wl-pop {
-  opacity: 0;
-  transform: translateY(8px) scale(0.97);
-  pointer-events: none;
-  visibility: hidden;
-  transition:
-    opacity 0.25s var(--wl-ease),
-    transform 0.25s var(--wl-ease),
-    visibility 0s linear 0.25s;
-}
-.wl-pop[data-open='true'] {
-  opacity: 1;
-  transform: none;
-  pointer-events: auto;
-  visibility: visible;
-  transition:
-    opacity 0.25s var(--wl-ease),
-    transform 0.25s var(--wl-ease),
-    visibility 0s;
-}
-
-/* Mobil to'liq ekran menyusi — yuqoridan tushadi */
-.wl-sheet {
-  transform: translateY(-100%);
-  visibility: hidden;
-  transition:
-    transform 0.5s cubic-bezier(0.76, 0, 0.24, 1),
-    visibility 0s linear 0.5s;
-}
-.wl-sheet[data-open='true'] {
-  transform: none;
-  visibility: visible;
-  transition:
-    transform 0.5s cubic-bezier(0.76, 0, 0.24, 1),
-    visibility 0s;
-}
-/* Menyu ichidagi bandlar navbat bilan chiqadi */
-.wl-sheet .wl-stagger {
-  opacity: 0;
-  transform: translateY(26px);
-  transition:
-    opacity 0.4s var(--wl-ease),
-    transform 0.4s var(--wl-ease);
-}
-.wl-sheet[data-open='true'] .wl-stagger {
-  opacity: 1;
-  transform: none;
-  transition-delay: calc(0.15s + var(--wl-i, 0) * 0.06s);
-}
-
-/* Sichqoncha ortidan egiladigan karta (MyChooseUs).
-   Burchak JS'dan CSS o'zgaruvchisiga yoziladi, silliqlashni brauzer qiladi. */
-.wl-tilt {
-  perspective: 1000px;
-}
-.wl-tilt-inner {
-  transform: rotateX(var(--wl-rx, 0deg)) rotateY(var(--wl-ry, 0deg));
-  transform-style: preserve-3d;
-  transition:
-    transform 0.35s ease-out,
-    background-color 0.5s var(--wl-ease),
-    border-color 0.5s var(--wl-ease);
-}
-/* Sensorli ekranlarda egilish mantiqsiz — o'chiramiz */
-@media (hover: none) {
-  .wl-tilt-inner {
-    transform: none;
-    transition: background-color 0.3s, border-color 0.3s;
-  }
-}
-
-/* ==========================================================================
-   5. BOSHQA
-   ========================================================================== */
-
-/* Grain tekstura — tashqi domenga so'rov yubormaydi */
-.wl-noise {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-.animate-marquee {
-  animation: marquee 30s linear infinite;
-}
-.animate-marquee:hover {
-  animation-play-state: paused;
-}
-
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.04);
-}
-::-webkit-scrollbar-thumb {
-  background-color: rgba(34, 197, 94, 0.35);
-  border-radius: 9999px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(34, 197, 94, 0.6);
-}
-
-.scrollbar-none {
-  scrollbar-width: none;
-}
-.scrollbar-none::-webkit-scrollbar {
-  display: none;
-}
-
-/* ==========================================================================
-   6. MOBIL RENDER BUDJETI
-   --------------------------------------------------------------------------
-   Saytda 50 dan ortiq element `backdrop-filter: blur()` ishlatardi. Har biri
-   scroll paytida orqasidagi fonni qayta o'qib, qayta xiralashtiradi — o'rta
-   darajali Android telefonlarda kadr chastotasi 10-15 fps ga tushadi.
-   Desktopda effekt qoladi, mobilda o'chiriladi: fon ranglari allaqachon
-   yarim shaffof, shuning uchun ko'rinish deyarli o'zgarmaydi.
-   ========================================================================== */
-@media (max-width: 1023px) {
-  *,
-  *::before,
-  *::after {
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
-  }
-
-  /* Blur o'chgach shaffof qolib ketadigan joylarga to'qroq fon beramiz */
-  .wl-solid-mobile {
-    background-color: rgba(5, 5, 5, 0.96) !important;
-  }
-}
+/* Kartadagi rasm loyiha sahifasidagi rasmga aylanadi */
+::view-transition-group(*) { animation-duration: 0.45s; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .animate-marquee,
-  .animate-fade-in-up {
-    animation: none;
-  }
-  .wl-reveal,
-  .wl-reveal-down {
-    animation: none;
-    transform: none;
-  }
-  .wl-js .wl-in,
-  .wl-js .wl-in[data-shown] {
-    opacity: 1;
-    animation: none;
-  }
-  .wl-collapse,
-  .wl-pop,
-  .wl-sheet,
-  .wl-sheet .wl-stagger {
-    transition-duration: 0.01ms;
-  }
+  html { scroll-behavior: auto; }
+  .rise, .strip-track { animation: none; }
+  .tile-shot, .tile-shot .alt, details .plus { transition: none; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }

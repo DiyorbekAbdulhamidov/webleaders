@@ -1,203 +1,155 @@
-import type { Translations } from './uz'
+import type { Dict } from './uz'
 
-/** Inglizcha matnlar — faqat foydalanuvchi EN ni tanlaganda yuklanadi. */
-const en: Translations = {
+const en: Dict = {
   nav: {
     home: 'Home',
     services: 'Services',
-    portfolio: 'Portfolio',
+    work: 'Work',
     pricing: 'Pricing',
     contact: 'Contact',
-    btn: 'Order Now'
+    cta: 'Start a project',
+    call: 'Call',
+    telegram: 'Telegram',
+    menu: 'Menu',
+    close: 'Close',
+    lang: 'Language',
+    skip: 'Skip to content'
   },
   hero: {
-    badge: 'Webleaders — Strategic Partner For Digital Transformation',
-    title1: 'We Make Your Business',
-    title2: 'A Leader Online.',
-    desc: 'High-converting websites, CRM systems and mobile apps. Modern design, blazing speed and top Google rankings — from one team.',
-    btnPrimary: 'Start a Project',
-    btnSecondary: 'See Our Work',
-    stats: [
-      { value: '40+', label: 'Successful projects' },
-      { value: '5+', label: 'Years of experience' },
-      { value: '3', label: 'Service languages' },
-      { value: '24/7', label: 'Tech support' }
-    ]
+    title: 'We build websites that sell',
+    lead: 'Websites, online stores, CRM systems and mobile apps, made in Tashkent. Price and deadline go into the contract.',
+    cta: 'Discuss your project',
+    strip: 'Websites we have built'
+  },
+  work: {
+    title: 'Our work',
+    lead: 'Each one was built for a real business. Most of them you can open right now.',
+    all: 'All projects',
+    open: 'Open the site',
+    about: 'About the project',
+    stack: 'Technology',
+    year: 'Year',
+    type: 'Type',
+    others: 'Other projects',
+    order: 'I need something similar',
+    screen: 'screen',
+    filters: { all: 'All', web: 'Websites', ecommerce: 'Stores', crm: 'CRM and booking', education: 'Education' }
   },
   services: {
-    badge: 'Services',
-    title: 'Comprehensive Solutions',
-    subtitle: 'For Your Business',
-    desc: 'From strategic analysis to complete integration — services that drive the digital growth of your business.',
-    btnAll: 'All services',
-    list: [
-      { title: 'Website Development', desc: 'High-converting landing pages and corporate websites. Premium design, top speed and a structure that leads clients to order.' },
-      { title: 'Mobile Applications', desc: 'High-performance native and cross-platform apps for iOS and Android. A permanent connection channel with your clients.' },
-      { title: 'CRM / ERP Systems', desc: 'Business process automation: manage clients, finances and staff in a single system.' },
-      { title: 'SEO Optimization', desc: 'Top positions in Google and Yandex. Stable organic traffic through technical audit, semantics and content strategy.' },
-      { title: 'E-Commerce', desc: 'Online stores and marketplaces. Full cycle with payment systems (Payme, Click, Uzum) and logistics integration.' },
-      { title: 'Technical Support', desc: '24/7 monitoring, security updates and continuous development to keep your site running flawlessly.' }
-    ]
-  },
-  whyUs: {
-    badge: 'Why Us',
-    title: 'Why Partners Choose',
-    subtitle: 'Webleaders?',
-    desc: 'We don\'t just build websites — we build digital tools that generate revenue for your business, and we take responsibility for the result.',
-    list: [
-      { title: 'Expert Team', desc: 'Engineers with 5+ years of experience working to international standards handle your project.' },
-      { title: 'Mobile-First', desc: '80% of traffic comes from mobile devices. Our sites work on smartphones like native apps.' },
-      { title: 'Design That Sells', desc: 'Design is a revenue tool. Every element is engineered to lead the client to order.' },
-      { title: 'Maximum Speed', desc: 'A slow site is a lost client. Instant loading thanks to Next.js technology.' },
-      { title: 'Contract & SLA', desc: 'Deadlines and quality are fixed in the contract. Violations guarantee financial compensation.' },
-      { title: 'Ongoing Support', desc: 'Delivery is just the start. We continuously analyze your site and adapt it to market demands.' }
-    ]
+    title: 'Services',
+    lead: 'From a single page to a full system. Not sure what you need? Call us and we will work it out together.',
+    price: 'Price',
+    term: 'Timeline',
+    includes: 'What you get',
+    forWho: 'Who it is for',
+    cases: 'Our work in this area',
+    other: 'Other services',
+    more: 'Details'
   },
   process: {
-    badge: 'Process',
-    title: 'From Idea to Result',
-    subtitle: 'In 4 Steps',
-    desc: 'A transparent process: you always know what\'s happening at every stage.',
+    title: 'Price, deadline and liability are written into the contract',
+    lead: 'More than 5 years in business and more than 40 projects delivered. If we miss the deadline, we pay compensation.',
     steps: [
-      { num: '01', title: 'Analysis & Strategy', desc: 'We study your business, competitors and audience. We draft a precise brief and plan.' },
-      { num: '02', title: 'Design', desc: 'Conversion-focused UI/UX design in your brand style. We iterate until you approve.' },
-      { num: '03', title: 'Development', desc: 'Clean code on modern technologies. Weekly progress reports.' },
-      { num: '04', title: 'Launch', desc: 'Testing, SEO setup, domain and hosting. We stay by your side after launch.' }
+      { t: 'Research', d: 'We study your business, competitors and customers, then write the brief and the plan.' },
+      { t: 'Design', d: 'We design around your brand and keep refining until you approve it.' },
+      { t: 'Development', d: 'We build the site and show you what is ready every week.' },
+      { t: 'Launch', d: 'We test, set up the domain, hosting and SEO, and stay on for support.' }
     ]
   },
   pricing: {
-    badge: 'Pricing',
-    title: 'Investment',
-    subtitle: 'Plans',
-    desc: 'Transparent prices with no hidden fees. Every plan is an investment in your business growth.',
-    btnAll: 'All pricing',
-    modalTitle: 'Place an Order',
-    modalDesc: '— leave a request, we\'ll contact you within 15 minutes.',
-    formName: 'Your Full Name',
-    formPhone: 'Contact Phone',
-    btnSubmit: 'Submit',
-    btnLoading: 'Sending...',
-    btnSelect: 'Select',
-    popular: 'MOST POPULAR',
+    title: 'Pricing',
+    lead: 'No hidden fees. The exact amount is fixed in the contract once the brief is agreed.',
+    popular: 'Most chosen',
+    choose: 'Choose',
+    note: 'When the support period ends you can continue for 500,000 UZS a month: hosting, backups, security updates and small changes. It is optional.',
     plans: [
       {
-        title: 'Start',
-        price: '1.5 mln',
-        currency: 'UZS',
-        desc: 'A professional digital launchpad for personal brands or small businesses.',
-        isPopular: false,
-        features: [
-          'Premium UI Landing Page (1 page)',
-          'Flawless Mobile Responsive',
-          'Leads to Telegram/Email',
-          'Launch within 3 business days',
-          '1 month of technical support'
-        ]
+        id: 'start',
+        name: 'Start',
+        price: '1.5M',
+        unit: 'UZS and up',
+        term: '3–5 working days',
+        desc: 'One page for a personal brand or a small business.',
+        features: ['Landing page, 1 page', 'Fully adapted for phones', 'Requests go to Telegram or email', '1 month of support']
       },
       {
-        title: 'Growth',
-        price: '4.5 mln',
-        currency: 'UZS',
-        desc: 'For companies focused on growth and scaling.',
-        isPopular: true,
-        features: [
-          'Corporate Website (5+ pages)',
-          'Management Panel (CMS)',
-          'SEO Optimization',
-          'Speed Optimization',
-          '3 months VIP support + Domain & Hosting'
-        ]
+        id: 'growth',
+        name: 'Growth',
+        price: '4.5M',
+        unit: 'UZS and up',
+        term: '2–3 weeks',
+        desc: 'A complete website for a growing company.',
+        features: ['Company website, 5 pages or more', 'Admin panel (CMS)', 'SEO and speed optimization', 'Domain and hosting included for the first year', '3 months of support']
       },
       {
-        title: 'Enterprise',
-        price: '9.0 mln',
-        currency: 'UZS',
-        desc: 'For complex systems and maximum automation.',
-        isPopular: false,
-        features: [
-          'E-Commerce Hub or Directory',
-          'Payment Systems (Payme, Click)',
-          'CRM/ERP Integration',
-          'Multilingual Interface (Uz/Ru/En)',
-          '6 months of 24/7 dedicated manager'
-        ]
+        id: 'enterprise',
+        name: 'Enterprise',
+        price: '9M',
+        unit: 'UZS and up',
+        term: '1–2 months',
+        desc: 'Online stores, CRM and complex systems.',
+        features: ['Online store or catalog', 'Payme and Click payments', 'CRM or ERP integration', 'Uzbek, Russian and English', 'Domain and hosting included for the first year', '6 months with a personal manager']
       }
     ]
   },
   faq: {
-    badge: 'FAQ',
-    title: 'Frequently Asked',
-    subtitle: 'Questions',
+    title: 'Questions',
     items: [
-      { q: 'How long does it take to build a website?', a: 'A landing page takes 3-5 business days, a corporate site 2-3 weeks, complex systems (CRM, e-commerce) 1-2 months. The exact deadline is fixed in the contract after the brief.' },
-      { q: 'How does payment work?', a: 'Usually 50% upfront and 50% on delivery. For large projects we set up a milestone-based payment schedule. Cash, transfer or company account.' },
-      { q: 'Who handles the domain and hosting?', a: 'On Growth and Enterprise plans the first year of domain and hosting is on us. In following years we fully assist with setup and renewals.' },
-      { q: 'Will my site rank on Google?', a: 'Yes. All our sites ship with SEO fundamentals: technical optimization, meta tags, sitemap, speed. Growth and Enterprise plans include in-depth SEO.' },
-      { q: 'Can I edit the site myself?', a: 'Through the CMS panel you manage texts, images and news yourself. For more complex changes, our support team is always available.' },
-      { q: 'Why should I choose you?', a: 'We work for results: every project in our portfolio serves a real business. Contract, precise deadlines and post-launch support are our standard.' }
+      { q: 'How long does a website take?', a: 'A landing page takes 3–5 working days, a company website 2–3 weeks, a CRM or online store 1–2 months. The exact deadline goes into the contract after the brief.' },
+      { q: 'How do payments work?', a: 'Usually 50% at the start and 50% on delivery. Larger projects are paid in stages. Cash, card or bank transfer all work.' },
+      { q: 'Who covers the domain and hosting?', a: 'On Growth and Enterprise we cover both for the first year. After that we help you renew and configure them.' },
+      { q: 'Will my site show up on Google?', a: 'Yes. Every site ships with meta tags, a sitemap and speed tuning. Growth and Enterprise include deeper SEO work.' },
+      { q: 'Can I edit the site myself?', a: 'On Growth and Enterprise you change text, photos and news in the admin panel. We handle anything more complex.' }
     ]
   },
-  cta: {
-    title: 'Let\'s Discuss Your Project?',
-    desc: 'Get a free consultation — we\'ll analyze your project and give you an exact price and timeline. No obligations.',
-    btn: 'Place an Order',
-    btnCall: 'Call Us',
-    telegram: 'Write on Telegram'
-  },
-  projects: {
-    badge: 'Portfolio',
-    title: 'Delivered',
-    subtitle: 'Projects',
-    desc: 'Every project is a live product serving a real business. You can visit most of them right now.',
-    btnView: 'Visit Site',
-    btnDetails: 'Details',
-    btnAll: 'All projects',
-    liveBadge: 'Live',
-    filterAll: 'All',
-    detail: {
-      overview: 'About the Project',
-      stack: 'Technologies',
-      year: 'Year',
-      category: 'Category',
-      visit: 'Visit Site',
-      gallery: 'Gallery',
-      other: 'Other Projects',
-      back: 'Back to portfolio',
-      orderSimilar: 'Order a similar project'
-    }
-  },
-  contactSection: {
-    badge: 'Contact',
-    title: 'Have a Project?',
-    subtitle: 'Let\'s Talk',
-    desc: 'Fill out the form — we\'ll get in touch within 15 minutes. Or call us directly.',
-    infoPhone: 'Phone',
-    infoLoc: 'Address',
-    infoEmail: 'Email',
-    infoTelegram: 'Telegram',
-    formTitle: 'Submit a Request',
-    inputName: 'Your Name',
-    inputPhone: 'Phone',
-    inputMsg: 'About the project',
-    placeholderMsg: 'Briefly describe your project...',
-    btnSubmit: 'Submit',
-    btnLoading: 'Sending...'
+  contact: {
+    title: 'Let’s talk about your project',
+    lead: 'Leave your number. During working hours we call back within 15 minutes with a price and a timeline. The consultation is free.',
+    hours: 'Monday to Saturday, 9:00–19:00',
+    address: 'Yashnobod district, Tashkent',
+    name: 'Your name',
+    phone: 'Phone number',
+    need: 'What do you need?',
+    unsure: 'Not sure yet',
+    message: 'Comment',
+    optional: 'optional',
+    planPrefix: 'Plan',
+    refPrefix: 'Similar project',
+    send: 'Send',
+    sending: 'Sending',
+    ok: 'We got your request',
+    okText: 'We will call you soon. Prefer not to wait? Call us:',
+    errName: 'Enter your name',
+    errPhone: 'Enter the full number: +998 and 9 digits',
+    err: 'Your request was not sent. Try again or call us:'
   },
   footer: {
-    rights: 'All rights reserved',
-    address: 'Tashkent city, Yashnabad district',
+    desc: 'A web studio in Tashkent. Websites, online stores, CRM systems and mobile apps.',
+    pages: 'Pages',
     contact: 'Contact',
-    socials: 'Social networks',
-    desc: 'An IT company taking your business to the next level in the digital world. Quality, speed and results.',
-    menuTitle: 'Pages'
+    edu: 'For education centers'
   },
-  toast: {
-    success: 'Sent successfully! We\'ll contact you soon.',
-    error: 'An error occurred. Please try again.',
-    nameError: 'Enter your full name',
-    phoneError: 'Invalid phone number format',
-    msgError: 'Message is too short',
-    wait: 'Please wait a moment...'
+  meta: {
+    home: {
+      title: 'Web development in Tashkent, Uzbekistan | Webleaders',
+      description: 'Websites, online stores, CRM systems and mobile apps built in Tashkent. Landing pages in 3–5 working days, from 1.5M UZS. Deadline in the contract.'
+    },
+    services: {
+      title: 'Services: websites, online stores, CRM, apps, SEO | Webleaders',
+      description: 'What Webleaders does: websites, online stores, CRM and ERP, mobile apps, SEO and support. Price, timeline and scope for each service.'
+    },
+    work: {
+      title: 'Portfolio: websites and systems we built | Webleaders',
+      description: 'Oloy Meva, Hilal Edu, ToyBron, Lutsente and more. Websites, online stores and CRM systems built by Webleaders in Uzbekistan.'
+    },
+    pricing: {
+      title: 'Website cost in Uzbekistan 2026: from 1.5M UZS | Webleaders',
+      description: 'Landing pages from 1.5M, company websites from 4.5M, online stores and CRM from 9M UZS. What each plan includes and how long it takes.'
+    },
+    contact: {
+      title: 'Contact and project requests | Webleaders',
+      description: 'Reach Webleaders: +998 20 012 77 07, Telegram @webleadersuz. Yashnobod district, Tashkent. Monday to Saturday, 9:00–19:00.'
+    }
   }
 }
 

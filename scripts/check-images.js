@@ -25,6 +25,7 @@ for (const root of ROOTS) {
     const src = fs.readFileSync(file, 'utf8')
     for (const m of src.matchAll(/["'`](\/[^"'`\s]*?\.(?:png|jpe?g|webp|avif|svg|gif|mp4))["'`]/gi)) {
       const asset = m[1]
+      if (asset.includes('${')) continue // nomi ish vaqtida yig'iladi
       if (!refs.has(asset)) refs.set(asset, [])
       refs.get(asset).push(file)
     }
@@ -48,7 +49,7 @@ const used = new Set([...refs.keys()].map(a => decodeURIComponent(a)))
 // Bular kodda emas, brauzer/metadata orqali so'raladi — "ishlatilmagan" deb sanalmasin
 const extraKnown = new Set([
   '/favicon.ico', '/favicon-96x96.png', '/apple-touch-icon.png',
-  '/og-image.png', '/logo.png', '/web-app-manifest-192x192.png', '/web-app-manifest-512x512.png'
+  '/icon.svg', '/og-uz.png', '/og-ru.png', '/og-en.png', '/logo.png', '/web-app-manifest-192x192.png', '/web-app-manifest-512x512.png'
 ])
 const unused = []
 for (const file of walk('public')) {
