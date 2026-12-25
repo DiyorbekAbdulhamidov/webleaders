@@ -1,9 +1,9 @@
 import type { Metadata } from 'next'
-import './ramadan.css'
+import '../globals.css'
 
 /**
- * Mavsumiy reklama sahifasi. Asosiy saytdan alohida: o'z <html> qobig'i bor.
- * Faqat reklama havolasi orqali ochiladi, shuning uchun qidiruvdan yopilgan.
+ * Mavsumiy reklama sahifasi. Faqat reklama havolasi orqali ochiladi,
+ * shuning uchun qidiruvdan yopilgan.
  */
 export const metadata: Metadata = {
   metadataBase: new URL('https://webleaders.uz'),
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 export default function RamadanLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="uz">
-      <body className="bg-[#020202]">{children}</body>
+      <body className="bg-[#020202] text-white antialiased">{children}</body>
     </html>
   )
 }

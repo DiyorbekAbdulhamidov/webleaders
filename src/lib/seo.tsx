@@ -25,7 +25,7 @@ export function pageMeta(
 ): Metadata {
   const image = options.image
     ? { url: options.image }
-    : { url: `/og-${lang}.png`, width: 1200, height: 630, alt: meta.title }
+    : { url: '/og-image.png', width: 1200, height: 630, alt: meta.title }
 
   return {
     title: meta.title,
@@ -61,15 +61,15 @@ export function JsonLd({ data }: { data: object | object[] }) {
 
 export const ORG_ID = `${SITE.url}/#organization`
 
-export const organizationLd = (lang: Lang, description: string) => ({
+export const organizationLd = (description: string) => ({
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
   '@id': ORG_ID,
   name: SITE.name,
   description,
   url: SITE.url,
-  logo: `${SITE.url}/web-app-manifest-512x512.png`,
-  image: `${SITE.url}/og-${lang}.png`,
+  logo: `${SITE.url}/logo.png`,
+  image: `${SITE.url}/og-image.png`,
   telephone: SITE.phone,
   priceRange: '1 500 000 UZS+',
   sameAs: [SITE.instagram, SITE.linkedin, SITE.telegram],

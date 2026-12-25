@@ -1,53 +1,89 @@
 'use client'
 
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
+import { Grid3X3 } from 'lucide-react'
 import type { Project } from '@/data/projects'
-import type { Dict, Lang } from '@/i18n'
-import { href } from '@/i18n/paths'
-import ProjectTile from './ProjectTile'
+import { useLanguage } from '@/context/LanguageContext'
+import ProjectCard from './ProjectCard'
 
-type Filter = keyof Dict['work']['filters']
-
-/** Inglizcha yo'nalish nomidan guruh aniqlanadi: u hamma loyihada bor. */
-function groupOf(p: Project): Exclude<Filter, 'all'> {
+/** Kategoriya nomidan filtr kaliti yasaymiz (til-agnostik guruhlash uchun) */
+function categoryKey(p: Project): string {
   const en = p.category.EN.toLowerCase()
-  if (/e-?commerce|store|market/.test(en) && !/crm/.test(en)) return 'ecommerce'
-  if (/crm|erp|booking/.test(en)) return 'crm'
-  if (/educational|lms|school/.test(en)) return 'education'
+  if (en.includes('e-commerce') || en.includes('market')) return 'ecommerce'
+  if (en.includes('crm') || en.includes('erp') || en.includes('booking')) return 'crm'
+  if (en.includes('educational') || en.includes('lms') || en.includes('school')) return 'education'
+  if (en.includes('landing')) return 'landing'
   return 'web'
 }
 
-export default function PortfolioGrid({ projects, lang, filters }: { projects: Project[]; lang: Lang; filters: Dict['work']['filters'] }) {
-  const [filter, setFilter] = useState<Filter>('all')
-  const present = new Set(projects.map(groupOf))
-  const options = (Object.keys(filters) as Filter[]).filter(f => f === 'all' || present.has(f))
-  const shown = filter === 'all' ? projects : projects.filter(p => groupOf(p) === filter)
+const filterLabels: Record<string, { UZ: string; RU: string; EN: string }> = {
+  web: { UZ: 'Veb-Saytlar', RU: 'Веб-сайты', EN: 'Websites' },
+  ecommerce: { UZ: 'E-Commerce', RU: 'E-Commerce', EN: 'E-Commerce' },
+  crm: { UZ: 'CRM / ERP', RU: 'CRM / ERP', EN: 'CRM / ERP' },
+  education: { UZ: 'Ta’lim', RU: 'Образование', EN: 'Education' },
+  landing: { UZ: 'Landing', RU: 'Лендинги', EN: 'Landing' }
+}
+
+export default function PortfolioGrid({ projects }: { projects: Project[] }) {
+  const { t, language } = useLanguage()
+  const [filter, setFilter] = useState<string>('all')
+
+  const categories = useMemo(() => {
+    const keys = new Set(projects.map(categoryKey))
+    return ['all', ...Array.from(keys)]
+  }, [projects])
+
+  const filtered = filter === 'all'
+    ? projects
+    : projects.filter(p => categoryKey(p) === filter)
 
   return (
-    <>
-      <div className="mb-8 flex flex-wrap gap-2">
-        {options.map(f => (
-          <button
-            key={f}
-            type="button"
-            aria-pressed={filter === f}
-            onClick={() => setFilter(f)}
-            className={`min-h-12 rounded-md px-5 font-bold transition-colors ${filter === f ? 'bg-ink text-white' : 'bg-mist hover:bg-line'}`}
-          >
-            {filters[f]}
-          </button>
-        ))}
+    <section className="relative pt-36 pb-24 bg-black text-white overflow-hidden min-h-screen">
+      <div className="wl-glow-faint absolute top-0 right-1/4 w-[600px] h-[600px] max-w-full pointer-events-none" />
+
+      <div className="max-w-7xl mx-auto px-6 relative z-10">
+
+        {/* Sarlavha */}
+        <div className="text-center mb-14 max-w-3xl mx-auto">
+          <div className="wl-reveal inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-green-500/30 bg-green-500/10 text-green-400 text-xs font-bold uppercase tracking-[0.2em] mb-5">
+            <Grid3X3 size={13} />
+            {t.projects.badge}
+          </div>
+          <h1 className="wl-reveal wl-delay-1 text-4xl md:text-6xl font-bold tracking-tight mb-5">
+            {t.projects.title} <span className="text-green-500">{t.projects.subtitle}</span>
+          </h1>
+          <p className="wl-reveal wl-delay-2 text-gray-400 text-base md:text-lg font-light">
+            {t.projects.desc}
+          </p>
+        </div>
+
+        {/* Filtrlar */}
+        <div className="flex flex-wrap justify-center gap-2.5 mb-14">
+          {categories.map((cat) => (
+            <button
+              key={cat}
+              onClick={() => setFilter(cat)}
+              className={`px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer border ${filter === cat
+                ? 'bg-green-500 text-black border-green-500 shadow-[0_0_20px_rgba(34,197,94,0.3)]'
+                : 'bg-white/[0.02] text-gray-400 border-white/[0.08] hover:border-green-500/40 hover:text-white'
+                }`}
+            >
+              {cat === 'all' ? t.projects.filterAll : filterLabels[cat]?.[language] ?? cat}
+            </button>
+          ))}
+        </div>
+
+        {/* Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {filtered.map((project, index) => (
+            <ProjectCard key={project.slug} project={project} index={index} />
+          ))}
+        </div>
+
+        {filtered.length === 0 && (
+          <p className="text-center text-gray-500 py-20 font-mono text-sm">Loyihalar topilmadi</p>
+        )}
       </div>
-      <div className="grid gap-4 md:grid-cols-2 md:gap-6">
-        {shown.map((p, i) => {
-          const wide = i % 5 === 0 && shown.length > 2
-          return (
-            <div key={p.slug} className={wide ? 'md:col-span-2' : ''}>
-              <ProjectTile project={p} to={href(lang, `/portfolio/${p.slug}`)} lang={lang.toUpperCase() as 'UZ'} wide={wide} heading="h2" />
-            </div>
-          )
-        })}
-      </div>
-    </>
+    </section>
   )
 }

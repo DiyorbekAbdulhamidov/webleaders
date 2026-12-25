@@ -4,34 +4,22 @@ Toshkentdagi Webleaders IT-kompaniyasining rasmiy sayti. Next.js (App Router) as
 
 ## Sahifalar
 
-O'zbekcha sahifalar prefikssiz, ruscha `/ru/...`, inglizcha `/en/...` manzilda turadi. Har bir til alohida sahifa, Google uchalasini ham indekslaydi.
-
 | Sahifa | Yo'l | Tavsif |
 |---|---|---|
-| Bosh sahifa | `/` | Ishlar, xizmatlar, jarayon, narxlar, savollar, ariza |
-| Xizmatlar | `/services` | Xizmatlar ro'yxati va ish jarayoni |
-| Xizmat sahifasi | `/services/[slug]` | 6 ta xizmatning har biri uchun: narx, muddat, nimalar kiradi, ishlar, savollar |
-| Portfolio | `/portfolio` | Barcha loyihalar, yo'nalish bo'yicha filtr |
-| Loyiha sahifasi | `/portfolio/[slug]` | Mijoz brendi rangida |
-| Narxlar | `/pricing` | Tariflar. Tugma `/contact?plan=...` ga olib boradi, forma to'lib turadi |
-| Aloqa | `/contact` | Forma va kontaktlar |
-| O'quv markazlari | `/oquv-markazlar` | Nisha sahifasi (faqat uz va ru) |
-| Ramazon aksiyasi | `/ramadan` | Mavsumiy sahifa, qidiruvdan yopilgan |
+| Bosh sahifa | `/` | Hero, xizmatlar, portfolio, narxlar, FAQ, aloqa |
+| Xizmatlar | `/services` | To'liq xizmatlar + ish jarayoni |
+| Xizmat sahifasi | `/services/[slug]` | Har bir xizmat: narx, muddat, tarkib, savollar (`src/content/services.ts`) |
+| Portfolio | `/portfolio` | Barcha loyihalar, kategoriya filtri |
+| Loyiha sahifasi | `/portfolio/[slug]` | Har bir loyiha uchun alohida SEO sahifa |
+| Narxlar | `/pricing` | Tariflar + FAQ (buyurtma modali bilan) |
+| Aloqa | `/contact` | Forma + kontaktlar |
+| O'quv markazlari | `/oquv-markazlar` | Nisha sahifasi, faqat o'zbekcha |
 
-## Nima qayerda
+### Tillar
 
-| Nimani o'zgartirish kerak | Fayl |
-|---|---|
-| Telefon, Telegram, ijtimoiy tarmoqlar | `src/lib/site.ts` |
-| Umumiy matnlar, narxlar, savollar, title va description | `src/i18n/uz.ts`, `ru.ts`, `en.ts` |
-| Xizmat sahifalari | `src/content/services.ts` |
-| O'quv markazlari sahifasi | `src/content/edu.ts` |
-| Portfolio | `src/data/projects.ts` yoki Telegram bot |
-| Ranglar va shrift o'lchamlari | `src/app/globals.css` |
-
-Portfolioga loyiha qo'shganda `color: { bg, fg }` ga mijozning brend rangini yozing. Berilmasa karta yashil chiqadi.
-
-Matnlar katta o'zgarganda `src/lib/seo.tsx` dagi `CONTENT_UPDATED` sanasini ham yangilang: sitemap shu sanani Google'ga beradi.
+O'zbekcha manzillar prefikssiz (`/services`), ruscha `/ru/services`, inglizcha `/en/services`.
+Barcha sahifalar `src/app/[lang]` ichida, prefikssiz manzil `next.config.ts` dagi rewrite orqali `/uz/...` ga tushadi.
+Matnlar `src/i18n`, Google uchun sarlavha va tavsiflar `src/content/meta.ts` da.
 
 ## Ishga tushirish
 
@@ -52,7 +40,7 @@ TELEGRAM_CHAT_ID=-100123456789
 # berilmasa TELEGRAM_CHAT_ID ishlatiladi)
 TELEGRAM_ADMIN_IDS=123456789,987654321
 
-# Webhook xavfsizligi uchun maxfiy kalit (berilmasa /api/telegram?diag=1 yopiq turadi)
+# Webhook xavfsizligi uchun maxfiy kalit (tavsiya etiladi)
 TELEGRAM_WEBHOOK_SECRET=har-qanday-maxfiy-satr
 
 # Vercel'da portfolio saqlash uchun GitHub rejimi (serverless'da MAJBURIY):
@@ -105,8 +93,7 @@ keyin rasmlarni yuboring va `/saqlash` deb yozing. Sayt 1-2 daqiqada yangilanadi
 
 ## SEO
 
-- Uch til alohida manzilda, `hreflang` va `canonical` bilan bog'langan
-- Har sahifada alohida `title`, `description` va ulashish rasmi (`public/og-uz.png`, `og-ru.png`, `og-en.png`)
-- `sitemap.xml` hamma til, xizmat va loyihalarni o'zi yig'adi
-- JSON-LD: ProfessionalService, WebSite, Service, ItemList, CreativeWork, FAQPage, BreadcrumbList
-- `www.webleaders.uz` asosiy domenga yo'naltiriladi
+- Har sahifada alohida `title`, `description`, `canonical`, OpenGraph
+- Dinamik `sitemap.xml` (portfolio sahifalari avtomatik qo'shiladi) va `robots.txt`
+- JSON-LD: Organization, WebSite, OfferCatalog, ItemList, CreativeWork, FAQPage, BreadcrumbList
+- `next/image` AVIF/WebP optimizatsiyasi, lazy-load, security headerlar

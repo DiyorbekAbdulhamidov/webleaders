@@ -1,16 +1,25 @@
 {
-  "name": "Webleaders: sayt, CRM va mobil ilova yaratish",
+  "name": "Webleaders — Sayt Yaratish, CRM va Mobil Ilovalar",
   "short_name": "Webleaders",
-  "description": "Toshkentda sayt, internet-do‘kon, CRM va mobil ilova yaratamiz.",
+  "description": "Toshkentda professional sayt yaratish, CRM/ERP tizimlar, mobil ilovalar va SEO xizmatlari.",
   "lang": "uz",
   "start_url": "/",
   "scope": "/",
   "icons": [
-    { "src": "/web-app-manifest-192x192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "/web-app-manifest-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "/web-app-manifest-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "/web-app-manifest-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/web-app-manifest-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ],
-  "theme_color": "#25d36e",
-  "background_color": "#ffffff",
-  "display": "browser"
+  "theme_color": "#050505",
+  "background_color": "#050505",
+  "display": "standalone"
 }

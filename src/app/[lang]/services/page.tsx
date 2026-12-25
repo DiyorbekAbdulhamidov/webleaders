@@ -1,13 +1,17 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { ContactSection, Process, ServiceList } from '@/components/sections'
+import ServicesSection from '@/components/ServiceSection'
+import ProcessSection from '@/components/ProcessSection'
+import WhyChooseUs from '@/components/MyChooseUs'
+import CTASection from '@/components/CTASection'
+import { meta } from '@/content/meta'
 import { services } from '@/content/services'
 import { getDict, href, isLang } from '@/i18n'
 import { JsonLd, abs, breadcrumbLd, pageMeta } from '@/lib/seo'
 
 export async function generateMetadata({ params }: PageProps<'/[lang]/services'>): Promise<Metadata> {
   const { lang } = await params
-  return isLang(lang) ? pageMeta(lang, '/services', getDict(lang).meta.services) : {}
+  return isLang(lang) ? pageMeta(lang, '/services', meta[lang].services) : {}
 }
 
 export default async function ServicesPage({ params }: PageProps<'/[lang]/services'>) {
@@ -23,7 +27,7 @@ export default async function ServicesPage({ params }: PageProps<'/[lang]/servic
           {
             '@context': 'https://schema.org',
             '@type': 'ItemList',
-            name: t.services.title,
+            name: t.nav.services,
             itemListElement: services.map((s, i) => ({
               '@type': 'ListItem',
               position: i + 1,
@@ -33,9 +37,12 @@ export default async function ServicesPage({ params }: PageProps<'/[lang]/servic
           }
         ]}
       />
-      <ServiceList lang={lang} t={t} heading="h1" />
-      <Process t={t} />
-      <ContactSection lang={lang} t={t} />
+      <div className="bg-black min-h-screen text-white">
+        <ServicesSection asPage />
+        <ProcessSection />
+        <WhyChooseUs />
+        <CTASection />
+      </div>
     </>
   )
 }

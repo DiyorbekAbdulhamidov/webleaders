@@ -1,12 +1,14 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { ContactSection, Faq } from '@/components/sections'
+import Contact from '@/components/Contact'
+import FAQSection from '@/components/FAQSection'
+import { meta } from '@/content/meta'
 import { getDict, href, isLang } from '@/i18n'
-import { JsonLd, ORG_ID, abs, breadcrumbLd, faqLd, pageMeta } from '@/lib/seo'
+import { JsonLd, ORG_ID, abs, breadcrumbLd, pageMeta } from '@/lib/seo'
 
 export async function generateMetadata({ params }: PageProps<'/[lang]/contact'>): Promise<Metadata> {
   const { lang } = await params
-  return isLang(lang) ? pageMeta(lang, '/contact', getDict(lang).meta.contact) : {}
+  return isLang(lang) ? pageMeta(lang, '/contact', meta[lang].contact) : {}
 }
 
 export default async function ContactPage({ params }: PageProps<'/[lang]/contact'>) {
@@ -18,13 +20,20 @@ export default async function ContactPage({ params }: PageProps<'/[lang]/contact
     <>
       <JsonLd
         data={[
-          breadcrumbLd(lang, t.nav.home, [{ name: t.nav.contact, path: '/contact' }]),
-          { '@context': 'https://schema.org', '@type': 'ContactPage', url: abs(href(lang, '/contact')), inLanguage: lang, mainEntity: { '@id': ORG_ID } },
-          faqLd(t.faq.items)
+          {
+            '@context': 'https://schema.org',
+            '@type': 'ContactPage',
+            name: meta[lang].contact.title,
+            url: abs(href(lang, '/contact')),
+            mainEntity: { '@id': ORG_ID }
+          },
+          breadcrumbLd(lang, t.nav.home, [{ name: t.nav.contact, path: '/contact' }])
         ]}
       />
-      <ContactSection lang={lang} t={t} heading="h1" />
-      <Faq title={t.faq.title} items={t.faq.items} tone="white" />
+      <div className="bg-black min-h-screen text-white">
+        <Contact asPage />
+        <FAQSection />
+      </div>
     </>
   )
 }

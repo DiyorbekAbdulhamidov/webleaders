@@ -12,12 +12,34 @@ export interface Project {
   url?: string
   year: number
   featured?: boolean
-  /** Portfolio kartasi rangi: mijoz brendidan olinadi. Berilmasa yashil. */
-  color?: { bg: string; fg: string }
 }
 
 
 export const staticProjects: Project[] = [
+  {
+    slug: 'oloymeva',
+    name: 'Oloy Meva',
+    category: {
+      UZ: 'Internet-do‘kon',
+      RU: 'Интернет-магазин',
+      EN: 'E-commerce store'
+    },
+    desc: {
+      UZ: 'Oloy bozoridagi meva do‘koni uchun onlayn vitrina: savat tanlanadi, buyurtma do‘kon egasining Telegram’iga tushadi.',
+      RU: 'Онлайн-витрина фруктовой лавки на Алайском базаре: клиент выбирает корзину, заказ приходит владельцу в Telegram.',
+      EN: 'An online storefront for a fruit shop at Alay Bazaar in Tashkent. Customers pick a basket and the order lands in the owner’s Telegram.'
+    },
+    longDesc: {
+      UZ: 'Oloy Meva Toshkentdagi Oloy bozorida meva va sovg‘a savatlari sotadi. Mijoz savatni suratiga qarab tanlaydi, narx bo‘yicha saralaydi va ismi bilan raqamini qoldiradi. Buyurtma bazaga yoziladi va do‘kon egasiga Telegram orqali keladi. Narx, chegirma, aksiya va yangi mahsulotni egasi telefonidan o‘zgartiradi, suratning foni avtomatik olib tashlanadi. Dizaynda atlas naqshi va katta narx yozuvlari ishlatilgan, tungi rejim ham bor.',
+      RU: 'Oloy Meva продаёт фрукты и подарочные корзины на Алайском базаре в Ташкенте. Клиент выбирает корзину по фото, фильтрует по цене и оставляет имя и номер. Заказ сохраняется в базе и приходит владельцу в Telegram. Цены, скидки, акции и новые товары владелец меняет с телефона, фон на фото убирается автоматически. В дизайне узор атласа и крупные цены, есть и ночной режим.',
+      EN: 'Oloy Meva sells fruit and gift baskets at Alay Bazaar in Tashkent. Customers choose a basket by photo, filter by price and leave a name and number. The order is saved and sent to the owner in Telegram. The owner changes prices, discounts, promotions and products from a phone, and photo backgrounds are removed automatically. The design uses an atlas silk pattern and oversized prices, with a night mode.'
+    },
+    tech: ['Next.js', 'PostgreSQL', 'Drizzle ORM', 'Telegram Bot'],
+    images: ['/projects/oloymeva1.webp', '/projects/oloymeva2.webp', '/projects/oloymeva3.webp', '/projects/oloymeva4.webp'],
+    url: 'https://oloymeva.uz',
+    year: 2026,
+    featured: true
+  },
   // {
   //   slug: 'biohill',
   //   name: '',
@@ -43,42 +65,17 @@ export const staticProjects: Project[] = [
   //   featured: true
   // },
   {
-    slug: 'oloymeva',
-    name: 'Oloy Meva',
-    category: {
-      UZ: 'Internet-do‘kon',
-      RU: 'Интернет-магазин',
-      EN: 'E-commerce store'
-    },
-    desc: {
-      UZ: 'Oloy bozoridagi meva do‘koni uchun onlayn vitrina: savat tanlanadi, buyurtma do‘kon egasining Telegram’iga tushadi.',
-      RU: 'Онлайн-витрина фруктовой лавки на Алайском базаре: клиент выбирает корзину, заказ приходит владельцу в Telegram.',
-      EN: 'An online storefront for a fruit shop at Alay Bazaar in Tashkent. Customers pick a basket and the order lands in the owner’s Telegram.'
-    },
-    longDesc: {
-      UZ: 'Oloy Meva Toshkentdagi Oloy bozorida meva va sovg‘a savatlari sotadi. Mijoz savatni suratiga qarab tanlaydi, narx bo‘yicha saralaydi va ismi bilan raqamini qoldiradi. Buyurtma bazaga yoziladi va do‘kon egasiga Telegram orqali keladi. Narx, chegirma, aksiya va yangi mahsulotni egasi telefonidan o‘zgartiradi, suratning foni avtomatik olib tashlanadi. Dizaynda atlas naqshi va katta narx yozuvlari ishlatilgan, tungi rejim ham bor.',
-      RU: 'Oloy Meva продаёт фрукты и подарочные корзины на Алайском базаре в Ташкенте. Клиент выбирает корзину по фото, фильтрует по цене и оставляет имя и номер. Заказ сохраняется в базе и приходит владельцу в Telegram. Цены, скидки, акции и новые товары владелец меняет с телефона, фон на фото убирается автоматически. В дизайне узор атласа и крупные цены, есть и ночной режим.',
-      EN: 'Oloy Meva sells fruit and gift baskets at Alay Bazaar in Tashkent. Customers choose a basket by photo, filter by price and leave a name and number. The order is saved and sent to the owner in Telegram. The owner changes prices, discounts, promotions and products from a phone, and photo backgrounds are removed automatically. The design uses an atlas silk pattern and oversized prices, with a night mode.'
-    },
-    tech: ['Next.js', 'PostgreSQL', 'Drizzle ORM', 'Telegram Bot'],
-    images: ['/projects/oloymeva1.webp', '/projects/oloymeva2.webp', '/projects/oloymeva3.webp', '/projects/oloymeva4.webp'],
-    url: 'https://oloymeva.uz',
-    year: 2026,
-    featured: true,
-    color: { bg: '#15603f', fg: '#fbf3e4' }
-  },
-  {
     slug: 'hilaledu',
     name: 'Hilal Edu',
     category: {
-      UZ: 'Ta’lim platformasi (LMS)',
+      UZ: 'Ta’lim LMS Platformasi',
       RU: 'Образовательная LMS-платформа',
-      EN: 'Educational LMS platform'
+      EN: 'Educational LMS Platform'
     },
     desc: {
-      UZ: 'Toshkentdagi turk tili markazi sayti: kurslar katalogi, onlayn yozilish va daraja testlari.',
-      RU: 'Сайт центра турецкого языка в Ташкенте: каталог курсов, онлайн-запись и тесты уровня.',
-      EN: 'A website for a Turkish language center in Tashkent, with a course catalog, online enrollment and level tests.'
+      UZ: 'Yuqori yuklamalarga chidamli, ta’lim jarayonlarini raqamlashtiruvchi kompleks ta’lim platformasi.',
+      RU: 'Устойчивая к высоким нагрузкам комплексная образовательная платформа, цифровизирующая учебный процесс.',
+      EN: 'Highly scalable educational LMS engineered to digitalize academic operations at scale.'
     },
     longDesc: {
       UZ: 'Hilal Edu — Toshkentdagi professional turk tili markazi uchun yaratilgan zamonaviy ta’lim platformasi. Kurslar katalogi, onlayn ro‘yxatdan o‘tish, daraja testlari va SEO-optimallashtirilgan kontent arxitekturasi orqali markaz organik trafikni bir necha barobar oshirdi. Sayt Next.js asosida qurilgan bo‘lib, Google PageSpeed’da yuqori ball bilan ishlaydi.',
@@ -89,21 +86,20 @@ export const staticProjects: Project[] = [
     images: ['/projects/hilal1.webp', '/projects/hilal2.webp', '/projects/hilal3.webp', '/projects/hilal4.webp'],
     url: 'https://hilaledu.uz',
     year: 2026,
-    color: { bg: '#cdf1e6', fg: '#06281a' },
     featured: true
   },
   {
     slug: 'toybron',
     name: 'ToyBron AI Ecosystem',
     category: {
-      UZ: 'Marketpleys va CRM',
-      RU: 'Маркетплейс и CRM',
-      EN: 'Marketplace and CRM'
+      UZ: 'AI Marketplace & Super-CRM',
+      RU: 'AI Marketplace & Super-CRM',
+      EN: 'AI Marketplace & Super-CRM'
     },
     desc: {
-      UZ: 'To‘yxonalar va tadbir xizmatlari uchun AI-platforma: bron, narxlar, moliya va mijozlar bitta tizimda.',
-      RU: 'AI-платформа для банкетных залов и event-услуг: бронирование, цены, финансы и клиенты в одной системе.',
-      EN: 'An AI platform for banquet halls and event services: booking, pricing, finance and clients in one system.'
+      UZ: 'Sun’iy intellektga asoslangan ekotizim. Operatsion, moliyaviy va logistika jarayonlarini to‘liq avtomatlashtirish.',
+      RU: 'Экосистема на базе искусственного интеллекта. Полная автоматизация операционных, финансовых и логистических процессов.',
+      EN: 'Ecosystem based on artificial intelligence. Full automation of operational, financial, and logistical processes.'
     },
     longDesc: {
       UZ: 'ToyBron — to‘yxonalar va tadbir xizmatlari bozorini raqamlashtiruvchi AI-ekotizim. Platformada bron qilish, narxlash, moliyaviy hisobot va mijozlar bilan ishlash jarayonlari yagona Super-CRM ichida avtomatlashtirilgan. Sun’iy intellekt tavsiyalar tizimi mijozga eng mos to‘yxonani tanlashda yordam beradi, biznes egalariga esa bandlik prognozi va daromad analitikasini taqdim etadi.',
@@ -114,21 +110,20 @@ export const staticProjects: Project[] = [
     images: ['/projects/toybron1.webp', '/projects/toybron2.webp', '/projects/toybron3.webp', '/projects/toybron4.webp'],
     url: 'https://toybron.vercel.app/',
     year: 2026,
-    color: { bg: '#151c2f', fg: '#ffffff' },
     featured: true
   },
   {
     slug: 'lutsente',
     name: 'Lutsente',
     category: {
-      UZ: 'Korporativ sayt',
-      RU: 'Корпоративный сайт',
-      EN: 'Corporate website'
+      UZ: 'Premium Korporativ Sayt',
+      RU: 'Премиальный корпоративный сайт',
+      EN: 'Premium Corporate Website'
     },
     desc: {
-      UZ: 'Biznesga Wi-Fi marketing va analitika xizmatini beradigan kompaniyaning uch tilli sayti.',
-      RU: 'Трёхъязычный сайт компании, которая предлагает бизнесу Wi-Fi-маркетинг и аналитику.',
-      EN: 'A three-language website for a company offering Wi-Fi marketing and analytics to businesses.'
+      UZ: 'Xalqaro xoldingning raqamli nufuzi. Uch tilda to‘liq sinxronlashgan korporativ resurs.',
+      RU: 'Цифровой авторитет международного холдинга. Полностью синхронизированный корпоративный ресурс на трех языках.',
+      EN: 'Digital footprint of a multinational holding. Corporate resource synchronized across 3 languages.'
     },
     longDesc: {
       UZ: 'Lutsente — biznes uchun Wi-Fi marketing va analitika xizmatlarini taqdim etuvchi kompaniyaning korporativ sayti. Mahsulot taqdimoti, uch tilli kontent boshqaruvi va zamonaviy animatsiyalar bilan brend nufuzini raqamli muhitda mustahkamlaydi. Framer Motion asosidagi silliq o‘tishlar va premium UI foydalanuvchini xizmat buyurtma qilishga yo‘naltiradi.',
@@ -139,21 +134,20 @@ export const staticProjects: Project[] = [
     images: ['/projects/lutsente1.webp', '/projects/lutsente2.webp', '/projects/lutsente3.webp', '/projects/lutsente4.webp'],
     url: 'https://lutsente.uz',
     year: 2026,
-    color: { bg: '#6a28e0', fg: '#ffffff' },
     featured: true
   },
   {
     slug: 'adizone',
     name: 'Adizone Education',
     category: {
-      UZ: 'Ta’lim platformasi',
+      UZ: 'Ta’lim Platformasi',
       RU: 'Образовательная платформа',
-      EN: 'Educational platform'
+      EN: 'Educational Platform'
     },
     desc: {
-      UZ: 'Turk tili va abituriyentlar markazi uchun sayt, CRM va Telegram-bot. Arizalar tizimga o‘zi tushadi.',
-      RU: 'Сайт, CRM и Telegram-бот для центра турецкого языка и подготовки абитуриентов. Заявки сами попадают в систему.',
-      EN: 'A website, CRM and Telegram bot for a Turkish language and university-prep center. Applications go straight into the system.'
+      UZ: 'Ta’lim muassasalari zanjiri uchun ERP yechim. Talabalar va to‘lovlar hisobini to‘liq avtomatlashtirish.',
+      RU: 'ERP-решение для сетей учебных заведений. Полная автоматизация учета студентов и платежей.',
+      EN: 'ERP infrastructure for academy chains. Full automation of student management, billing, and certification.'
     },
     longDesc: {
       UZ: 'Adizone — Toshkentdagi professional turk tili va abituriyentlar markazi uchun raqamli platforma. Kurslar, o‘qituvchilar va natijalar taqdimoti bilan birga, ichki boshqaruv uchun CRM va Telegram bot integratsiyasi joriy qilingan. Ariza oqimi avtomatlashtirilib, administratsiya yuki sezilarli kamaytirildi.',
@@ -164,21 +158,20 @@ export const staticProjects: Project[] = [
     images: ['/projects/adizone1.webp', '/projects/adizone2.webp', '/projects/adizone3.webp', '/projects/adizone4.webp'],
     url: 'https://adizone.uz',
     year: 2026,
-    color: { bg: '#b91c2c', fg: '#ffffff' },
     featured: true
   },
   {
     slug: 'kochirish',
     name: 'Kochirish Xizmati',
     category: {
-      UZ: 'Logistika uchun landing',
-      RU: 'Лендинг для логистики',
-      EN: 'Logistics landing page'
+      UZ: 'Logistika Landing Page',
+      RU: 'Логистический Landing Page',
+      EN: 'Logistics Landing Page'
     },
     desc: {
-      UZ: 'Ko‘chirish va sklad xizmati sahifasi: kalkulyator narxni hisoblaydi, buyurtma Telegram’ga tushadi.',
-      RU: 'Страница сервиса переездов и хранения: калькулятор считает цену, заказ приходит в Telegram.',
-      EN: 'A page for a moving and storage service: a calculator works out the price and the order arrives in Telegram.'
+      UZ: 'Logistika sohasida samarali yechim. Murakkab tarif kalkulyatori va real vaqtdagi buyurtmalar.',
+      RU: 'Эффективное решение в сфере логистики. Сложный тарифный калькулятор и заказы в реальном времени.',
+      EN: 'A leading logistics web core featuring a multi-variable tariff calculator and real-time ordering.'
     },
     longDesc: {
       UZ: 'Kochirish.uz — professional ko‘chirish xizmati va sklad saqlash kompaniyasining yuqori konversiyali landing sahifasi. Ko‘p parametrli tarif kalkulyatori mijozga narxni bir zumda hisoblab beradi, buyurtmalar Telegram orqali real vaqtda operatorga tushadi. Mobile-first dizayn va lokal SEO tufayli sayt qidiruvda yetakchi pozitsiyalarni egalladi.',
@@ -189,21 +182,20 @@ export const staticProjects: Project[] = [
     images: ['/projects/move1.webp', '/projects/move2.webp', '/projects/move3.webp', '/projects/move4.png'],
     // Sayt hozir ochilmaydi, havola vaqtincha olingan
     year: 2025,
-    color: { bg: '#1546d8', fg: '#ffffff' },
-    featured: true
+    featured: false
   },
   {
     slug: 'zarnigor',
     name: 'Zarnigor Wedding',
     category: {
-      UZ: 'CRM va bron tizimi',
+      UZ: 'CRM & Bron Tizimi',
       RU: 'CRM и система бронирования',
-      EN: 'CRM and booking system'
+      EN: 'Bespoke CRM & Booking'
     },
     desc: {
-      UZ: 'To‘y liboslari ijarasi uchun tizim: katalog, bron kalendari va moliyaviy hisob.',
-      RU: 'Система для проката свадебных нарядов: каталог, календарь бронирования и финансовый учёт.',
-      EN: 'A system for a wedding dress rental business: catalog, booking calendar and finances.'
+      UZ: 'Premium ijara industriyasi uchun ERP yechim. Bron tizimi va moliyaviy hisob-kitobni avtomatlashtirish.',
+      RU: 'ERP-решение для индустрии премиальной аренды. Автоматизация системы бронирования и финансового учета.',
+      EN: 'Bespoke ERP architecture for the luxury rental industry, featuring booking systems and automated ledgering.'
     },
     longDesc: {
       UZ: 'Zarnigor Wedding — premium to‘y liboslari ijarasi biznesining raqamli platformasi. Katalog, bron kalendari va moliyaviy hisob-kitob yagona tizimda birlashtirilgan. Har bir libos bandligi real vaqtda kuzatiladi, mijoz oqimi CRM orqali boshqariladi va biznes egasi mobil qurilmadan to‘liq nazoratga ega.',
@@ -214,21 +206,20 @@ export const staticProjects: Project[] = [
     images: ['/projects/zarnigor1.png', '/projects/zarnigor2.png', '/projects/zarnigor3.webp', '/projects/zarnigor4.webp'],
     url: 'https://wedding-homes-crm.vercel.app/',
     year: 2025,
-    color: { bg: '#e9cf9d', fg: '#2b1c06' },
     featured: true
   },
   {
     slug: 'gogermany',
     name: 'GoGermany Consulting',
     category: {
-      UZ: 'Konsalting agentligi sayti',
-      RU: 'Сайт консалтингового агентства',
-      EN: 'Consulting agency website'
+      UZ: 'Konsalting Agentligi Sayti',
+      RU: 'Портал международного консалтинга',
+      EN: 'International Consulting Portal'
     },
     desc: {
-      UZ: 'Germaniyada ta’lim va ish bo‘yicha agentlik sayti: xizmatlar, ariza formalari va muvaffaqiyat tarixlari.',
-      RU: 'Сайт агентства по учёбе и работе в Германии: услуги, формы заявок и истории успеха.',
-      EN: 'A website for an agency that helps people study and work in Germany: services, application forms and success stories.'
+      UZ: 'Konsalting xizmatlari uchun optimallashgan, Yevropa standartlari asosidagi raqamli platforma.',
+      RU: 'Оптимизированная цифровая платформа для консалтинговых услуг на базе европейских стандартов.',
+      EN: 'A high-conversion international consulting engine architected according to European visual standards.'
     },
     longDesc: {
       UZ: 'GoGermany — Germaniyada ta’lim va ish bo‘yicha konsalting agentligining raqamli platformasi. Xizmatlar taqdimoti, ariza formalari va muvaffaqiyat tarixlarini o‘z ichiga olgan sayt Yevropa vizual standartlariga mos ravishda loyihalashtirilgan. Konversiyaga yo‘naltirilgan UX mijozlarni konsultatsiyaga yozilishga samarali yetaklaydi.',
@@ -239,21 +230,20 @@ export const staticProjects: Project[] = [
     images: ['/projects/ger(1).webp', '/projects/ger(2).webp', '/projects/ger(3).png', '/projects/ger(4).png'],
     url: 'https://gogermany-nu.vercel.app/',
     year: 2025,
-    color: { bg: '#f49a1a', fg: '#1c1002' },
 
   },
   {
     slug: 'jetour',
     name: 'Jetour Uzbekistan',
     category: {
-      UZ: 'Avtosalon promo-sayti',
+      UZ: 'Avtosalon Promo Sayt',
       RU: 'Промо-сайт автобренда',
-      EN: 'Car brand promo site'
+      EN: 'Automotive Digital Experience'
     },
     desc: {
-      UZ: 'Avtobrend sayti: 3D ko‘rinish, modellar katalogi va test-drayvga yozilish formasi.',
-      RU: 'Сайт автобренда с 3D-визуализацией, каталогом моделей и записью на тест-драйв.',
-      EN: 'A car brand site with 3D visuals, a model catalog and test-drive sign-up.'
+      UZ: 'Premium avtobrend uchun promo-platforma. Dinamika va nufuzni vizual yetkazish.',
+      RU: 'Промо-платформа для автобренда премиум-класса. Визуальная передача динамики и статуса.',
+      EN: 'Premium car brand promo platform delivering mechanical power and aesthetics visually.'
     },
     longDesc: {
       UZ: 'Jetour Uzbekistan — premium avtobrend uchun yaratilgan promo-platforma. Three.js asosidagi 3D vizualizatsiya va GSAP animatsiyalari avtomobil dinamikasini ekranda his qilish imkonini beradi. Modellar katalogi, texnik xususiyatlar va test-drayvga yozilish formasi bilan to‘liq marketing vositasi sifatida ishlaydi.',
@@ -263,21 +253,20 @@ export const staticProjects: Project[] = [
     tech: ['Next.js', 'Three.js', 'GSAP'],
     images: ['/projects/jetour1.webp', '/projects/jetour2.webp', '/projects/jetour3.webp', '/projects/jetour4.webp'],
     url: 'https://jetour-app.vercel.app/',
-    year: 2023,
-    color: { bg: '#2a2e33', fg: '#ffffff' }
+    year: 2023
   },
   {
     slug: 'dono',
     name: 'Dono-Dance',
     category: {
-      UZ: 'Raqs maktabi platformasi',
+      UZ: 'Raqs Maktabi Platformasi',
       RU: 'Платформа школы танцев',
-      EN: 'Dance school platform'
+      EN: 'Dance School Platform'
     },
     desc: {
-      UZ: 'O‘quvchi jadval va natijalarini, ota-ona to‘lov va davomatni shaxsiy kabinetda ko‘radi.',
-      RU: 'Ученики видят расписание и результаты, родители следят за оплатой и посещаемостью в личном кабинете.',
-      EN: 'Students see schedules and results; parents follow payments and attendance in their own account.'
+      UZ: 'Raqamli o‘quv platformasi. Ota-onalar va o‘quvchilar uchun shaxsiy kabinetlar ekotizimi.',
+      RU: 'Цифровая учебная платформа. Экосистема личных кабинетов для родителей и учащихся.',
+      EN: 'Educational infrastructure with dedicated portals for students, parents, and billing managers.'
     },
     longDesc: {
       UZ: 'Dono-Dance — raqs maktabi uchun raqamli o‘quv platformasi. O‘quvchilar jadval va natijalarni, ota-onalar to‘lovlar va davomatni shaxsiy kabinetlar orqali kuzatib boradi. Administratsiya uchun guruhlar, o‘qituvchilar va moliya boshqaruvi yagona panelda jamlangan.',
@@ -287,21 +276,20 @@ export const staticProjects: Project[] = [
     tech: ['WordPress', 'PHP', 'Custom Theme'],
     images: ['/projects/dance1.webp', '/projects/dance2.webp', '/projects/dance3.webp', '/projects/dance4.webp'],
     url: 'https://webleaders-project-dance.vercel.app/',
-    year: 2023,
-    color: { bg: '#a81f86', fg: '#ffffff' }
+    year: 2023
   },
   {
     slug: 'telmee',
     name: 'Telmee Market',
     category: {
-      UZ: 'Marketpleys',
-      RU: 'Маркетплейс',
-      EN: 'E-commerce marketplace'
+      UZ: 'E-Commerce Platforma',
+      RU: 'Маркетплейс нового поколения',
+      EN: 'Next-Gen E-Commerce Market'
     },
     desc: {
-      UZ: 'Do‘konlar va oddiy sotuvchilar uchun marketpleys: chat, buyurtma kuzatuvi va sotuvchi kabineti.',
-      RU: 'Маркетплейс для магазинов и частных продавцов: чат, отслеживание заказов и кабинет продавца.',
-      EN: 'A marketplace for shops and private sellers, with chat, order tracking and seller accounts.'
+      UZ: 'Yuqori tezlikdagi marketpleys. B2C va P2P savdo modellarini qo‘llab-quvvatlovchi elektron tijorat yechimi.',
+      RU: 'Высокоскоростной маркетплейс. Электронное торговое решение, поддерживающее модели B2C и P2P.',
+      EN: 'Highly optimized digital marketplace managing hybrid B2C and P2P transaction commerce rails.'
     },
     longDesc: {
       UZ: 'Telmee Market — B2C va P2P savdo modellarini birlashtiruvchi yuqori tezlikdagi marketpleys. MERN stack va Socket.io asosida qurilgan tizim real vaqtdagi chat, buyurtma kuzatuvi va sotuvchi kabinetlarini taqdim etadi. Mahsulot katalogi yuqori yuklamalarga mo‘ljallangan arxitekturada ishlaydi.',
@@ -310,7 +298,7 @@ export const staticProjects: Project[] = [
     },
     tech: ['MERN Stack', 'Socket.io', 'Real-time'],
     images: ['/projects/telmee1.webp', '/projects/telmee2.webp', '/projects/telmee3.webp', '/projects/telmee4.webp'],
-    year: 2022,
-    color: { bg: '#fbcb3f', fg: '#1f1700' }
+    // Sayt hozir ochilmaydi, havola vaqtincha olingan
+    year: 2022
   }
 ]

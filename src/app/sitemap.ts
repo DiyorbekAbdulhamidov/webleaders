@@ -1,5 +1,4 @@
 import type { MetadataRoute } from 'next'
-import { EDU_LANGS } from '@/content/edu'
 import { services } from '@/content/services'
 import { LANGS, href, type Lang } from '@/i18n'
 import { getAllProjects } from '@/lib/projects'
@@ -23,7 +22,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     ...['/', '/services', '/portfolio', '/pricing', '/contact'].flatMap(p => entries(p)),
     ...services.flatMap(s => entries(`/services/${s.slug}`)),
-    ...entries('/oquv-markazlar', EDU_LANGS),
+    ...entries('/oquv-markazlar', ['uz']),
     ...projects.flatMap(p => entries(`/portfolio/${p.slug}`, LANGS, p.images))
   ]
 }
