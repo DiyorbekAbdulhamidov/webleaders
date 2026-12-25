@@ -14,6 +14,21 @@ const escapeHtml = (text: string): string => {
     .replace(/'/g, "&#039;")
 }
 
+/* Bitta manzildan 10 daqiqada 5 tadan ortiq ariza qabul qilinmaydi.
+   Xotira har server nusxasida alohida, lekin oddiy spamni to'xtatishga yetadi. */
+const WINDOW = 10 * 60 * 1000
+const LIMIT = 5
+const hits = new Map<string, number[]>()
+
+function tooMany(ip: string): boolean {
+  const now = Date.now()
+  const recent = (hits.get(ip) ?? []).filter(time => now - time < WINDOW)
+  recent.push(now)
+  hits.set(ip, recent)
+  if (hits.size > 1000) for (const [key, times] of hits) if (now - times[times.length - 1] > WINDOW) hits.delete(key)
+  return recent.length > LIMIT
+}
+
 export async function POST(req: Request) {
   try {
     // 1. Protokol va format xavfsizligini tekshirish
@@ -25,11 +40,14 @@ export async function POST(req: Request) {
       )
     }
 
-    const body = await req.json()
-    const { name, phone, plan } = body
+    const body: unknown = await req.json().catch(() => null)
+    const { name, phone, plan } = (body && typeof body === 'object' ? body : {}) as Record<string, unknown>
 
-    // 2. Korporativ ma'lumotlar yaxlitligini tekshirish
-    if (!name || !phone || !plan) {
+    // 2. Korporativ ma'lumotlar yaxlitligini tekshirish (matn bo'lmagan qiymat ham rad etiladi)
+    if (
+      typeof name !== 'string' || typeof phone !== 'string' || typeof plan !== 'string' ||
+      !name.trim() || !plan.trim() || phone.replace(/\D/g, '').length < 9
+    ) {
       return NextResponse.json(
         { success: false, message: "Tashabbus ma'lumotlari to'liq emas" },
         { status: 400 }
@@ -41,6 +59,14 @@ export async function POST(req: Request) {
       return NextResponse.json(
         { success: false, message: "Axborot hajmi o'rnatilgan limitdan yuqori" },
         { status: 400 }
+      )
+    }
+
+    const ip = req.headers.get('x-forwarded-for')?.split(',')[0].trim() || 'local'
+    if (tooMany(ip)) {
+      return NextResponse.json(
+        { success: false, message: "Juda ko'p so'rov. Birozdan keyin urinib ko'ring" },
+        { status: 429 }
       )
     }
 

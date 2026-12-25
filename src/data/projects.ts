@@ -16,6 +16,30 @@ export interface Project {
 
 
 export const staticProjects: Project[] = [
+  {
+    slug: 'oloymeva',
+    name: 'Oloy Meva',
+    category: {
+      UZ: 'Internet-do‘kon',
+      RU: 'Интернет-магазин',
+      EN: 'E-commerce store'
+    },
+    desc: {
+      UZ: 'Oloy bozoridagi meva do‘koni uchun onlayn vitrina: savat tanlanadi, buyurtma do‘kon egasining Telegram’iga tushadi.',
+      RU: 'Онлайн-витрина фруктовой лавки на Алайском базаре: клиент выбирает корзину, заказ приходит владельцу в Telegram.',
+      EN: 'An online storefront for a fruit shop at Alay Bazaar in Tashkent. Customers pick a basket and the order lands in the owner’s Telegram.'
+    },
+    longDesc: {
+      UZ: 'Oloy Meva Toshkentdagi Oloy bozorida meva va sovg‘a savatlari sotadi. Mijoz savatni suratiga qarab tanlaydi, narx bo‘yicha saralaydi va ismi bilan raqamini qoldiradi. Buyurtma bazaga yoziladi va do‘kon egasiga Telegram orqali keladi. Narx, chegirma, aksiya va yangi mahsulotni egasi telefonidan o‘zgartiradi, suratning foni avtomatik olib tashlanadi. Dizaynda atlas naqshi va katta narx yozuvlari ishlatilgan, tungi rejim ham bor.',
+      RU: 'Oloy Meva продаёт фрукты и подарочные корзины на Алайском базаре в Ташкенте. Клиент выбирает корзину по фото, фильтрует по цене и оставляет имя и номер. Заказ сохраняется в базе и приходит владельцу в Telegram. Цены, скидки, акции и новые товары владелец меняет с телефона, фон на фото убирается автоматически. В дизайне узор атласа и крупные цены, есть и ночной режим.',
+      EN: 'Oloy Meva sells fruit and gift baskets at Alay Bazaar in Tashkent. Customers choose a basket by photo, filter by price and leave a name and number. The order is saved and sent to the owner in Telegram. The owner changes prices, discounts, promotions and products from a phone, and photo backgrounds are removed automatically. The design uses an atlas silk pattern and oversized prices, with a night mode.'
+    },
+    tech: ['Next.js', 'PostgreSQL', 'Drizzle ORM', 'Telegram Bot'],
+    images: ['/projects/oloymeva1.webp', '/projects/oloymeva2.webp', '/projects/oloymeva3.webp', '/projects/oloymeva4.webp'],
+    url: 'https://oloymeva.uz',
+    year: 2026,
+    featured: true
+  },
   // {
   //   slug: 'biohill',
   //   name: '',
@@ -156,9 +180,9 @@ export const staticProjects: Project[] = [
     },
     tech: ['Landing Page', 'SEO', 'Mobile First', 'Telegram API'],
     images: ['/projects/move1.webp', '/projects/move2.webp', '/projects/move3.webp', '/projects/move4.png'],
-    url: 'https://kochirish.uz',
+    // Sayt hozir ochilmaydi, havola vaqtincha olingan
     year: 2025,
-    featured: true
+    featured: false
   },
   {
     slug: 'zarnigor',
@@ -274,7 +298,7 @@ export const staticProjects: Project[] = [
     },
     tech: ['MERN Stack', 'Socket.io', 'Real-time'],
     images: ['/projects/telmee1.webp', '/projects/telmee2.webp', '/projects/telmee3.webp', '/projects/telmee4.webp'],
-    url: 'https://telmee.uz/',
+    // Sayt hozir ochilmaydi, havola vaqtincha olingan
     year: 2022
   }
 ]

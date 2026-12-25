@@ -1,28 +1,24 @@
 import type { Metadata } from 'next'
+import { notFound } from 'next/navigation'
 import EduCenterLanding from '@/components/EduCenterLanding'
+import { JsonLd, breadcrumbLd, pageMeta } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: 'O‘quv Markazlari Uchun Sayt va CRM Tizim',
-  description:
-    'Toshkentdagi o‘quv markazlari uchun sayt, qabul formasi va talaba/to‘lov hisobi tizimi. Vizitka 2.5 mln, Markaz+ 6.5 mln, to‘liq avtomatlashtirish 14 mln so‘mdan. Hilal Edu va Adizone loyihalari mualliflaridan.',
-  keywords: [
-    'o‘quv markaz uchun sayt',
-    'oquv markaz sayt yaratish',
-    'ta’lim markazi sayti',
-    'o‘quv markaz CRM',
-    'talaba hisobi dasturi',
-    'o‘quv markaz avtomatlashtirish',
-    'сайт для учебного центра ташкент',
-    'CRM для учебного центра'
-  ],
-  alternates: { canonical: '/oquv-markazlar' },
-  openGraph: {
-    title: 'O‘quv Markazlari Uchun Sayt va CRM — Webleaders',
-    description:
-      'Ariza tungi soat 3 da ham qabul qilinadi, Telegramingizga tushadi va panelda hisobga olinadi. Hilal Edu va Adizone mualliflaridan.',
-    url: 'https://webleaders.uz/oquv-markazlar',
-    images: ['/og-image.png']
-  }
+/** Nisha sahifasi: matni faqat o'zbekcha, shuning uchun boshqa tilda ochilmaydi. */
+const PATH = '/oquv-markazlar'
+
+export async function generateMetadata({ params }: PageProps<'/[lang]/oquv-markazlar'>): Promise<Metadata> {
+  const { lang } = await params
+  if (lang !== 'uz') return {}
+  return pageMeta(
+    'uz',
+    PATH,
+    {
+      title: 'O‘quv markazlari uchun sayt va CRM, 2,5 mln so‘mdan | Webleaders',
+      description:
+        'Toshkentdagi o‘quv markazlari uchun sayt, qabul formasi, talaba va to‘lov hisobi. Vizitka 2,5 mln, Markaz+ 6,5 mln, avtomatlashtirish 14 mln so‘mdan.'
+    },
+    { langs: ['uz'] }
+  )
 }
 
 const serviceJsonLd = {
@@ -105,29 +101,18 @@ const faqJsonLd = {
   ]
 }
 
-const breadcrumbJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Bosh sahifa', item: 'https://webleaders.uz' },
-    { '@type': 'ListItem', position: 2, name: 'O‘quv markazlari uchun', item: 'https://webleaders.uz/oquv-markazlar' }
-  ]
-}
+export default async function OquvMarkazlarRoute({ params }: PageProps<'/[lang]/oquv-markazlar'>) {
+  const { lang } = await params
+  if (lang !== 'uz') notFound()
 
-export default function OquvMarkazlarRoute() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      <JsonLd
+        data={[
+          serviceJsonLd,
+          faqJsonLd,
+          breadcrumbLd('uz', 'Bosh sahifa', [{ name: 'O‘quv markazlari uchun', path: PATH }])
+        ]}
       />
       <EduCenterLanding />
     </>

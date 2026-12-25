@@ -6,7 +6,7 @@ import { ArrowUpRight, Phone, Send } from 'lucide-react'
 import { useLanguage } from '@/context/LanguageContext'
 
 export default function CTASection() {
-  const { t } = useLanguage()
+  const { t, href } = useLanguage()
 
   return (
     <section className="relative py-20 bg-black text-white overflow-hidden">
@@ -31,7 +31,7 @@ export default function CTASection() {
 
             <div className="flex flex-col sm:flex-row lg:flex-col gap-3 w-full sm:w-auto flex-shrink-0">
               <Link
-                href="/contact"
+                href={href('/contact')}
                 className="group h-14 px-8 rounded-full bg-green-500 text-black font-bold text-sm flex items-center justify-center gap-2 hover:bg-green-400 hover:shadow-[0_0_35px_rgba(34,197,94,0.4)] transition-all duration-300"
               >
                 {t.cta.btn}

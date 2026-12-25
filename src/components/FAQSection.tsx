@@ -5,7 +5,7 @@ import Reveal from '@/components/Reveal'
 import { HelpCircle, Plus } from 'lucide-react'
 import { useLanguage } from '@/context/LanguageContext'
 
-export default function FAQSection() {
+export default function FAQSection({ items }: { items?: { q: string; a: string }[] }) {
   const { t } = useLanguage()
   const [openIndex, setOpenIndex] = useState<number | null>(0)
 
@@ -28,7 +28,7 @@ export default function FAQSection() {
 
         {/* Accordion */}
         <div className="space-y-3">
-          {t.faq.items.map((item, i) => {
+          {(items ?? t.faq.items).map((item, i) => {
             const isOpen = openIndex === i
             return (
               <Reveal

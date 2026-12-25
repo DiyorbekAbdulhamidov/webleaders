@@ -492,7 +492,8 @@ export async function GET(req: Request) {
   if (url.searchParams.get('diag') === '1') {
     const secret = process.env.TELEGRAM_WEBHOOK_SECRET
     const provided = url.searchParams.get('key') || req.headers.get('x-diag-key')
-    if (secret && provided !== secret) {
+    // Diagnostika repoga commit yozadi. Kalit sozlanmagan bo'lsa ham hamma uchun yopiq.
+    if (!secret || provided !== secret) {
       return NextResponse.json({ ok: false, error: 'unauthorized' }, { status: 401 })
     }
     const diag = await diagnostics()

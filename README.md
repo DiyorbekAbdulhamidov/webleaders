@@ -8,10 +8,18 @@ Toshkentdagi Webleaders IT-kompaniyasining rasmiy sayti. Next.js (App Router) as
 |---|---|---|
 | Bosh sahifa | `/` | Hero, xizmatlar, portfolio, narxlar, FAQ, aloqa |
 | Xizmatlar | `/services` | To'liq xizmatlar + ish jarayoni |
+| Xizmat sahifasi | `/services/[slug]` | Har bir xizmat: narx, muddat, tarkib, savollar (`src/content/services.ts`) |
 | Portfolio | `/portfolio` | Barcha loyihalar, kategoriya filtri |
 | Loyiha sahifasi | `/portfolio/[slug]` | Har bir loyiha uchun alohida SEO sahifa |
 | Narxlar | `/pricing` | Tariflar + FAQ (buyurtma modali bilan) |
 | Aloqa | `/contact` | Forma + kontaktlar |
+| O'quv markazlari | `/oquv-markazlar` | Nisha sahifasi, faqat o'zbekcha |
+
+### Tillar
+
+O'zbekcha manzillar prefikssiz (`/services`), ruscha `/ru/services`, inglizcha `/en/services`.
+Barcha sahifalar `src/app/[lang]` ichida, prefikssiz manzil `next.config.ts` dagi rewrite orqali `/uz/...` ga tushadi.
+Matnlar `src/i18n`, Google uchun sarlavha va tavsiflar `src/content/meta.ts` da.
 
 ## Ishga tushirish
 

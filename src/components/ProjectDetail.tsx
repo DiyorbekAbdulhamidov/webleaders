@@ -9,7 +9,7 @@ import { useLanguage } from '@/context/LanguageContext'
 import ProjectCard from './ProjectCard'
 
 export default function ProjectDetail({ project, others }: { project: Project; others: Project[] }) {
-  const { t, language } = useLanguage()
+  const { t, language, href } = useLanguage()
 
   return (
     <article className="relative pt-32 pb-24 bg-black text-white overflow-hidden min-h-screen">
@@ -19,7 +19,7 @@ export default function ProjectDetail({ project, others }: { project: Project; o
 
         {/* Orqaga */}
         <Link
-          href="/portfolio"
+          href={href('/portfolio')}
           className="inline-flex items-center gap-2 text-gray-400 hover:text-green-400 text-sm font-medium transition-colors mb-10 group"
         >
           <ArrowLeft size={16} className="transition-transform group-hover:-translate-x-1" />
@@ -91,7 +91,7 @@ export default function ProjectDetail({ project, others }: { project: Project; o
                   </a>
                 )}
                 <Link
-                  href={`/contact?ref=${project.slug}`}
+                  href={href(`/contact?ref=${encodeURIComponent(project.name)}`)}
                   className="group w-full py-4 rounded-xl border border-white/10 text-white font-semibold text-sm hover:border-green-500/40 hover:bg-white/[0.03] transition-all duration-300 flex items-center justify-center gap-2"
                 >
                   {t.projects.detail.orderSimilar}

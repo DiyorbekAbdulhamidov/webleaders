@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from 'react'
 import { Phone, Send, X, MessageCircle } from 'lucide-react'
-import { usePathname } from 'next/navigation'
 import { useLanguage } from '@/context/LanguageContext'
 
 /**
@@ -15,7 +14,6 @@ export default function FloatingContact() {
   const { t } = useLanguage()
   const [open, setOpen] = useState(false)
   const [visible, setVisible] = useState(false)
-  const pathname = usePathname()
 
   useEffect(() => {
     const onScroll = () => setVisible(window.scrollY > 300)
@@ -23,8 +21,6 @@ export default function FloatingContact() {
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
-
-  if (pathname === '/ramadan') return null
 
   return (
     /*

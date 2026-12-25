@@ -7,10 +7,6 @@ import { MapPin, Phone, Mail, Send, Loader2 } from 'lucide-react'
 import { useLanguage } from '@/context/LanguageContext'
 import { formatPhone, isPhoneComplete, PHONE_PREFIX, PHONE_MAX_LENGTH } from '@/lib/phone'
 
-const sanitizeInput = (input: string) => {
-  return input.replace(/[<>&/"']/g, '')
-}
-
 export default function Contact({ asPage = false }: { asPage?: boolean }) {
   const { t } = useLanguage()
   const HeadingTag = asPage ? 'h1' : 'h2'
@@ -25,6 +21,17 @@ export default function Contact({ asPage = false }: { asPage?: boolean }) {
   const [canSubmit, setCanSubmit] = useState(true)
 
   const MESSAGE_LIMIT = 200
+
+  // Loyiha yoki xizmat sahifasidan kelgan bo'lsa, nima kerakligini oldindan yozib qo'yamiz
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    const project = params.get('ref')?.slice(0, 80)
+    const service = params.get('service')?.slice(0, 80)
+    const message = project ? `${t.projects.detail.orderSimilar}: ${project}` : service
+    // Manzil parametrlari faqat brauzerda bor, sahifa esa statik yig'iladi
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (message) setForm(prev => (prev.message ? prev : { ...prev, message }))
+  }, [t])
 
   // localStorage'ni faqat mount'dan keyin o'qish mumkin (serverda mavjud emas)
   useEffect(() => {
@@ -46,7 +53,8 @@ export default function Contact({ asPage = false }: { asPage?: boolean }) {
   const handleChange = (e: { target: { name: string; value: string } }) => {
     const { name, value } = e.target
 
-    if (name === 'name' && /[^a-zA-Zа-яА-ЯёЁ\s'-]/.test(value)) return
+    // Istalgan alifbo harfi va o‘zbekcha tutuq belgilarining hamma ko'rinishi: O'tkir, Oʻtkir, O‘tkir, Ўткир
+    if (name === 'name' && /[^\p{L}\p{M}\s'’‘ʻʼ`.-]/u.test(value)) return
 
     if (name === 'message' && value.length > MESSAGE_LIMIT) return
 
@@ -66,8 +74,8 @@ export default function Contact({ asPage = false }: { asPage?: boolean }) {
 
     setSubmitting(true)
 
-    const cleanName = sanitizeInput(form.name.trim())
-    const cleanMessage = sanitizeInput(form.message.trim())
+    const cleanName = form.name.trim()
+    const cleanMessage = form.message.trim()
 
     if (cleanName.length < 3) {
       toast.error(t.toast.nameError)
@@ -154,7 +162,7 @@ export default function Contact({ asPage = false }: { asPage?: boolean }) {
               {[
                 { icon: Phone, label: t.contactSection.infoPhone, value: '+998 20 012 77 07', href: 'tel:+998200127707' },
                 { icon: Send, label: t.contactSection.infoTelegram, value: '@webleadersuz', href: 'https://t.me/webleadersuz' },
-                { icon: MapPin, label: t.contactSection.infoLoc, value: 'Toshkent sh., Yashnobod tumani', href: null },
+                { icon: MapPin, label: t.contactSection.infoLoc, value: t.footer.address, href: null },
                 { icon: Mail, label: t.contactSection.infoEmail, value: 'info@webleaders.uz', href: 'mailto:info@webleaders.uz' }
               ].map((item, index) => (
                 <div key={index} className="flex items-start gap-5 group cursor-pointer">
@@ -186,10 +194,11 @@ export default function Contact({ asPage = false }: { asPage?: boolean }) {
 
               <div className="space-y-6">
                 <div className="space-y-2">
-                  <label className="text-xs text-gray-500 uppercase tracking-wider ml-1">{t.contactSection.inputName}</label>
+                  <label htmlFor="wl-name" className="text-xs text-gray-500 uppercase tracking-wider ml-1">{t.contactSection.inputName}</label>
                   <div className={`relative transition-all duration-300 ${focused === 'name' ? 'scale-[1.02]' : ''}`}>
                     <input
                       type="text"
+                      id="wl-name"
                       name="name"
                       placeholder={t.contactSection.inputName}
                       value={form.name}
@@ -203,10 +212,11 @@ export default function Contact({ asPage = false }: { asPage?: boolean }) {
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-xs text-gray-500 uppercase tracking-wider ml-1">{t.contactSection.inputPhone}</label>
+                  <label htmlFor="wl-phone" className="text-xs text-gray-500 uppercase tracking-wider ml-1">{t.contactSection.inputPhone}</label>
                   <div className={`relative transition-all duration-300 ${focused === 'phone' ? 'scale-[1.02]' : ''}`}>
                     <input
                       type="tel"
+                      id="wl-phone"
                       name="phone"
                       value={form.phone}
                       onChange={handleChange}
@@ -223,7 +233,7 @@ export default function Contact({ asPage = false }: { asPage?: boolean }) {
 
                 <div className="space-y-2">
                   <div className="flex justify-between ml-1">
-                    <label className="text-xs text-gray-500 uppercase tracking-wider">{t.contactSection.inputMsg}</label>
+                    <label htmlFor="wl-message" className="text-xs text-gray-500 uppercase tracking-wider">{t.contactSection.inputMsg}</label>
                     <span className={`text-[10px] transition-colors duration-300 ${getCounterColor()}`}>
                       ({form.message.length}/{MESSAGE_LIMIT})
                     </span>
@@ -231,6 +241,7 @@ export default function Contact({ asPage = false }: { asPage?: boolean }) {
 
                   <div className={`relative transition-all duration-300 ${focused === 'message' ? 'scale-[1.02]' : ''}`}>
                     <textarea
+                      id="wl-message"
                       name="message"
                       rows={4}
                       maxLength={MESSAGE_LIMIT}

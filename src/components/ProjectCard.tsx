@@ -8,7 +8,7 @@ import type { Project } from '@/data/projects'
 import { useLanguage } from '@/context/LanguageContext'
 
 export default function ProjectCard({ project, index = 0 }: { project: Project; index?: number }) {
-  const { t, language } = useLanguage()
+  const { t, language, href } = useLanguage()
   const mainImage = project.images?.[0]
 
   // Spotlight pozitsiyasi — React state emas, to'g'ridan-to'g'ri CSS
@@ -29,7 +29,7 @@ export default function ProjectCard({ project, index = 0 }: { project: Project; 
       {/* Spotlight hover effekti */}
       <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-30 bg-[radial-gradient(400px_circle_at_var(--mouse-x)_var(--mouse-y),rgba(34,197,94,0.06),transparent_80%)]" />
 
-      <Link href={`/portfolio/${project.slug}`} className="block" aria-label={`${project.name} — ${t.projects.btnDetails}`}>
+      <Link href={href(`/portfolio/${project.slug}`)} className="block" aria-label={`${project.name} — ${t.projects.btnDetails}`}>
         <div className="relative w-full aspect-[16/10] overflow-hidden bg-white/[0.02]">
           {mainImage ? (
             <Image

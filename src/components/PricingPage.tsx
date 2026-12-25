@@ -13,10 +13,6 @@ import { formatPhone, isPhoneComplete, PHONE_PREFIX, PHONE_MAX_LENGTH } from '@/
 // three.js faqat desktopda, alohida chunk sifatida yuklanadi
 const QuantumCore = dynamic(() => import('@/components/three/QuantumCore'), { ssr: false })
 
-const sanitizeInput = (input: string) => {
-  return input.replace(/[<>&/"']/g, '')
-}
-
 // --- MAIN PRICING PAGE COMPONENT ---
 export default function PricingPage({ asPage = false }: { asPage?: boolean }) {
   const { t, language } = useLanguage()
@@ -86,7 +82,7 @@ export default function PricingPage({ asPage = false }: { asPage?: boolean }) {
     }
 
     setLoading(true)
-    const cleanName = sanitizeInput(name.trim())
+    const cleanName = name.trim()
 
     if (cleanName.length < 3) {
       toast.error(t.toast.nameError)

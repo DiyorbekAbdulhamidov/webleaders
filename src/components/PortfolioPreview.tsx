@@ -7,7 +7,7 @@ import { useLanguage } from '@/context/LanguageContext'
 import ProjectCard from './ProjectCard'
 
 export default function PortfolioPreview({ projects }: { projects: Project[] }) {
-  const { t } = useLanguage()
+  const { t, href } = useLanguage()
 
   return (
     <section id="projects" className="relative py-24 bg-black text-white overflow-hidden">
@@ -41,7 +41,7 @@ export default function PortfolioPreview({ projects }: { projects: Project[] }) 
         {/* Hammasini ko'rish */}
         <div className="mt-14 flex justify-center">
           <Link
-            href="/portfolio"
+            href={href('/portfolio')}
             className="group inline-flex items-center gap-3 px-8 py-4 rounded-full border border-white/10 text-white font-semibold text-sm hover:border-green-500/50 hover:bg-green-500/[0.05] transition-all duration-300"
           >
             {t.projects.btnAll}

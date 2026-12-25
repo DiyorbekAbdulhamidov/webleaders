@@ -3,23 +3,29 @@
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { useLanguage, LangType } from '@/context/LanguageContext'
+import { useLanguage } from '@/context/LanguageContext'
+import { href as langHref, stripLang } from '@/i18n/paths'
+import type { Lang } from '@/i18n'
 import { usePathname } from 'next/navigation'
 import { ArrowUpRight, Phone } from 'lucide-react'
 
-const langOptions: { code: LangType; label: string }[] = [
-  { code: 'UZ', label: "O'zbekcha" },
-  { code: 'RU', label: 'Русский' },
-  { code: 'EN', label: 'English' }
+const langOptions: { lang: Lang; code: string; label: string }[] = [
+  { lang: 'uz', code: 'UZ', label: "O'zbekcha" },
+  { lang: 'ru', code: 'RU', label: 'Русский' },
+  { lang: 'en', code: 'EN', label: 'English' }
 ]
 
+/** Faqat o'zbekcha sahifalar: boshqa tilga o'tilsa bosh sahifa ochiladi. */
+const UZ_ONLY = ['/oquv-markazlar']
+
 export default function Header() {
-  const { language, setLanguage, t } = useLanguage()
+  const { language, t, href } = useLanguage()
   const [isOpen, setIsOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [isLangMenuOpen, setIsLangMenuOpen] = useState(false)
   const [imageError, setImageError] = useState(false)
-  const pathname = usePathname()
+  // Serverda o'zbekcha sahifa ichki `/uz/...` manzilida render bo'ladi
+  const pathname = stripLang(usePathname())
   const [prevPathname, setPrevPathname] = useState(pathname)
 
   // Sahifa almashganda menyuni yopamiz (render paytida — effekt kaskadisiz)
@@ -55,8 +61,6 @@ export default function Header() {
     return () => document.removeEventListener('click', close)
   }, [isLangMenuOpen])
 
-  if (pathname === '/ramadan') return null
-
   const navLinks = [
     { href: '/', label: t.nav.home },
     { href: '/services', label: t.nav.services },
@@ -65,8 +69,11 @@ export default function Header() {
     { href: '/contact', label: t.nav.contact },
   ]
 
-  const isActive = (href: string) =>
-    href === '/' ? pathname === '/' : pathname.startsWith(href)
+  const isActive = (path: string) =>
+    path === '/' ? pathname === '/' : pathname.startsWith(path)
+
+  const langLink = (lang: Lang) =>
+    langHref(lang, lang !== 'uz' && UZ_ONLY.includes(pathname) ? '/' : pathname)
 
   return (
     <>
@@ -80,7 +87,7 @@ export default function Header() {
         <div className="max-w-7xl mx-auto flex items-center justify-between px-5 sm:px-8">
 
           {/* LOGO */}
-          <Link href="/" className="relative z-[101] flex items-center" aria-label="Webleaders — Bosh sahifa">
+          <Link href={href('/')} className="relative z-[101] flex items-center" aria-label="Webleaders — Bosh sahifa">
             <div className="relative w-[150px] h-[38px] flex items-center">
               {!imageError ? (
                 <Image
@@ -106,7 +113,7 @@ export default function Header() {
               {navLinks.map((link) => (
                 <Link
                   key={link.href}
-                  href={link.href}
+                  href={href(link.href)}
                   className={`relative text-[11px] font-semibold tracking-[0.2em] uppercase transition-colors duration-300 py-1 group ${isActive(link.href) ? 'text-white' : 'text-gray-400 hover:text-white'
                     }`}
                 >
@@ -137,27 +144,26 @@ export default function Header() {
                 className="wl-pop absolute top-full right-0 mt-4 w-32 bg-[#09090b] border border-white/[0.08] rounded-xl shadow-2xl p-1 z-50 overflow-hidden"
               >
                 {langOptions.map((langOpt) => (
-                  <button
+                  <Link
                     key={langOpt.code}
-                    onClick={() => {
-                      setLanguage(langOpt.code)
-                      setIsLangMenuOpen(false)
-                    }}
+                    href={langLink(langOpt.lang)}
+                    hrefLang={langOpt.lang}
+                    onClick={() => setIsLangMenuOpen(false)}
                     tabIndex={isLangMenuOpen ? 0 : -1}
-                    className={`w-full px-3 py-2 text-left text-[10px] tracking-widest font-medium uppercase rounded-lg transition-all cursor-pointer ${language === langOpt.code
+                    className={`block w-full px-3 py-2 text-left text-[10px] tracking-widest font-medium uppercase rounded-lg transition-all cursor-pointer ${language === langOpt.code
                       ? 'text-white bg-white/5 font-bold'
                       : 'text-gray-500 hover:text-white hover:bg-white/[0.02]'
                       }`}
                   >
                     {langOpt.label}
-                  </button>
+                  </Link>
                 ))}
               </div>
             </div>
 
             {/* CTA */}
             <Link
-              href="/contact"
+              href={href('/contact')}
               className="group px-6 py-2.5 bg-green-500 text-black text-[10px] font-bold tracking-[0.2em] uppercase rounded-full hover:bg-green-400 hover:shadow-[0_0_25px_rgba(34,197,94,0.4)] transition-all duration-300 flex items-center gap-1.5"
             >
               {t.nav.btn}
@@ -197,7 +203,7 @@ export default function Header() {
               style={{ ['--wl-i' as string]: i }}
             >
               <Link
-                href={link.href}
+                href={href(link.href)}
                 onClick={() => setIsOpen(false)}
                 tabIndex={isOpen ? 0 : -1}
                 className={`w-full text-left text-4xl font-bold tracking-tight py-3 flex items-baseline gap-4 group ${isActive(link.href) ? 'text-green-400' : 'text-gray-300 active:text-white'
@@ -215,15 +221,17 @@ export default function Header() {
             <span className="text-gray-600 text-[10px] tracking-widest uppercase font-semibold">Til / Язык</span>
             <div className="flex gap-5">
               {langOptions.map((langOpt) => (
-                <button
+                <Link
                   key={langOpt.code}
-                  onClick={() => setLanguage(langOpt.code)}
+                  href={langLink(langOpt.lang)}
+                  hrefLang={langOpt.lang}
+                  onClick={() => setIsOpen(false)}
                   tabIndex={isOpen ? 0 : -1}
                   className={`text-xs font-bold tracking-widest uppercase transition-all cursor-pointer ${language === langOpt.code ? 'text-green-400' : 'text-gray-600'
                     }`}
                 >
                   {langOpt.code}
-                </button>
+                </Link>
               ))}
             </div>
           </div>
@@ -237,7 +245,7 @@ export default function Header() {
           </a>
 
           <Link
-            href="/contact"
+            href={href('/contact')}
             onClick={() => setIsOpen(false)}
             tabIndex={isOpen ? 0 : -1}
             className="w-full py-4 bg-green-500 text-black font-bold text-xs tracking-[0.2em] uppercase text-center rounded-2xl active:scale-[0.98] transition-transform shadow-[0_0_30px_rgba(34,197,94,0.25)]"

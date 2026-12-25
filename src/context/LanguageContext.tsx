@@ -1,89 +1,45 @@
 'use client'
 
-import { createContext, useContext, useState, ReactNode, useEffect, useMemo, useCallback } from 'react'
-import uz, { type Translations } from '@/i18n/uz'
-
-export type LangType = 'UZ' | 'RU' | 'EN'
+import { createContext, useContext, ReactNode, useLayoutEffect, useMemo } from 'react'
+import { href as langHref } from '@/i18n/paths'
+import type { Lang, LangType, Translations } from '@/i18n'
 
 /**
- * Tillar alohida chunk'larda.
+ * Til manzildan olinadi: `/services` o'zbekcha, `/ru/services` ruscha.
  *
- * Ilgari uchala tilning barcha matnlari (76 KB / 26 KB gz) har bir sahifaga
- * yuklanardi — holbuki tashrif buyuruvchilarning katta qismi faqat o'zbekchani
- * ko'radi. Endi UZ statik, RU va EN esa faqat tanlanganda yuklanadi.
+ * Ilgari til faqat brauzerda almashardi va qidiruv tizimlari ruscha va
+ * inglizcha matnni umuman ko'rmasdi. Endi server to'g'ri tilda render qiladi,
+ * bu kontekst faqat tayyor matnlarni komponentlarga yetkazadi.
  */
-const loaders: Record<Exclude<LangType, 'UZ'>, () => Promise<{ default: Translations }>> = {
-  RU: () => import('@/i18n/ru'),
-  EN: () => import('@/i18n/en')
-}
-
 interface LanguageContextType {
   language: LangType
-  setLanguage: (lang: LangType) => void
   t: Translations
+  /** Ichki havolani joriy tilga moslaydi: `/contact` -> `/ru/contact` */
+  href: (path: string) => string
 }
+
+let hydrated = false
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined)
 
-export const LanguageProvider = ({ children }: { children: ReactNode }) => {
-  const [language, setLanguage] = useState<LangType>('UZ')
-  const [dict, setDict] = useState<Translations>(uz)
-
-  const applyLanguage = useCallback((lang: LangType) => {
-    if (lang === 'UZ') {
-      setDict(uz)
-      setLanguage('UZ')
-      return
-    }
-    loaders[lang]()
-      .then(mod => {
-        setDict(mod.default)
-        setLanguage(lang)
-      })
-      .catch(() => {
-        // Chunk yuklanmasa o'zbekchada qolamiz — sahifa buzilmaydi
-      })
-  }, [])
-
-  // Saqlangan tilni faqat mount'dan keyin o'qiymiz. useState initializer'da
-  // o'qib bo'lmaydi — server 'UZ' render qiladi, hydration mos kelmay qoladi.
-  useEffect(() => {
+export const LanguageProvider = ({ lang, t, children }: { lang: Lang; t: Translations; children: ReactNode }) => {
+  useLayoutEffect(() => {
     // Hydration yakunlandi — layout'dagi "3 soniyalik himoya" taymeri
     // scroll-reveal klassini olib tashlamasin.
     document.documentElement.setAttribute('data-wl-ready', '')
+    // Til almashganda React <html> ni yangidan quradi va inline skript qo'ygan
+    // klass yo'qoladi. Usiz scroll animatsiyalari ishlamay qolardi.
+    if (hydrated) document.documentElement.classList.add('wl-js')
+    hydrated = true
+  }, [lang])
 
-    let savedLang: string | null = null
-    try {
-      savedLang = localStorage.getItem('lang')
-    } catch {
-      // Private rejim / cookie bloklangan — standart til bilan davom etamiz
-    }
-    if (savedLang === 'RU' || savedLang === 'EN') {
-      // localStorage faqat klientda mavjud, shuning uchun bu holatni
-      // useState initializer'da hal qilib bo'lmaydi — server doim UZ render
-      // qiladi va hydration mos kelishi shart.
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      applyLanguage(savedLang)
-    }
-  }, [applyLanguage])
-
-  const handleSetLanguage = useCallback(
-    (lang: LangType) => {
-      applyLanguage(lang)
-      try {
-        localStorage.setItem('lang', lang)
-      } catch {
-        // Saqlab bo'lmasa ham til shu sessiyada almashaveradi
-      }
-    },
-    [applyLanguage]
-  )
-
-  // Har bir renderda yangi obyekt yaratilsa, kontekstdagi BARCHA komponentlar
-  // qayta render bo'ladi. useMemo shuni to'xtatadi.
   const value = useMemo(
-    () => ({ language, setLanguage: handleSetLanguage, t: dict }),
-    [language, dict, handleSetLanguage]
+    () => ({
+      language: lang.toUpperCase() as LangType,
+      t,
+      href: (path: string) => langHref(lang, path)
+    }),
+    [lang, t]
   )
 
   return (

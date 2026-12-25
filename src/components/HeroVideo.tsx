@@ -10,7 +10,7 @@ import { use3DEnabled } from '@/hooks/use3DEnabled'
 const HeroGalaxy = dynamic(() => import('@/components/three/HeroGalaxy'), { ssr: false })
 
 export default function HeroVideo() {
-  const { t } = useLanguage()
+  const { t, href } = useLanguage()
   const enable3D = use3DEnabled()
 
   return (
@@ -74,7 +74,7 @@ export default function HeroVideo() {
           {/* CTA tugmalar */}
           <div className="wl-reveal wl-delay-3 flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
             <Link
-              href="/contact"
+              href={href('/contact')}
               className="group w-full sm:w-auto h-14 px-9 rounded-full bg-green-500 text-black font-bold text-sm tracking-wide shadow-[0_4px_30px_rgba(34,197,94,0.35)] hover:bg-green-400 hover:scale-[1.03] active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-2"
             >
               {t.hero.btnPrimary}
@@ -82,7 +82,7 @@ export default function HeroVideo() {
             </Link>
 
             <Link
-              href="/portfolio"
+              href={href('/portfolio')}
               className="w-full sm:w-auto h-14 px-9 rounded-full bg-transparent text-white font-medium text-sm tracking-wide border border-white/15 hover:bg-white/5 hover:border-white/30 transition-all duration-300 flex items-center justify-center gap-2"
             >
               <FolderOpen size={17} className="text-green-400" />

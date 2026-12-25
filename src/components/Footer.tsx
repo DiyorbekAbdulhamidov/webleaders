@@ -3,14 +3,10 @@
 import { Phone, Mail, MapPin, Instagram, Linkedin, Send, ArrowUpRight } from 'lucide-react'
 import Link from 'next/link'
 import { useLanguage } from '@/context/LanguageContext'
-import { usePathname } from 'next/navigation'
 
 export default function Footer() {
-  const { t } = useLanguage()
+  const { t, href } = useLanguage()
   const currentYear = new Date().getFullYear()
-  const pathname = usePathname()
-
-  if (pathname === '/ramadan') return null
 
   const navLinks = [
     { name: t.nav.home, href: '/' },
@@ -37,7 +33,7 @@ export default function Footer() {
 
           {/* BRAND */}
           <div className="xl:col-span-4 space-y-5">
-            <Link href="/" className="inline-block group">
+            <Link href={href('/')} className="inline-block group">
               <span className="text-2xl font-black tracking-tighter text-white transition-transform duration-300 block group-hover:scale-[1.01]">
                 WEB<span className="text-green-500">LEADERS</span>
               </span>
@@ -69,7 +65,7 @@ export default function Footer() {
             <ul className="space-y-3.5">
               {navLinks.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className="text-gray-400 hover:text-green-400 text-sm font-light transition-colors flex items-center gap-2 group">
+                  <Link href={href(item.href)} className="text-gray-400 hover:text-green-400 text-sm font-light transition-colors flex items-center gap-2 group">
                     <span className="w-1 h-1 rounded-full bg-green-500 opacity-0 scale-0 group-hover:opacity-100 group-hover:scale-100 transition-all duration-200" />
                     {item.name}
                   </Link>
@@ -134,7 +130,7 @@ export default function Footer() {
             </p>
             <div className="flex flex-col gap-3">
               <Link
-                href="/contact"
+                href={href('/contact')}
                 className="group flex items-center justify-center gap-2 w-full py-3.5 bg-green-500 text-black font-bold text-xs uppercase tracking-widest rounded-xl hover:bg-green-400 hover:shadow-[0_0_25px_rgba(34,197,94,0.3)] transition-all"
               >
                 {t.cta.btn}

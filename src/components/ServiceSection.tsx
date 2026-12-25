@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import Link from 'next/link'
 import dynamic from 'next/dynamic'
 import Reveal from '@/components/Reveal'
 import {
@@ -27,8 +28,11 @@ const icons = [
   LifeBuoy
 ]
 
+/** Kartalar tartibida (i18n: services.list) */
+const slugs = ['sayt-yaratish', 'mobil-ilova', 'crm-erp', 'seo', 'internet-dokon', 'texnik-yordam']
+
 export default function ServicesSection({ asPage = false }: { asPage?: boolean }) {
-  const { t } = useLanguage()
+  const { t, href } = useLanguage()
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
   const HeadingTag = asPage ? 'h1' : 'h2'
   const enable3D = use3DEnabled()
@@ -103,6 +107,11 @@ export default function ServicesSection({ asPage = false }: { asPage?: boolean }
 
                 {/* Neon Bottom Gauge line */}
                 <div className="absolute bottom-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-green-500 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000 ease-in-out" />
+
+                {/* Butun karta xizmat sahifasiga olib boradi */}
+                <Link href={href(`/services/${slugs[index]}`)} className="absolute inset-0 z-20 rounded-3xl">
+                  <span className="sr-only">{service.title}</span>
+                </Link>
               </Reveal>
             )
           })}

@@ -2,11 +2,8 @@
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
-import { Montserrat, Inter } from "next/font/google";
+import { inter, montserrat } from "./fonts";
 import { ArrowRight, ShieldCheck, TrendingUp, Users, LayoutTemplate, Database } from "lucide-react";
-
-const montserrat = Montserrat({ subsets: ["latin"], weight: ["400", "500", "700", "800", "900"] });
-const inter = Inter({ subsets: ["latin"], weight: ["300", "400", "500"] });
 
 export default function EduCenterUniversalPremium() {
   const [formData, setFormData] = useState({ name: "", phone: "", centerName: "" });
@@ -78,7 +75,7 @@ export default function EduCenterUniversalPremium() {
             <span className={`text-[#d4af37] font-bold text-[9px] md:text-sm tracking-[0.1em] md:tracking-[0.2em] uppercase ${montserrat.className}`}>O‘quv Markazlari Uchun Maxsus</span>
           </div>
 
-          <h1 className={`${montserrat.className} text-[2.5rem] leading-[1.05] sm:text-5xl md:text-7xl lg:text-[5rem] font-black tracking-tighter mb-6 md:mb-8 text-white drop-shadow-2xl uppercase break-words w-full`}>
+          <h1 className={`${montserrat.className} text-[2.5rem] leading-[1.05] sm:text-5xl md:text-6xl xl:text-[4.25rem] font-black tracking-tighter mb-6 md:mb-8 text-white drop-shadow-2xl uppercase break-words w-full`}>
             O‘quvchilarni <br className="hidden sm:block" />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-red-800">Yo‘qotishni</span> <br />
             To‘xtating.

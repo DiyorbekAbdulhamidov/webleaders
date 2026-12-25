@@ -1,5 +1,17 @@
 import type { NextConfig } from 'next'
 
+/**
+ * Til manzillari:
+ *   /services      -> o'zbekcha (ichkarida /uz/services)
+ *   /ru/services   -> ruscha
+ *   /en/services   -> inglizcha
+ *
+ * O'zbekcha manzillar prefikssiz qoladi, shuning uchun Google'dagi eski
+ * havolalar va o'rinlar saqlanadi.
+ */
+const UNPREFIXED =
+  '/:path((?!uz(?:/|$)|ru(?:/|$)|en(?:/|$)|api(?:/|$)|ramadan(?:/|$)|_next/|_vercel/|.*\\.).+)'
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
@@ -18,6 +30,31 @@ const nextConfig: NextConfig = {
   experimental: {
     // Ushbu paketlardan faqat ishlatilgan ikonka/funksiyalar bundle'ga tushadi
     optimizePackageImports: ['lucide-react']
+  },
+
+  async redirects() {
+    return [
+      {
+        // www va www'siz manzil bir xil sahifa berardi: Google uchun dublikat
+        source: '/:path*',
+        has: [{ type: 'host', value: 'www.webleaders.uz' }],
+        destination: 'https://webleaders.uz/:path*',
+        permanent: true
+      },
+      { source: '/uz', destination: '/', permanent: true },
+      { source: '/uz/:path*', destination: '/:path*', permanent: true }
+    ]
+  },
+
+  async rewrites() {
+    return {
+      beforeFiles: [
+        { source: '/', destination: '/uz' },
+        { source: UNPREFIXED, destination: '/uz/:path' }
+      ],
+      afterFiles: [],
+      fallback: []
+    }
   },
 
   async headers() {
