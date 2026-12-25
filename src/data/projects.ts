@@ -65,6 +65,30 @@ export const staticProjects: Project[] = [
     featured: true
   },
   {
+    slug: 'moslik',
+    name: 'Moslik',
+    category: {
+      UZ: 'Buxgalteriya Tizimi',
+      RU: 'Система для бухгалтеров',
+      EN: 'Accounting System'
+    },
+    desc: {
+      UZ: 'Bank ko‘chirmasi va faktura ro‘yxatini solishtirib, farqi bor kontragentlarni ajratib beradigan onlayn tizim.',
+      RU: 'Онлайн-система, которая сверяет банковскую выписку со списком счетов-фактур и показывает контрагентов с расхождениями.',
+      EN: 'An online system that matches a bank statement against an invoice list and flags every counterparty that does not add up.'
+    },
+    longDesc: {
+      UZ: 'Moslik O‘zbekistondagi buxgalterlar uchun qilingan. Buxgalter bank ko‘chirmasi va fakturalar ro‘yxatini Excel yoki CSV holida yuklaydi. Tizim ularni har bir kontragent bo‘yicha solishtiradi va qayerda faktura yoki pul yetishmayotganini ko‘rsatadi. Akt sverki, qarzdorlik yoshi va Excel hisobot ham shu yerda tayyor bo‘ladi. Interfeys o‘zbek (lotin va kirill), rus va ingliz tillarida.',
+      RU: 'Moslik сделан для бухгалтеров Узбекистана. Бухгалтер загружает банковскую выписку и список счетов-фактур в Excel или CSV. Система сверяет их по каждому контрагенту и показывает, где не хватает фактуры или оплаты. Акт сверки, возраст задолженности и отчёт в Excel готовятся здесь же. Интерфейс на узбекском (латиница и кириллица), русском и английском.',
+      EN: 'Moslik is built for accountants in Uzbekistan. They upload a bank statement and an invoice list as Excel or CSV. The system compares the two for every counterparty and shows where an invoice or a payment is missing. Reconciliation acts, debt ageing and Excel reports come from the same place. The interface runs in Uzbek (Latin and Cyrillic), Russian and English.'
+    },
+    tech: ['Next.js', 'TypeScript', 'Firebase', 'ExcelJS'],
+    images: ['/projects/moslik1.webp', '/projects/moslik2.webp', '/projects/moslik3.webp', '/projects/moslik4.webp'],
+    url: 'https://www.moslik.uz',
+    year: 2026,
+    featured: false
+  },
+  {
     slug: 'hilaledu',
     name: 'Hilal Edu',
     category: {
@@ -83,7 +107,7 @@ export const staticProjects: Project[] = [
       EN: 'Hilal Edu is a modern educational platform for a professional Turkish language center in Tashkent. A course catalog, online enrollment, level tests and SEO-optimized content architecture multiplied the center\'s organic traffic. Built with Next.js, it scores high on Google PageSpeed.'
     },
     tech: ['Next.js', 'SEO', 'Shadcn UI', 'Tailwind CSS'],
-    images: ['/projects/hilal1.webp', '/projects/hilal2.webp', '/projects/hilal3.webp', '/projects/hilal4.webp'],
+    images: ['/projects/hilaledu1.webp', '/projects/hilaledu2.webp', '/projects/hilaledu3.webp', '/projects/hilaledu4.webp'],
     url: 'https://hilaledu.uz',
     year: 2026,
     featured: true
@@ -159,6 +183,54 @@ export const staticProjects: Project[] = [
     url: 'https://adizone.uz',
     year: 2026,
     featured: true
+  },
+  {
+    slug: 'cambridge-school',
+    name: 'Cambridge School',
+    category: {
+      UZ: 'Vebinar Landing Page',
+      RU: 'Лендинг вебинара',
+      EN: 'Webinar Landing Page'
+    },
+    desc: {
+      UZ: 'Xususiy maktabning grant vebinari uchun landing: teskari sanoq, dastur va Telegram orqali ro‘yxatdan o‘tish.',
+      RU: 'Лендинг вебинара о грантах частной школы: обратный отсчёт, программа и запись через Telegram.',
+      EN: 'A landing page for a private school’s grant webinar, with a countdown, the programme and sign-up through Telegram.'
+    },
+    longDesc: {
+      UZ: 'Toshkentdagi Cambridge xalqaro maktabi 2026-yil avgustda ota-onalar uchun grant haqida bepul vebinar o‘tkazdi. Landing shu vebinarga odam yig‘ish uchun qilingan: grant shartlari, vebinar dasturi, efirgacha teskari sanoq va bitta asosiy tugma. Instagram reklamasidan kirgan odamda Telegram ko‘pincha ilovada ochilmaydi, shuning uchun sahifa buni aniqlab, ilovaning o‘zini ochadi. Reklama natijasi Meta Pixel orqali kuzatiladi.',
+      RU: 'Международная школа Cambridge в Ташкенте провела в августе 2026 года бесплатный вебинар о грантах для родителей. Лендинг собирал на него участников: условия гранта, программа, обратный отсчёт до эфира и одна главная кнопка. У тех, кто приходит из рекламы в Instagram, Telegram часто не открывается в приложении, поэтому страница распознаёт это и запускает само приложение. Результат рекламы отслеживается через Meta Pixel.',
+      EN: 'Cambridge international school in Tashkent ran a free webinar on grants for parents in August 2026. This page gathered the audience: grant terms, programme, a countdown to the broadcast and one main button. For visitors coming from Instagram ads, Telegram often fails to open in the app, so the page detects this and launches the app itself. Ad results are tracked with Meta Pixel.'
+    },
+    tech: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Meta Pixel'],
+    images: ['/projects/cambridge1.webp', '/projects/cambridge2.webp', '/projects/cambridge3.webp', '/projects/cambridge4.webp'],
+    url: 'https://cambridge-school-vebinar.vercel.app',
+    year: 2026,
+    featured: false
+  },
+  {
+    slug: 'bekzod-chorshanbiyev',
+    name: 'Bekzod Chorshanbiyev',
+    category: {
+      UZ: 'Darslik Landing Page',
+      RU: 'Лендинг бесплатного урока',
+      EN: 'Free Lesson Landing Page'
+    },
+    desc: {
+      UZ: 'Yuridik universitetga tayyorlaydigan ustozning bepul darsligi uchun landing: ariza qoldirilgach darslik Telegram botda ochiladi.',
+      RU: 'Лендинг бесплатного урока преподавателя права: после заявки урок открывается в Telegram-боте.',
+      EN: 'A landing page for a law tutor’s free lesson. After the form is sent, the lesson opens in a Telegram bot.'
+    },
+    longDesc: {
+      UZ: 'Bekzod Chorshanbiyev abituriyentlarni yuridik universitetga tayyorlaydi. Sahifada darslikda nimalar borligi va ustoz haqida qisqa ma’lumot berilgan. Odam ismi va raqamini qoldiradi, ariza Telegram’ga tushadi, o‘zi esa darslik beriladigan botga o‘tadi. Sahifa telefon uchun qilingan: tugma doim ekranda turadi. Reklama natijasi Meta Pixel orqali kuzatiladi.',
+      RU: 'Бекзод Чоршанбиев готовит абитуриентов к поступлению в юридический университет. На странице коротко рассказано, что есть в уроке и кто его ведёт. Посетитель оставляет имя и номер, заявка приходит в Telegram, а сам он переходит в бот с уроком. Страница сделана под телефон: кнопка всегда на экране. Результат рекламы отслеживается через Meta Pixel.',
+      EN: 'Bekzod Chorshanbiyev prepares applicants for law school. The page briefly covers what the lesson includes and who teaches it. Visitors leave a name and number, the request arrives in Telegram, and they continue to the bot with the lesson. It is built for phones, with the button always on screen. Ad results are tracked with Meta Pixel.'
+    },
+    tech: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Telegram Bot'],
+    images: ['/projects/bekzod1.webp', '/projects/bekzod2.webp'],
+    url: 'https://bekzod-chorshanbiyev.vercel.app',
+    year: 2026,
+    featured: false
   },
   {
     slug: 'kochirish',

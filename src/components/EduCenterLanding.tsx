@@ -132,7 +132,7 @@ const CASES = [
   {
     name: 'Hilal Edu',
     tag: 'Ta’lim platformasi',
-    image: '/projects/hilal1.webp',
+    image: '/projects/hilaledu1.webp',
     text:
       'Yuqori yuklamalarga chidamli, ta’lim jarayonlarini raqamlashtiruvchi kompleks platforma. Katta oqimdagi o‘quvchilar bilan ishlash uchun qurilgan arxitektura.',
     href: '/portfolio/hilaledu',

@@ -10,7 +10,7 @@ import ProjectCard from './ProjectCard'
 function categoryKey(p: Project): string {
   const en = p.category.EN.toLowerCase()
   if (en.includes('e-commerce') || en.includes('market')) return 'ecommerce'
-  if (en.includes('crm') || en.includes('erp') || en.includes('booking')) return 'crm'
+  if (en.includes('crm') || en.includes('erp') || en.includes('booking') || en.includes('accounting')) return 'crm'
   if (en.includes('educational') || en.includes('lms') || en.includes('school')) return 'education'
   if (en.includes('landing')) return 'landing'
   return 'web'
