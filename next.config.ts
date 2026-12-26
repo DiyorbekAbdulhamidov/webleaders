@@ -12,6 +12,28 @@ import type { NextConfig } from 'next'
 const UNPREFIXED =
   '/:path((?!uz(?:/|$)|ru(?:/|$)|en(?:/|$)|api(?:/|$)|ramadan(?:/|$)|_next/|_vercel/|.*\\.).+)'
 
+/**
+ * Brauzer nimani yuklashi mumkinligi ro'yxati (CSP). Hozir hamma narsa o'z
+ * domenimizdan keladi. Tashqi xizmat (Meta Pixel, xarita, video) qo'shilsa,
+ * uning manzili shu yerga ham yoziladi, aks holda brauzer uni bloklaydi.
+ *
+ * script-src'dagi 'unsafe-inline' Next'ning sahifa ichidagi skriptlari uchun:
+ * ularni nonce bilan belgilash hamma sahifani statikdan dinamikka aylantiradi.
+ */
+const isDev = process.env.NODE_ENV === 'development'
+const CSP = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval' https://va.vercel-scripts.com" : ''}`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "font-src 'self' data:",
+  `connect-src 'self'${isDev ? ' ws:' : ''}`,
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'self'"
+].join('; ')
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
@@ -62,6 +84,7 @@ const nextConfig: NextConfig = {
       {
         source: '/:path*',
         headers: [
+          { key: 'Content-Security-Policy', value: CSP },
           { key: 'X-DNS-Prefetch-Control', value: 'on' },
           { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload' },
           { key: 'X-Frame-Options', value: 'SAMEORIGIN' },

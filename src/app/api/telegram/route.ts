@@ -1,5 +1,7 @@
+import { createHmac } from 'crypto'
 import { NextResponse } from 'next/server'
 import { readPortfolio, writePortfolio, saveImage, diagnostics, type DraftProject } from '@/lib/portfolio-store'
+import { createCounter, escapeHtml as esc, oneLine, safeEqual } from '@/lib/security'
 import type { Project } from '@/data/projects'
 
 /** Kim yozgani — begona xabarni adminga uzatishda kerak */
@@ -48,8 +50,9 @@ type TelegramMessage = NonNullable<TelegramUpdate['message']>
  *   /royxat   — bot orqali qo'shilgan loyihalar
  *   /ochirish slug — loyihani o'chirish
  *
- * Xavfsizlik: faqat TELEGRAM_ADMIN_IDS (yoki TELEGRAM_CHAT_ID) dagi chatlar,
- * va agar berilgan bo'lsa TELEGRAM_WEBHOOK_SECRET header tekshiruvi.
+ * Xavfsizlik: buyruqlar faqat TELEGRAM_ADMIN_IDS (yoki TELEGRAM_CHAT_ID) dagi
+ * chatlardan va faqat so'rov TELEGRAM_WEBHOOK_SECRET bilan tasdiqlanganda
+ * bajariladi.
  */
 
 const TOKEN = process.env.TELEGRAM_BOT_TOKEN
@@ -58,6 +61,14 @@ const API = `https://api.telegram.org/bot${TOKEN}`
 function adminIds(): string[] {
   const ids = process.env.TELEGRAM_ADMIN_IDS || process.env.TELEGRAM_CHAT_ID || ''
   return ids.split(',').map(s => s.trim()).filter(Boolean)
+}
+
+/**
+ * Qoralama kaliti. data/portfolio.json ochiq repoda turadi, shuning uchun u
+ * yerga admin chat raqamining o'zi emas, undan olingan iz yoziladi.
+ */
+function draftKeyFor(chatKey: string): string {
+  return createHmac('sha256', TOKEN ?? '').update(chatKey).digest('hex').slice(0, 16)
 }
 
 interface TelegramResult {
@@ -104,9 +115,11 @@ async function reply(chatId: number | string, text: string, extra?: Record<strin
    `file_id` ni server tomonida qayta ishlatadi, yuklab olish
    ham, hajm chegarasi ham yo'q.
    ============================================================ */
-function esc(s: string): string {
-  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-}
+
+/* Bitta chatdan 10 daqiqada shuncha xabar uzatiladi. Bot sayt arizalarini ham
+   shu token bilan yuboradi: toshqin bo'lsa Telegram arizalarni ham to'xtatadi. */
+const FORWARD_LIMIT = 20
+const countForwards = createCounter(10 * 60 * 1000)
 
 /** Uzun xabar Telegram chegarasiga urilmasligi uchun qisqartiriladi */
 const MAX_FORWARD = 1500
@@ -218,7 +231,18 @@ Boshqa buyruqlar:
 /ochirish slug — loyihani o'chirish
 /bekor — qoralamani bekor qilish`
 
-/** Xabar matnidan maydonlarni ajratib olish */
+/** Faqat http(s) havola qabul qilinadi, boshqasi null */
+function parseUrl(value: string): string | null {
+  try {
+    const url = new URL(/^https?:\/\//i.test(value) ? value : `https://${value}`)
+    return url.href.length <= 300 ? url.href : null
+  } catch {
+    return null
+  }
+}
+
+/** Xabar matnidan maydonlarni ajratib olish. Uzunlik cheklangan: aks holda
+    qoralama ko'rinishi Telegram'ning 4096 belgilik chegarasiga sig'maydi */
 function parseFields(text: string, draft: DraftProject): { updated: string[]; draft: DraftProject } {
   const updated: string[] = []
   const lines = text.split('\n')
@@ -226,12 +250,13 @@ function parseFields(text: string, draft: DraftProject): { updated: string[]; dr
     const m = line.match(/^\s*(Nomi|Kategoriya|Tavsif|Stack|URL|Yil)\s*:\s*(.+)$/i)
     if (!m) continue
     const key = m[1].toLowerCase()
-    const value = m[2].trim()
-    if (key === 'nomi') { draft.name = value; updated.push('Nomi') }
-    else if (key === 'kategoriya') { draft.category = value; updated.push('Kategoriya') }
-    else if (key === 'tavsif') { draft.desc = value; updated.push('Tavsif') }
-    else if (key === 'stack') { draft.tech = value.split(',').map(s => s.trim()).filter(Boolean); updated.push('Stack') }
-    else if (key === 'url') { draft.url = value.startsWith('http') ? value : `https://${value}`; updated.push('URL') }
+    const value = oneLine(m[2])
+    if (!value) continue
+    if (key === 'nomi') { draft.name = value.slice(0, 100); updated.push('Nomi') }
+    else if (key === 'kategoriya') { draft.category = value.slice(0, 60); updated.push('Kategoriya') }
+    else if (key === 'tavsif') { draft.desc = value.slice(0, 1000); updated.push('Tavsif') }
+    else if (key === 'stack') { draft.tech = value.split(',').map(s => s.trim().slice(0, 40)).filter(Boolean).slice(0, 15); updated.push('Stack') }
+    else if (key === 'url') { const url = parseUrl(value); if (url) { draft.url = url; updated.push('URL') } }
     else if (key === 'yil') { const y = parseInt(value); if (y > 2000) { draft.year = y; updated.push('Yil') } }
   }
   return { updated, draft }
@@ -240,11 +265,11 @@ function parseFields(text: string, draft: DraftProject): { updated: string[]; dr
 function draftPreview(d: DraftProject): string {
   return `<b>📋 QORALAMA HOLATI</b>
 
-<b>Nomi:</b> ${d.name || '—'}
-<b>Kategoriya:</b> ${d.category || '—'}
-<b>Tavsif:</b> ${d.desc || '—'}
-<b>Stack:</b> ${d.tech?.join(', ') || '—'}
-<b>URL:</b> ${d.url || '—'}
+<b>Nomi:</b> ${esc(d.name || '—')}
+<b>Kategoriya:</b> ${esc(d.category || '—')}
+<b>Tavsif:</b> ${esc(d.desc || '—')}
+<b>Stack:</b> ${esc(d.tech?.join(', ') || '—')}
+<b>URL:</b> ${esc(d.url || '—')}
 <b>Yil:</b> ${d.year || new Date().getFullYear()}
 <b>Rasmlar:</b> ${d.images.length} ta
 
@@ -256,7 +281,7 @@ ${d.name && d.desc && d.images.length > 0
 /** Telegramdan rasmni yuklab olish */
 async function downloadPhoto(fileId: string): Promise<Buffer | null> {
   try {
-    const fileRes = await fetch(`${API}/getFile?file_id=${fileId}`)
+    const fileRes = await fetch(`${API}/getFile?file_id=${encodeURIComponent(fileId)}`)
     const fileJson = await fileRes.json()
     if (!fileJson.ok) return null
     const filePath = fileJson.result.file_path
@@ -273,13 +298,10 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: true })
   }
 
-  // Webhook secret tekshiruvi (o'rnatilgan bo'lsa)
+  // So'rov Telegram'dan kelganini faqat webhook kaliti tasdiqlaydi
   const secret = process.env.TELEGRAM_WEBHOOK_SECRET
-  if (secret) {
-    const header = req.headers.get('x-telegram-bot-api-secret-token')
-    if (header !== secret) {
-      return NextResponse.json({ ok: false }, { status: 401 })
-    }
+  if (secret && !safeEqual(req.headers.get('x-telegram-bot-api-secret-token'), secret)) {
+    return NextResponse.json({ ok: false }, { status: 401 })
   }
 
   let update: TelegramUpdate
@@ -306,6 +328,14 @@ export async function POST(req: Request) {
 
     // Bo'sh xabarga (stiker, joylashuv va h.k.) javob ham, uzatish ham kerak emas
     if (incoming || media) {
+      const count = countForwards(chatKey)
+      if (count > FORWARD_LIMIT) {
+        // Bir marta ogohlantiriladi, keyingi xabarlarga javob ham ketmaydi
+        if (count === FORWARD_LIMIT + 1) {
+          await reply(chatId, 'Хабарлар жуда кўп. Илтимос, 10 дақиқадан кейин қайта ёзинг.')
+        }
+        return NextResponse.json({ ok: true })
+      }
       await forwardToAdmins(message.from, chatKey, message.message_id, incoming, media)
       await reply(
         chatId,
@@ -317,7 +347,16 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: true })
   }
 
+  // Kalit sozlanmagan bo'lsa buyruqlar yopiq, mijoz xabarlari esa uzatilaveradi
+  if (!secret) {
+    if (countForwards(chatKey) === 1) {
+      await reply(chatId, '⚠️ Buyruqlar o\'chirilgan: Vercel\'da <code>TELEGRAM_WEBHOOK_SECRET</code> sozlanmagan. Tartibi README faylida.')
+    }
+    return NextResponse.json({ ok: true })
+  }
+
   const text: string = (message.text || message.caption || '').trim()
+  const draftKey = draftKeyFor(chatKey)
 
   try {
     // --- BUYRUQLAR ---
@@ -328,7 +367,7 @@ export async function POST(req: Request) {
 
     if (text === '/yangi') {
       const data = await readPortfolio(true)
-      data.drafts[chatKey] = { images: [] }
+      data.drafts[draftKey] = { images: [] }
       await writePortfolio(data, 'chore: portfolio draft start')
       await reply(chatId, `🆕 Yangi loyiha qoralamasi ochildi!\n\nEndi maydonlarni yuboring:\n\n<code>Nomi: Loyiha nomi\nKategoriya: E-commerce\nTavsif: Qisqacha tavsif\nStack: Next.js, Tailwind\nURL: https://sayt.uz</code>\n\nKeyin rasmlarni yuboring 📸`)
       return NextResponse.json({ ok: true })
@@ -336,7 +375,7 @@ export async function POST(req: Request) {
 
     if (text === '/bekor') {
       const data = await readPortfolio(true)
-      delete data.drafts[chatKey]
+      delete data.drafts[draftKey]
       await writePortfolio(data, 'chore: portfolio draft cancel')
       await reply(chatId, '❌ Qoralama bekor qilindi.')
       return NextResponse.json({ ok: true })
@@ -344,7 +383,7 @@ export async function POST(req: Request) {
 
     if (text === '/korish') {
       const data = await readPortfolio(true)
-      const draft = data.drafts[chatKey]
+      const draft = data.drafts[draftKey]
       if (!draft) {
         await reply(chatId, '⚠️ Aktiv qoralama yo\'q. /yangi bilan boshlang.')
       } else {
@@ -359,7 +398,7 @@ export async function POST(req: Request) {
         await reply(chatId, '📭 Bot orqali qo\'shilgan loyihalar hali yo\'q.')
       } else {
         const list = data.projects
-          .map((p, i) => `${i + 1}. <b>${p.name}</b> — <code>${p.slug}</code>`)
+          .map((p, i) => `${i + 1}. <b>${esc(p.name)}</b> — <code>${esc(p.slug)}</code>`)
           .join('\n')
         await reply(chatId, `<b>📚 BOT ORQALI QO'SHILGAN LOYIHALAR:</b>\n\n${list}\n\nO'chirish: <code>/ochirish slug</code>`)
       }
@@ -376,17 +415,17 @@ export async function POST(req: Request) {
       const before = data.projects.length
       data.projects = data.projects.filter(p => p.slug !== slug)
       if (data.projects.length === before) {
-        await reply(chatId, `⚠️ <code>${slug}</code> topilmadi. /royxat bilan tekshiring.`)
+        await reply(chatId, `⚠️ <code>${esc(slug.slice(0, 60))}</code> topilmadi. /royxat bilan tekshiring.`)
       } else {
         await writePortfolio(data, `chore: remove portfolio project ${slug}`)
-        await reply(chatId, `🗑 <b>${slug}</b> o'chirildi. Sayt bir daqiqa ichida yangilanadi.`)
+        await reply(chatId, `🗑 <b>${esc(slug)}</b> o'chirildi. Sayt bir daqiqa ichida yangilanadi.`)
       }
       return NextResponse.json({ ok: true })
     }
 
     if (text === '/saqlash') {
       const data = await readPortfolio(true)
-      const draft = data.drafts[chatKey]
+      const draft = data.drafts[draftKey]
       if (!draft || !draft.name || !draft.desc || draft.images.length === 0) {
         await reply(chatId, '⚠️ Qoralama to\'liq emas. Kamida <b>Nomi</b>, <b>Tavsif</b> va <b>1 ta rasm</b> bo\'lishi kerak.\n\n/korish bilan holatni tekshiring.')
         return NextResponse.json({ ok: true })
@@ -408,7 +447,7 @@ export async function POST(req: Request) {
       }
 
       data.projects = [project, ...data.projects.filter(p => p.slug !== slug)]
-      delete data.drafts[chatKey]
+      delete data.drafts[draftKey]
       const saved = await writePortfolio(data, `feat: add portfolio project ${slug} via telegram bot`)
 
       if (!saved) {
@@ -416,14 +455,14 @@ export async function POST(req: Request) {
         return NextResponse.json({ ok: true })
       }
 
-      await reply(chatId, `🎉 <b>${project.name}</b> saytga qo'shildi!\n\n🔗 https://webleaders.uz/portfolio/${slug}\n\nSayt 1-2 daqiqa ichida yangilanadi.`)
+      await reply(chatId, `🎉 <b>${esc(project.name)}</b> saytga qo'shildi!\n\n🔗 https://webleaders.uz/portfolio/${slug}\n\nSayt 1-2 daqiqa ichida yangilanadi.`)
       return NextResponse.json({ ok: true })
     }
 
     // --- RASM QABUL QILISH ---
     if (message.photo && Array.isArray(message.photo) && message.photo.length > 0) {
       const data = await readPortfolio(true)
-      const draft = data.drafts[chatKey]
+      const draft = data.drafts[draftKey]
       if (!draft) {
         await reply(chatId, '⚠️ Avval /yangi bilan qoralama boshlang.')
         return NextResponse.json({ ok: true })
@@ -461,7 +500,7 @@ export async function POST(req: Request) {
     // --- MAYDONLARNI QABUL QILISH ---
     if (text) {
       const data = await readPortfolio(true)
-      const draft = data.drafts[chatKey]
+      const draft = data.drafts[draftKey]
       if (!draft) {
         await reply(chatId, '⚠️ Aktiv qoralama yo\'q.\n\n/yangi — yangi loyiha boshlash\n/help — yordam')
         return NextResponse.json({ ok: true })
@@ -486,14 +525,14 @@ export async function POST(req: Request) {
   }
 }
 
-// Health check + diagnostika (?diag=1 — faqat webhook secret bilan)
+// Health check + diagnostika (?diag=1). Kalit faqat `x-diag-key` sarlavhasida
+// qabul qilinadi: manzilga yozilgan kalit server loglari va brauzer tarixida qoladi.
 export async function GET(req: Request) {
   const url = new URL(req.url)
   if (url.searchParams.get('diag') === '1') {
     const secret = process.env.TELEGRAM_WEBHOOK_SECRET
-    const provided = url.searchParams.get('key') || req.headers.get('x-diag-key')
     // Diagnostika repoga commit yozadi. Kalit sozlanmagan bo'lsa ham hamma uchun yopiq.
-    if (!secret || provided !== secret) {
+    if (!safeEqual(req.headers.get('x-diag-key'), secret)) {
       return NextResponse.json({ ok: false, error: 'unauthorized' }, { status: 401 })
     }
     const diag = await diagnostics()

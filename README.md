@@ -40,12 +40,13 @@ TELEGRAM_CHAT_ID=-100123456789
 # berilmasa TELEGRAM_CHAT_ID ishlatiladi)
 TELEGRAM_ADMIN_IDS=123456789,987654321
 
-# Webhook xavfsizligi uchun maxfiy kalit (tavsiya etiladi)
-TELEGRAM_WEBHOOK_SECRET=har-qanday-maxfiy-satr
+# Webhook xavfsizligi uchun maxfiy kalit. MAJBURIY: usiz bot buyruqlari ishlamaydi
+# (mijozlar xabari adminga uzatilaveradi). Yaratish: openssl rand -hex 32
+TELEGRAM_WEBHOOK_SECRET=uzun-tasodifiy-satr
 
 # Vercel'da portfolio saqlash uchun GitHub rejimi (serverless'da MAJBURIY):
-# token'ga repo yozish huquqi kerak (Contents: Read and write)
-GITHUB_TOKEN=ghp_...
+# fine-grained token, faqat shu bitta repo uchun, faqat Contents: Read and write
+GITHUB_TOKEN=github_pat_...
 GITHUB_REPO=username/company-site
 ```
 
@@ -59,6 +60,14 @@ Deploy'dan keyin (domen ishlagach) quyidagini bir marta bajaring:
 
 ```bash
 curl "https://api.telegram.org/bot<TOKEN>/setWebhook?url=https://webleaders.uz/api/telegram&secret_token=<TELEGRAM_WEBHOOK_SECRET>"
+```
+
+`TELEGRAM_WEBHOOK_SECRET` o'zgarsa, shu buyruq yangi qiymat bilan qayta bajariladi.
+
+Sozlamalarni tekshirish (repoga bitta sinov commit yozadi):
+
+```bash
+curl -H "x-diag-key: <TELEGRAM_WEBHOOK_SECRET>" "https://webleaders.uz/api/telegram?diag=1"
 ```
 
 ### 2. Bot buyruqlari (faqat adminlar uchun)

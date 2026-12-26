@@ -1,42 +1,30 @@
 import { NextResponse } from 'next/server'
+import { clientKey, createCounter, escapeHtml, oneLine } from '@/lib/security'
 
-/**
- * XSS va HTML-struktura buzilishlarining oldini olish uchun kompleks filtr
- */
-const escapeHtml = (text: string): string => {
-  if (!text) return ''
-  return text
-    .trim()
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#039;")
-}
-
-/* Bitta manzildan 10 daqiqada 5 tadan ortiq ariza qabul qilinmaydi.
-   Xotira har server nusxasida alohida, lekin oddiy spamni to'xtatishga yetadi. */
-const WINDOW = 10 * 60 * 1000
+/* Bitta manzildan 10 daqiqada 5 tadan ortiq ariza qabul qilinmaydi. */
 const LIMIT = 5
-const hits = new Map<string, number[]>()
+const countRequests = createCounter(10 * 60 * 1000)
 
-function tooMany(ip: string): boolean {
-  const now = Date.now()
-  const recent = (hits.get(ip) ?? []).filter(time => now - time < WINDOW)
-  recent.push(now)
-  hits.set(ip, recent)
-  if (hits.size > 1000) for (const [key, times] of hits) if (now - times[times.length - 1] > WINDOW) hits.delete(key)
-  return recent.length > LIMIT
-}
+/** Eng uzun to'g'ri ariza ham bundan ancha kichik */
+const MAX_BODY = 16 * 1024
 
 export async function POST(req: Request) {
   try {
     // 1. Protokol va format xavfsizligini tekshirish
-    const contentType = req.headers.get('content-type')
-    if (!contentType || !contentType.includes('application/json')) {
+    // Turi aynan JSON bo'lishi shart: shunda boshqa saytdagi sahifa bu yerga
+    // brauzer ruxsatisiz (CORS) so'rov yubora olmaydi.
+    const contentType = req.headers.get('content-type')?.split(';')[0].trim().toLowerCase()
+    if (contentType !== 'application/json') {
       return NextResponse.json(
         { success: false, message: "So'rov formati qabul qilinmas darajada" },
         { status: 415 }
+      )
+    }
+
+    if (Number(req.headers.get('content-length')) > MAX_BODY) {
+      return NextResponse.json(
+        { success: false, message: "Axborot hajmi o'rnatilgan limitdan yuqori" },
+        { status: 413 }
       )
     }
 
@@ -46,7 +34,7 @@ export async function POST(req: Request) {
     // 2. Korporativ ma'lumotlar yaxlitligini tekshirish (matn bo'lmagan qiymat ham rad etiladi)
     if (
       typeof name !== 'string' || typeof phone !== 'string' || typeof plan !== 'string' ||
-      !name.trim() || !plan.trim() || phone.replace(/\D/g, '').length < 9
+      !oneLine(name) || !oneLine(plan) || phone.replace(/\D/g, '').length < 9
     ) {
       return NextResponse.json(
         { success: false, message: "Tashabbus ma'lumotlari to'liq emas" },
@@ -54,7 +42,7 @@ export async function POST(req: Request) {
       )
     }
 
-    // 3. Ma'lumot hajmi cheklovlari (Buffer Overflow va DDoS mudofaasi)
+    // 3. Ma'lumot hajmi cheklovlari
     if (name.length > 100 || phone.length > 30 || plan.length > 1000) {
       return NextResponse.json(
         { success: false, message: "Axborot hajmi o'rnatilgan limitdan yuqori" },
@@ -62,8 +50,7 @@ export async function POST(req: Request) {
       )
     }
 
-    const ip = req.headers.get('x-forwarded-for')?.split(',')[0].trim() || 'local'
-    if (tooMany(ip)) {
+    if (countRequests(clientKey(req.headers)) > LIMIT) {
       return NextResponse.json(
         { success: false, message: "Juda ko'p so'rov. Birozdan keyin urinib ko'ring" },
         { status: 429 }
@@ -83,9 +70,9 @@ export async function POST(req: Request) {
     }
 
     // 5. Ma'lumotlarni xavfsiz shaklga keltirish
-    const safeName = escapeHtml(name)
-    const safePhone = escapeHtml(phone)
-    const safePlan = escapeHtml(plan)
+    const safeName = escapeHtml(oneLine(name))
+    const safePhone = escapeHtml(oneLine(phone))
+    const safePlan = escapeHtml(plan.trim())
 
     // Tashkent vaqti bo'yicha rasmiy formatlash
     const currentDate = new Date().toLocaleString("uz-UZ", {

@@ -1,3 +1,4 @@
+import 'server-only'
 import fs from 'fs/promises'
 import path from 'path'
 import type { Project } from '@/data/projects'
@@ -31,7 +32,7 @@ export interface PortfolioData {
 const DATA_FILE = 'data/portfolio.json'
 const UPLOADS_DIR = 'public/uploads'
 
-const emptyData: PortfolioData = { projects: [], drafts: {} }
+const emptyData = (): PortfolioData => ({ projects: [], drafts: {} })
 
 const githubConfigured = () =>
   Boolean(process.env.GITHUB_TOKEN && process.env.GITHUB_REPO)
@@ -67,7 +68,8 @@ async function githubRequest(method: string, apiPath: string, body?: object, fre
 
 async function githubReadFile(filePath: string, fresh = false): Promise<{ content: string; sha: string } | null> {
   const res = await githubRequest('GET', `contents/${filePath}`, undefined, fresh)
-  if (!res.ok) return null
+  if (res.status === 404) return null
+  if (!res.ok) throw new Error(`GitHub read failed ${res.status}`)
   const json = await res.json()
   return {
     content: Buffer.from(json.content, 'base64').toString('utf-8'),
@@ -129,9 +131,9 @@ async function fsReadData(): Promise<PortfolioData> {
   try {
     const raw = await fs.readFile(path.join(process.cwd(), DATA_FILE), 'utf-8')
     const parsed = JSON.parse(raw)
-    return { ...emptyData, ...parsed }
+    return { ...emptyData(), ...parsed }
   } catch {
-    return { ...emptyData }
+    return emptyData()
   }
 }
 
@@ -152,13 +154,13 @@ async function fsWriteData(data: PortfolioData): Promise<boolean> {
  */
 export async function readPortfolio(fresh = false): Promise<PortfolioData> {
   if (githubConfigured()) {
-    const file = await githubReadFile(DATA_FILE, fresh).catch(() => null)
-    if (file) {
-      try {
-        return { ...emptyData, ...JSON.parse(file.content) }
-      } catch {
-        return { ...emptyData }
-      }
+    try {
+      const file = await githubReadFile(DATA_FILE, fresh)
+      if (file) return { ...emptyData(), ...JSON.parse(file.content) }
+    } catch (err) {
+      // Yozishdan oldingi o'qish xato bersa to'xtaymiz: aks holda bo'sh yoki eski
+      // nusxa repodagi loyihalar ustiga yozilib ketadi
+      if (fresh) throw err
     }
     // GitHub'da hali fayl bo'lmasa, lokal nusxaga urinamiz (build vaqtida repo ichida bo'ladi)
     return fsReadData()

@@ -52,7 +52,7 @@ export default function EduCenterUniversalPremium() {
       <div className="fixed inset-0 pointer-events-none z-0">
         <div className="wl-glow absolute top-[5%] left-[5%] md:left-[20%] w-[250px] md:w-[500px] h-[250px] md:h-[500px] mix-blend-screen" />
         <div className="wl-glow-gold absolute bottom-[10%] right-[0%] md:right-[10%] w-[300px] md:w-[600px] h-[300px] md:h-[600px] mix-blend-screen" />
-        <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.15] mix-blend-overlay" />
+        <div className="wl-noise absolute inset-0 opacity-[0.15] mix-blend-overlay" />
       </div>
 
       {/* 2. NAVBAR (Mobil ekran uchun kichraytirilgan) */}
