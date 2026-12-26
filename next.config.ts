@@ -51,7 +51,11 @@ const nextConfig: NextConfig = {
 
   experimental: {
     // Ushbu paketlardan faqat ishlatilgan ikonka/funksiyalar bundle'ga tushadi
-    optimizePackageImports: ['lucide-react']
+    optimizePackageImports: ['lucide-react'],
+    // O'chiq turishi shart. Yoqilsa, brauzer manzil tuzilishini o'zi taxmin
+    // qiladi: prefikssiz /pricing ni /[lang] deb o'ylab, menyudan o'tganda
+    // bo'sh sahifa chiqaradi (rewrites() ni u bilmaydi).
+    optimisticRouting: false
   },
 
   async redirects() {
