@@ -8,7 +8,8 @@ const ru: Translations = {
     portfolio: 'Портфолио',
     pricing: 'Цены',
     contact: 'Контакты',
-    btn: 'Заказать'
+    btn: 'Заказать',
+    theme: 'Светлая или тёмная тема'
   },
   hero: {
     badge: 'Webleaders — Стратегический Партнер По Цифровой Трансформации',

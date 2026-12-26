@@ -13,6 +13,7 @@ export default function ProjectDetail({ project, others }: { project: Project; o
 
   return (
     <article className="relative pt-32 pb-24 bg-black text-white overflow-hidden min-h-screen">
+      <div className="wl-aurora" />
       <div className="wl-glow-faint absolute top-0 left-1/3 w-[600px] h-[500px] max-w-full pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-6 relative z-10">
@@ -70,7 +71,7 @@ export default function ProjectDetail({ project, others }: { project: Project; o
                 </h2>
                 <div className="flex flex-wrap gap-2">
                   {project.tech.map(tech => (
-                    <span key={tech} className="px-3 py-1.5 rounded-lg bg-white/[0.02] border border-white/[0.06] text-xs text-gray-300 font-mono hover:border-green-500/30 hover:bg-white/[0.04] transition-colors cursor-default">
+                    <span key={tech} className="px-3 py-1.5 rounded-lg bg-white/[0.02] light:bg-raised border border-white/[0.06] text-xs text-gray-300 font-mono hover:border-green-500/30 hover:bg-white/[0.04] transition-colors cursor-default">
                       {tech}
                     </span>
                   ))}
@@ -92,7 +93,7 @@ export default function ProjectDetail({ project, others }: { project: Project; o
                 )}
                 <Link
                   href={href(`/contact?ref=${encodeURIComponent(project.name)}`)}
-                  className="group w-full py-4 rounded-xl border border-white/10 text-white font-semibold text-sm hover:border-green-500/40 hover:bg-white/[0.03] transition-all duration-300 flex items-center justify-center gap-2"
+                  className="group w-full py-4 rounded-xl light:bg-raised border border-white/10 text-white font-semibold text-sm hover:border-green-500/40 hover:bg-white/[0.03] transition-all duration-300 flex items-center justify-center gap-2"
                 >
                   {t.projects.detail.orderSimilar}
                   <ArrowUpRight size={15} className="text-green-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -109,7 +110,7 @@ export default function ProjectDetail({ project, others }: { project: Project; o
                 <Reveal
                   key={img}
                   delay={i * 0.05}
-                  className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden border border-white/[0.06] bg-[#0d0d0d] group"
+                  className="wl-card relative w-full aspect-[16/10] rounded-2xl overflow-hidden border border-white/[0.06] bg-[#0d0d0d] group"
                 >
                   <Image
                     src={img}

@@ -3,20 +3,8 @@
 import { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import {
-  ArrowRight,
-  Users,
-  Wallet,
-  BellRing,
-  Search,
-  LayoutDashboard,
-  MessageSquare,
-  BarChart3,
-  ShieldCheck,
-  Check,
-  Phone,
-  Send
-} from 'lucide-react'
+import { ArrowRight, Check, Phone, Send } from 'lucide-react'
+import { BellIcon, CareIcon, ChatIcon, SearchIcon, SystemIcon, TeamIcon, WalletIcon, WebIcon } from '@/components/icons/duo'
 
 const PHONE = '+998200127707'
 const PHONE_LABEL = '+998 20 012 77 07'
@@ -26,25 +14,25 @@ const TELEGRAM = 'https://t.me/webleadersuz'
 
 const PAINS = [
   {
-    icon: BellRing,
+    icon: BellIcon,
     title: 'Kechqurun kelgan so‘rov ertalabgacha javobsiz',
     text:
       'Ota-onalar ish kunidan keyin qidiradi. Direct va guruhga tushgan savol tongda ochilganda mijoz allaqachon boshqa markazga yozilgan bo‘ladi.'
   },
   {
-    icon: Users,
+    icon: TeamIcon,
     title: 'Lidlar daftar va bloknotda yo‘qoladi',
     text:
       'Administrator qo‘lda yozadi, bir qismi tushib qoladi. “Kim qo‘ng‘iroq qilgan edi?” degan savolga aniq javob yo‘q.'
   },
   {
-    icon: Wallet,
+    icon: WalletIcon,
     title: 'To‘lov va qarzdorlik hisobi tarqoq',
     text:
       'Kim to‘ladi, kim qarzdor, qaysi guruhda nechta o‘quvchi bor — hammasi turli Excel fayllar va xotirada.'
   },
   {
-    icon: Search,
+    icon: SearchIcon,
     title: 'Google‘da markazingiz ko‘rinmaydi',
     text:
       '“Toshkentda IELTS kursi” deb qidirgan odam sizni topmaydi, chunki Instagram sahifasi Google natijalarida chiqmaydi.'
@@ -53,25 +41,25 @@ const PAINS = [
 
 const SOLUTIONS = [
   {
-    icon: LayoutDashboard,
+    icon: WebIcon,
     title: 'Sotuvchi sayt',
     text:
       'Kurslar, narxlar, o‘qituvchilar, natijalar va filiallar — ishonch uyg‘otadigan tuzilma. Telefonda native ilova kabi ishlaydi.'
   },
   {
-    icon: MessageSquare,
+    icon: ChatIcon,
     title: 'Qabul formasi + Telegram',
     text:
       'O‘quvchi tungi soat 3 da ham ariza qoldiradi. Ma’lumot bir soniyada Telegram guruhingizga tushadi — hech biri yo‘qolmaydi.'
   },
   {
-    icon: BarChart3,
+    icon: SystemIcon,
     title: 'Lidlar va talabalar paneli',
     text:
       'Har bir ariza kartochka bo‘lib turadi: yangi, qo‘ng‘iroq qilindi, sinov darsi, yozildi. Guruh, davomat va to‘lov hisobi bitta joyda.'
   },
   {
-    icon: Search,
+    icon: SearchIcon,
     title: 'Google va Yandex‘da chiqish',
     text:
       'Texnik SEO, tezlik, sahifa tuzilmasi va lokal belgilar sozlanadi. Markazingiz o‘z nomi va yo‘nalishi bo‘yicha topiladi.'
@@ -219,6 +207,7 @@ export default function EduCenterLanding() {
     <div className="bg-black text-white">
       {/* ============================ HERO ============================ */}
       <section className="relative overflow-hidden border-b border-white/5">
+        <div className="wl-aurora" />
         <div className="pointer-events-none absolute inset-0">
           <div className="wl-glow absolute -top-20 left-[10%] h-[300px] w-[300px] md:h-[520px] md:w-[520px]" />
           <div className="wl-glow-white absolute bottom-0 right-[5%] h-[260px] w-[260px] md:h-[460px] md:w-[460px]" />
@@ -283,9 +272,9 @@ export default function EduCenterLanding() {
             {PAINS.map(item => (
               <div
                 key={item.title}
-                className="rounded-2xl border border-white/5 bg-[#080808] p-7 transition-colors hover:border-red-500/20 md:p-9"
+                className="wl-card rounded-2xl border border-white/5 bg-[#080808] p-7 transition-colors hover:border-red-500/20 md:p-9"
               >
-                <item.icon className="mb-5 h-7 w-7 text-red-500" />
+                <item.icon className="wl-duo-red mb-3 h-9 w-9 text-gray-200" />
                 <h3 className="mb-3 text-lg font-bold md:text-xl">{item.title}</h3>
                 <p className="text-sm leading-relaxed text-gray-400 md:text-base">{item.text}</p>
               </div>
@@ -295,7 +284,7 @@ export default function EduCenterLanding() {
       </section>
 
       {/* ============================ YECHIM ============================ */}
-      <section className="border-b border-white/5 bg-[#040404] py-20 md:py-28">
+      <section className="wl-band border-b border-white/5 bg-[#040404] py-20 md:py-28">
         <div className="mx-auto max-w-[1280px] px-5 md:px-10">
           <p className="text-xs font-bold uppercase tracking-[0.25em] text-emerald-400">Nima quramiz</p>
           <h2 className="mt-4 max-w-2xl text-3xl font-black leading-tight tracking-tight md:text-5xl">
@@ -306,9 +295,9 @@ export default function EduCenterLanding() {
             {SOLUTIONS.map(item => (
               <div
                 key={item.title}
-                className="rounded-2xl border border-white/5 bg-black p-7 transition-colors hover:border-emerald-400/30"
+                className="wl-card rounded-2xl border border-white/5 bg-black p-7 transition-colors hover:border-emerald-400/30"
               >
-                <item.icon className="mb-5 h-7 w-7 text-emerald-400" />
+                <item.icon className="mb-3 h-9 w-9 text-gray-200" />
                 <h3 className="mb-3 text-lg font-bold">{item.title}</h3>
                 <p className="text-sm leading-relaxed text-gray-400">{item.text}</p>
               </div>
@@ -334,8 +323,8 @@ export default function EduCenterLanding() {
                 key={p.name}
                 className={`relative flex flex-col rounded-3xl border p-8 md:p-10 ${
                   p.popular
-                    ? 'border-emerald-400/40 bg-gradient-to-b from-emerald-400/[0.07] to-transparent'
-                    : 'border-white/8 bg-[#080808]'
+                    ? 'wl-feature border-emerald-400/40 bg-gradient-to-b from-emerald-400/[0.07] to-transparent'
+                    : 'wl-card border-white/8 bg-[#080808]'
                 }`}
               >
                 {p.popular && (
@@ -378,8 +367,8 @@ export default function EduCenterLanding() {
             ))}
           </div>
 
-          <div className="mt-8 flex items-start gap-4 rounded-2xl border border-white/8 bg-[#080808] p-6">
-            <ShieldCheck className="mt-0.5 h-6 w-6 shrink-0 text-emerald-400" />
+          <div className="wl-card mt-8 flex items-start gap-4 rounded-2xl border border-white/8 bg-[#080808] p-6">
+            <CareIcon className="mt-0.5 h-6 w-6 shrink-0 text-gray-200" />
             <p className="text-sm leading-relaxed text-gray-400">
               <span className="font-bold text-white">Qo‘llab-quvvatlash davri tugagach</span> — oyiga 500 ming so‘m:
               hosting, zaxira nusxa, xavfsizlik yangilanishlari va kichik o‘zgartirishlar. Majburiy emas.
@@ -389,7 +378,7 @@ export default function EduCenterLanding() {
       </section>
 
       {/* ============================ KEYSLAR ============================ */}
-      <section className="border-b border-white/5 bg-[#040404] py-20 md:py-28">
+      <section className="wl-band border-b border-white/5 bg-[#040404] py-20 md:py-28">
         <div className="mx-auto max-w-[1280px] px-5 md:px-10">
           <p className="text-xs font-bold uppercase tracking-[0.25em] text-emerald-400">Keyslar</p>
           <h2 className="mt-4 max-w-2xl text-3xl font-black leading-tight tracking-tight md:text-5xl">
@@ -400,7 +389,7 @@ export default function EduCenterLanding() {
             {CASES.map((c, i) => (
               <div
                 key={c.name}
-                className={`group flex flex-col overflow-hidden rounded-3xl border border-white/8 bg-black lg:flex-row ${
+                className={`wl-card group flex flex-col overflow-hidden rounded-3xl border border-white/8 bg-black lg:flex-row ${
                   i % 2 === 1 ? 'lg:flex-row-reverse' : ''
                 }`}
               >
@@ -435,7 +424,7 @@ export default function EduCenterLanding() {
                     alt={`${c.name} — Webleaders loyihasi`}
                     fill
                     sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="object-cover opacity-70 transition duration-700 group-hover:scale-105 group-hover:opacity-100"
+                    className="object-cover opacity-70 light:opacity-100 transition duration-700 group-hover:scale-105 group-hover:opacity-100"
                   />
                 </div>
               </div>
@@ -454,8 +443,8 @@ export default function EduCenterLanding() {
 
           <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {STEPS.map(s => (
-              <div key={s.n} className="rounded-2xl border border-white/5 bg-[#080808] p-7">
-                <span className="text-3xl font-black text-white/10">{s.n}</span>
+              <div key={s.n} className="wl-card rounded-2xl border border-white/5 bg-[#080808] p-7">
+                <span className="text-3xl font-black text-white/10 light:text-green-500/50">{s.n}</span>
                 <h3 className="mt-4 text-lg font-bold">{s.t}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-gray-400">{s.d}</p>
               </div>
@@ -465,7 +454,7 @@ export default function EduCenterLanding() {
       </section>
 
       {/* ============================ FAQ ============================ */}
-      <section className="border-b border-white/5 bg-[#040404] py-20 md:py-28">
+      <section className="wl-band border-b border-white/5 bg-[#040404] py-20 md:py-28">
         <div className="mx-auto max-w-[900px] px-5 md:px-10">
           <p className="text-xs font-bold uppercase tracking-[0.25em] text-emerald-400">Savol-javob</p>
           <h2 className="mt-4 text-3xl font-black leading-tight tracking-tight md:text-5xl">
@@ -519,7 +508,7 @@ export default function EduCenterLanding() {
             <div className="mt-10 space-y-4">
               <a
                 href={`tel:${PHONE}`}
-                className="flex items-center gap-4 rounded-xl border border-white/8 bg-[#080808] p-5 transition hover:border-white/20"
+                className="wl-card flex items-center gap-4 rounded-xl border border-white/8 bg-[#080808] p-5 transition hover:border-white/20"
               >
                 <Phone className="h-5 w-5 shrink-0 text-emerald-400" />
                 <div>
@@ -531,7 +520,7 @@ export default function EduCenterLanding() {
                 href={TELEGRAM}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-4 rounded-xl border border-white/8 bg-[#080808] p-5 transition hover:border-white/20"
+                className="wl-card flex items-center gap-4 rounded-xl border border-white/8 bg-[#080808] p-5 transition hover:border-white/20"
               >
                 <Send className="h-5 w-5 shrink-0 text-emerald-400" />
                 <div>
@@ -542,7 +531,7 @@ export default function EduCenterLanding() {
             </div>
           </div>
 
-          <div className="rounded-3xl border border-white/8 bg-[#080808] p-7 md:p-11">
+          <div className="wl-card rounded-3xl border border-white/8 bg-[#080808] p-7 md:p-11">
             <h3 className="text-xl font-black uppercase tracking-tight md:text-2xl">So‘rov qoldirish</h3>
             <p className="mt-2 text-sm text-gray-500">15 daqiqa ichida aloqaga chiqamiz.</p>
 

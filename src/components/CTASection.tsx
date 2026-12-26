@@ -17,7 +17,7 @@ export default function CTASection() {
           {/* Nur effektlari */}
           <div className="wl-glow absolute -top-24 -right-24 w-[350px] h-[350px] pointer-events-none" />
           <div className="wl-glow-deep absolute -bottom-32 -left-16 w-[300px] h-[300px] pointer-events-none" />
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_75%)]" />
+          <div className="absolute inset-0 bg-[linear-gradient(to_right,var(--wl-line-strong)_1px,transparent_1px),linear-gradient(to_bottom,var(--wl-line-strong)_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_75%)]" />
 
           <div className="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-10">
             <div className="max-w-xl">

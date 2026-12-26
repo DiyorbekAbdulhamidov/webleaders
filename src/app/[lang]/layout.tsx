@@ -12,6 +12,7 @@ import { meta } from '@/content/meta'
 import { LANGS, getDict, isLang } from '@/i18n'
 import { JsonLd, organizationLd, websiteLd } from '@/lib/seo'
 import { SITE } from '@/lib/site'
+import { themeScript } from '@/lib/theme'
 
 export const generateStaticParams = () => LANGS.map(lang => ({ lang }))
 
@@ -50,7 +51,10 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#050505',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f6f9f6' },
+    { media: '(prefers-color-scheme: dark)', color: '#050505' }
+  ],
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5
@@ -62,7 +66,7 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[la
 
   return (
     <html lang={lang} data-scroll-behavior="smooth" className={`scroll-smooth ${inter.variable} ${interCyrillic.variable} ${grotesk.variable}`} suppressHydrationWarning>
-      <body className="bg-[#050505] text-white antialiased selection:bg-green-500 selection:text-black">
+      <body className="bg-page text-white antialiased selection:bg-green-500 selection:text-black">
 
         {/*
           Scroll-reveal animatsiyalari faqat `.wl-js` bo'lganda kontentni
@@ -75,6 +79,7 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[la
         <script
           dangerouslySetInnerHTML={{
             __html:
+              themeScript +
               "var e=document.documentElement;e.classList.add('wl-js');setTimeout(function(){if(!e.hasAttribute('data-wl-ready'))e.classList.remove('wl-js')},3000)"
           }}
         />

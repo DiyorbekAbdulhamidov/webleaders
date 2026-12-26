@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import '../globals.css'
+import { themeScript } from '@/lib/theme'
 
 /**
  * Mavsumiy reklama sahifasi. Faqat reklama havolasi orqali ochiladi,
@@ -14,8 +15,11 @@ export const metadata: Metadata = {
 
 export default function RamadanLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="uz">
-      <body className="bg-[#020202] text-white antialiased">{children}</body>
+    <html lang="uz" suppressHydrationWarning>
+      <body className="wl-ramadan bg-[#020202] light:bg-page text-white antialiased">
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        {children}
+      </body>
     </html>
   )
 }

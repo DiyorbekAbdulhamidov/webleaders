@@ -8,8 +8,8 @@ export default function ProcessSection() {
   const { t } = useLanguage()
 
   return (
-    <section className="relative py-24 bg-black text-white overflow-hidden">
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.015)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.015)_1px,transparent_1px)] bg-[size:60px_60px] pointer-events-none" />
+    <section className="wl-band relative py-24 bg-black text-white overflow-hidden">
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,var(--wl-line)_1px,transparent_1px),linear-gradient(to_bottom,var(--wl-line)_1px,transparent_1px)] bg-[size:60px_60px] pointer-events-none" />
       <div className="wl-glow-faint absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] max-w-full pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-6 relative z-10">
@@ -34,7 +34,7 @@ export default function ProcessSection() {
             <Reveal
               key={step.num}
               delay={i * 0.1}
-              className="group relative bg-white/[0.02] border border-white/[0.06] rounded-3xl p-8 hover:border-green-500/30 hover:bg-white/[0.04] transition-all duration-500 overflow-hidden"
+              className="wl-card group relative bg-white/[0.02] border border-white/[0.06] rounded-3xl p-8 hover:border-green-500/30 hover:bg-white/[0.04] transition-all duration-500 overflow-hidden"
             >
               {/* Katta raqam foni */}
               <span className="absolute -top-4 -right-2 text-[110px] font-black text-white/[0.03] group-hover:text-green-500/[0.06] transition-colors duration-500 leading-none select-none pointer-events-none">

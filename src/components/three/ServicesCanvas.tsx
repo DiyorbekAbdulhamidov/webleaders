@@ -5,11 +5,12 @@ import * as THREE from 'three'
 import { createRenderer, startRenderLoop } from './createRenderer'
 
 interface CanvasProps {
+  light?: boolean
   hoveredIndex: number | null
 }
 
 // --- 🌌 THREE.JS SPATIAL INTERACTIVE NAVIGATION BACKGROUND ---
-export default function ServicesCanvas({ hoveredIndex }: CanvasProps) {
+export default function ServicesCanvas({ hoveredIndex, light = false }: CanvasProps) {
   const containerRef = useRef<HTMLDivElement | null>(null)
   const stateRef = useRef({ hoveredIndex, targetX: 0, targetY: 0, targetZ: 5, morphProgress: 0 })
 
@@ -77,11 +78,11 @@ export default function ServicesCanvas({ hoveredIndex }: CanvasProps) {
     // 1. Markaziy kiber-kristall (Icosahedron)
     const icoGeo = new THREE.IcosahedronGeometry(1.6, 1)
     const wireMat = new THREE.MeshBasicMaterial({
-      color: 0x22c55e,
+      color: light ? 0x15803d : 0x22c55e,
       wireframe: true,
       transparent: true,
       opacity: 0.15,
-      blending: THREE.AdditiveBlending
+      blending: light ? THREE.NormalBlending : THREE.AdditiveBlending
     })
     const mainMesh = new THREE.Mesh(icoGeo, wireMat)
     group.add(mainMesh)
@@ -107,11 +108,11 @@ export default function ServicesCanvas({ hoveredIndex }: CanvasProps) {
     const nodeGeo = new THREE.BufferGeometry()
     nodeGeo.setAttribute('position', new THREE.BufferAttribute(nodePositions, 3))
     const nodeMat = new THREE.PointsMaterial({
-      color: 0x4ade80,
+      color: light ? 0x16a34a : 0x4ade80,
       size: 0.04,
       transparent: true,
       opacity: 0.4,
-      blending: THREE.AdditiveBlending
+      blending: light ? THREE.NormalBlending : THREE.AdditiveBlending
     })
     const dataNodes = new THREE.Points(nodeGeo, nodeMat)
     scene.add(dataNodes)
@@ -141,10 +142,10 @@ export default function ServicesCanvas({ hoveredIndex }: CanvasProps) {
 
       // Karta almashganda mesh rangini dinamik o'zgartirish (Oq / Yashil orasida)
       if (state.hoveredIndex !== null) {
-        wireMat.color.setHex(0xffffff)
+        wireMat.color.setHex(light ? 0x0f5c2d : 0xffffff)
         wireMat.opacity = THREE.MathUtils.lerp(wireMat.opacity, 0.35, 0.1)
       } else {
-        wireMat.color.setHex(0x22c55e)
+        wireMat.color.setHex(light ? 0x15803d : 0x22c55e)
         wireMat.opacity = THREE.MathUtils.lerp(wireMat.opacity, 0.15, 0.1)
       }
 
@@ -190,7 +191,7 @@ export default function ServicesCanvas({ hoveredIndex }: CanvasProps) {
       nodeMat.dispose()
       renderer.dispose()
     }
-  }, [])
+  }, [light])
 
   return <div ref={containerRef} className="absolute inset-0 z-0 pointer-events-none" />
 }

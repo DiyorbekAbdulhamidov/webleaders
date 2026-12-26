@@ -8,7 +8,8 @@ const en: Translations = {
     portfolio: 'Portfolio',
     pricing: 'Pricing',
     contact: 'Contact',
-    btn: 'Order Now'
+    btn: 'Order Now',
+    theme: 'Light or dark mode'
   },
   hero: {
     badge: 'Webleaders — Strategic Partner For Digital Transformation',

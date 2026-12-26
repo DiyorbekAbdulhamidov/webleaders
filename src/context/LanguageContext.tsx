@@ -3,6 +3,7 @@
 import { createContext, useContext, ReactNode, useLayoutEffect, useMemo } from 'react'
 import { href as langHref } from '@/i18n/paths'
 import type { Lang, LangType, Translations } from '@/i18n'
+import { applyTheme } from '@/lib/theme'
 
 /**
  * Til manzildan olinadi: `/services` o'zbekcha, `/ru/services` ruscha.
@@ -28,8 +29,12 @@ export const LanguageProvider = ({ lang, t, children }: { lang: Lang; t: Transla
     // scroll-reveal klassini olib tashlamasin.
     document.documentElement.setAttribute('data-wl-ready', '')
     // Til almashganda React <html> ni yangidan quradi va inline skript qo'ygan
-    // klass yo'qoladi. Usiz scroll animatsiyalari ishlamay qolardi.
+    // klass va rejim yo'qoladi. Ularsiz scroll animatsiyalari ishlamay qolardi,
+    // yorug' rejim esa qoraga qaytib ketardi.
     if (hydrated) document.documentElement.classList.add('wl-js')
+    // Birinchi ochilishda ham kerak: brauzer chizig'i (theme-color) qo'lda
+    // tanlangan rejimga mos bo'lsin
+    applyTheme()
     hydrated = true
   }, [lang])
 

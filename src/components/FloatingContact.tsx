@@ -35,17 +35,17 @@ export default function FloatingContact() {
           target="_blank"
           rel="noopener noreferrer"
           tabIndex={open ? 0 : -1}
-          className="flex items-center gap-3 pl-4 pr-5 py-3 rounded-full bg-[#0d0d0d] border border-white/10 text-white text-sm font-semibold shadow-2xl hover:border-green-500/40 hover:bg-[#111] transition-all"
+          className="flex items-center gap-3 pl-4 pr-5 py-3 rounded-full bg-raised border border-white/10 text-white text-sm font-semibold shadow-2xl hover:border-green-500/40 hover:bg-[#111] light:hover:bg-raised transition-all"
         >
           <span className="w-8 h-8 rounded-full bg-[#229ED9]/15 flex items-center justify-center">
-            <Send size={15} className="text-[#37BBFE]" />
+            <Send size={15} className="text-[#37BBFE] light:text-[#1683b5]" />
           </span>
           {t.cta.telegram}
         </a>
         <a
           href="tel:+998200127707"
           tabIndex={open ? 0 : -1}
-          className="flex items-center gap-3 pl-4 pr-5 py-3 rounded-full bg-[#0d0d0d] border border-white/10 text-white text-sm font-semibold shadow-2xl hover:border-green-500/40 hover:bg-[#111] transition-all"
+          className="flex items-center gap-3 pl-4 pr-5 py-3 rounded-full bg-raised border border-white/10 text-white text-sm font-semibold shadow-2xl hover:border-green-500/40 hover:bg-[#111] light:hover:bg-raised transition-all"
         >
           <span className="w-8 h-8 rounded-full bg-green-500/15 flex items-center justify-center">
             <Phone size={15} className="text-green-400" />

@@ -7,7 +7,6 @@ import WhyChooseUs from '@/components/MyChooseUs'
 import ProcessSection from '@/components/ProcessSection'
 import PricingPage from '@/components/PricingPage'
 import FAQSection from '@/components/FAQSection'
-import CTASection from '@/components/CTASection'
 import Contact from '@/components/Contact'
 import type { Project } from '@/data/projects'
 
@@ -21,7 +20,6 @@ export default function HomeClient({ projects }: { projects: Project[] }) {
       <ProcessSection />
       <PricingPage />
       <FAQSection />
-      <CTASection />
       <Contact />
     </div>
   )

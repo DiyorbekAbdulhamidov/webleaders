@@ -8,6 +8,7 @@ import { toast } from '@/components/Toaster'
 import Reveal from '@/components/Reveal'
 import { useLanguage } from '@/context/LanguageContext'
 import { use3DEnabled } from '@/hooks/use3DEnabled'
+import { useTheme } from '@/hooks/useTheme'
 import { formatPhone, isPhoneComplete, PHONE_PREFIX, PHONE_MAX_LENGTH } from '@/lib/phone'
 
 // three.js faqat desktopda, alohida chunk sifatida yuklanadi
@@ -27,6 +28,7 @@ export default function PricingPage({ asPage = false }: { asPage?: boolean }) {
   const [mounted, setMounted] = useState(false)
   const [canSubmit, setCanSubmit] = useState(true)
   const enable3D = use3DEnabled()
+  const theme = useTheme()
 
   // localStorage'ni faqat mount'dan keyin o'qish mumkin (serverda mavjud emas).
   // `mounted` — modal portali uchun: document.body faqat klientda bor.
@@ -135,17 +137,19 @@ export default function PricingPage({ asPage = false }: { asPage?: boolean }) {
     >
 
       {/* 🔮 THREE.JS ACTIVE 8D QUANTUM CORES FIELD */}
-      {enable3D && <QuantumCore hoveredIndex={hoveredIndex} globalMouse={globalMouse} />}
+      {enable3D && <QuantumCore key={theme} light={theme === 'light'} hoveredIndex={hoveredIndex} globalMouse={globalMouse} />}
 
       {/* Heavy Cyber Atmosphere Vignette Overlay */}
       <div className="absolute inset-0 bg-gradient-to-b from-black via-black/40 to-black pointer-events-none z-[1]" />
       <div className="wl-noise absolute inset-0 opacity-[0.015] pointer-events-none mix-blend-overlay z-[1]" />
 
+      {asPage && <div className="wl-aurora z-[1]" />}
+
       <div className="max-w-7xl mx-auto px-6 relative z-10">
 
         {/* HEADER */}
         <div className="text-center mb-24">
-          <Reveal className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-md mb-6 shadow-inner">
+          <Reveal className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 light:bg-green-500/10 border border-white/10 light:border-green-500/30 backdrop-blur-md mb-6 shadow-inner light:shadow-none">
             <Sparkles size={13} className="text-green-400" />
             <span className="text-[10px] font-mono font-bold uppercase tracking-[0.25em] text-gray-400">{t.nav.pricing}</span>
           </Reveal>
@@ -153,7 +157,7 @@ export default function PricingPage({ asPage = false }: { asPage?: boolean }) {
           <Reveal delay={0.1}>
             <HeadingTag className="text-5xl md:text-7xl font-black mb-6 tracking-tighter leading-none">
               {t.pricing.title} <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-green-400 via-gray-300 to-green-600">{t.pricing.subtitle}</span>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-green-400 via-gray-300 light:via-green-300 to-green-600">{t.pricing.subtitle}</span>
             </HeadingTag>
           </Reveal>
 
@@ -170,8 +174,8 @@ export default function PricingPage({ asPage = false }: { asPage?: boolean }) {
               delay={idx * 0.1}
               onMouseEnter={() => setHoveredIndex(idx)}
               onMouseLeave={() => setHoveredIndex(null)}
-              className={`relative group flex flex-col justify-between p-8 md:p-10 rounded-[2.5rem] transition-colors duration-500 backdrop-blur-xl border cursor-pointer ${plan.isPopular
-                  ? 'bg-black/40 border-green-500/30 shadow-[0_0_60px_-20px_rgba(34,197,94,0.3)] scale-105 z-10'
+              className={`wl-card relative group flex flex-col justify-between p-8 md:p-10 rounded-[2.5rem] transition-colors duration-500 backdrop-blur-xl border cursor-pointer ${plan.isPopular
+                  ? 'wl-feature bg-black/40 border-green-500/30 shadow-[0_0_60px_-20px_rgba(34,197,94,0.3)] scale-105 z-10'
                   : 'bg-black/20 border-white/[0.05] hover:bg-black/40 hover:border-white/20'
                 }`}
             >
@@ -238,11 +242,11 @@ export default function PricingPage({ asPage = false }: { asPage?: boolean }) {
           aria-label={t.pricing.modalTitle}
         >
           <div
-            className="absolute inset-0 bg-black/95 backdrop-blur-2xl"
+            className="absolute inset-0 bg-black/95 light:bg-black/80 backdrop-blur-2xl"
             onClick={() => setSelectedPlan(null)}
           />
 
-          <div className="relative w-full max-w-md bg-[#070707] border border-white/[0.08] rounded-[2.5rem] p-8 md:p-10 shadow-2xl overflow-hidden z-10">
+          <div className="relative w-full max-w-md bg-[#070707] light:bg-raised border border-white/[0.08] rounded-[2.5rem] p-8 md:p-10 shadow-2xl overflow-hidden z-10">
             <div className="wl-glow absolute top-0 right-0 w-64 h-64 pointer-events-none" />
 
             <button

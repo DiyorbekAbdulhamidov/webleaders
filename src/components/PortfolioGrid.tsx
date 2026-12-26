@@ -39,6 +39,7 @@ export default function PortfolioGrid({ projects }: { projects: Project[] }) {
 
   return (
     <section className="relative pt-36 pb-24 bg-black text-white overflow-hidden min-h-screen">
+      <div className="wl-aurora" />
       <div className="wl-glow-faint absolute top-0 right-1/4 w-[600px] h-[600px] max-w-full pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-6 relative z-10">
@@ -65,7 +66,7 @@ export default function PortfolioGrid({ projects }: { projects: Project[] }) {
               onClick={() => setFilter(cat)}
               className={`px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer border ${filter === cat
                 ? 'bg-green-500 text-black border-green-500 shadow-[0_0_20px_rgba(34,197,94,0.3)]'
-                : 'bg-white/[0.02] text-gray-400 border-white/[0.08] hover:border-green-500/40 hover:text-white'
+                : 'bg-white/[0.02] light:bg-raised text-gray-400 border-white/[0.08] hover:border-green-500/40 hover:text-white'
                 }`}
             >
               {cat === 'all' ? t.projects.filterAll : filterLabels[cat]?.[language] ?? cat}

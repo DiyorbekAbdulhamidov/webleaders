@@ -1,9 +1,154 @@
 @import "tailwindcss";
 
+/* `light:` faqat yorug' rejimda ishlaydi (src/lib/theme.ts) */
+@custom-variant light (&:is([data-theme='light'] *));
+
+@theme {
+  --color-page: #050505;
+  --color-raised: #0d0d0d;
+}
+
 :root {
   --font-sans: var(--font-inter-cyrillic), var(--font-inter), 'Inter', system-ui, sans-serif;
   --font-display: var(--font-inter-cyrillic), var(--font-grotesk), var(--font-inter), 'Inter', sans-serif;
   --wl-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --wl-line: rgba(255, 255, 255, 0.015);
+  --wl-line-strong: rgba(255, 255, 255, 0.02);
+  color-scheme: dark;
+}
+
+/* ==========================================================================
+   0. YORUG' REJIM
+   --------------------------------------------------------------------------
+   Sayt qora fon uchun yozilgan: `bg-black` fon, `text-white` matn,
+   `border-white/10` chiziq. Yorug' rejimda shu ranglarning o'zi almashadi,
+   shuning uchun komponentlar ikki marta yozilmaydi va tungi rejim
+   o'zgarmaydi. Yashil to'qroq: oq fonda och yashil matn o'qilmaydi.
+   ========================================================================== */
+html[data-theme='light'] {
+  color-scheme: light;
+  --color-page: #f6f9f6;
+  --color-raised: #ffffff;
+  --color-black: #f6f9f6;
+  --color-white: #0a1a12;
+  --color-gray-100: #0a1a12;
+  --color-gray-200: #1d2e25;
+  --color-gray-300: #33443a;
+  --color-gray-400: #4a5b51;
+  --color-gray-500: #5c6d63;
+  --color-gray-600: #5c6d63;
+  --color-gray-700: #5c6d63;
+  --color-green-300: #16a34a;
+  --color-green-400: #166534;
+  --color-green-500: #15803d;
+  --color-green-600: #0f5c2d;
+  --color-green-950: #bbf7d0;
+  --color-emerald-300: #065f46;
+  --color-emerald-400: #047857;
+  --color-emerald-500: #0d9488;
+  --color-emerald-600: #0d9488;
+  --color-red-400: #dc2626;
+  --color-red-500: #dc2626;
+  --color-yellow-400: #a16207;
+  --color-yellow-500: #a16207;
+  --wl-line: rgba(10, 26, 18, 0.045);
+  --wl-line-strong: rgba(10, 26, 18, 0.05);
+}
+html[data-theme='light'] .wl-glow { background-image: radial-gradient(closest-side, rgba(34, 197, 94, 0.16), transparent); }
+html[data-theme='light'] .wl-glow-deep { background-image: radial-gradient(closest-side, rgba(34, 197, 94, 0.13), transparent); }
+html[data-theme='light'] .wl-glow-white { background-image: none; }
+html[data-theme='light'] .wl-noise { display: none; }
+/* Ingichka harflar oq fonda xira ko'rinadi */
+html[data-theme='light'] .font-light { font-weight: 400; }
+
+/* Birinchi ekran: chetlari yashil tovlanadi, matn orqasi toza qoladi */
+html[data-theme='light'] .wl-hero-veil {
+  background-image:
+    radial-gradient(ellipse 46% 40% at 50% 47%, var(--color-page) 35%, transparent),
+    radial-gradient(ellipse 45% 55% at 8% 0%, rgba(34, 197, 94, 0.2), transparent),
+    radial-gradient(ellipse 45% 60% at 95% 12%, rgba(20, 184, 166, 0.17), transparent),
+    radial-gradient(ellipse 60% 40% at 50% 100%, rgba(34, 197, 94, 0.14), transparent);
+}
+
+/* Ichki sahifalarning bosh qismi shu tusda boshlanadi */
+.wl-aurora { display: none; }
+html[data-theme='light'] .wl-aurora {
+  display: block;
+  position: absolute;
+  inset: 0 0 auto;
+  height: 640px;
+  pointer-events: none;
+  background-image:
+    radial-gradient(ellipse 45% 70% at 6% 0%, rgba(34, 197, 94, 0.2), transparent),
+    radial-gradient(ellipse 45% 75% at 96% 5%, rgba(20, 184, 166, 0.17), transparent);
+  mask-image: linear-gradient(#000 40%, transparent);
+}
+
+/* Ramazon sahifasi: yashil emas, iliq qog'oz tusida */
+html[data-theme='light'] .wl-ramadan {
+  --color-page: #fcf9f1;
+  --color-black: #fcf9f1;
+  --color-white: #1a1508;
+  --color-gray-300: #453e2c;
+  --color-gray-400: #5a523e;
+  --color-gray-500: #6b624c;
+}
+
+/* Kartalar: oq qog'oz va yumshoq soya */
+html[data-theme='light'] .wl-card {
+  background-color: #fff;
+  box-shadow: 0 1px 2px rgba(10, 26, 18, 0.05), 0 14px 32px -18px rgba(10, 26, 18, 0.2);
+}
+html[data-theme='light'] .wl-card:hover {
+  box-shadow: 0 1px 2px rgba(10, 26, 18, 0.05), 0 24px 44px -20px rgba(21, 128, 61, 0.35);
+}
+/* Asosiy tarif: yorug' sahifadagi yagona to'q karta, ranglari tungi rejimniki */
+html[data-theme='light'] .wl-feature,
+html[data-theme='light'] .wl-feature:hover {
+  --color-black: #06180f;
+  --color-white: #ffffff;
+  --color-gray-200: #e3efe7;
+  --color-gray-300: #d3e2d9;
+  --color-gray-400: #b4c9bc;
+  --color-gray-500: #9db4a6;
+  --color-gray-600: #9db4a6;
+  --color-emerald-300: #6ee7b7;
+  --color-emerald-400: #34d399;
+  --color-green-400: #4ade80;
+  --color-green-500: #22c55e;
+  /* rangi ko'rsatilmagan yozuvlar sahifaning to'q rangini meros olmasin */
+  color: var(--color-white);
+  background-color: #0b2618;
+  background-image: radial-gradient(circle at 85% 0%, rgba(34, 197, 94, 0.32), transparent 55%);
+  box-shadow: 0 30px 60px -24px rgba(6, 40, 22, 0.65);
+}
+/* Bo'limlar bir-biridan ajralib tursin */
+html[data-theme='light'] .wl-band { background-color: #eaf1ec; }
+
+/* Ikki rangli ikonkalar (src/components/icons/duo.tsx) */
+.wl-duo {
+  --wl-duo: #22c55e;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+html[data-theme='light'] .wl-duo { --wl-duo: #16a34a; }
+html .wl-duo.wl-duo-red { --wl-duo: #ef4444; }
+.wl-duo .soft { fill: var(--wl-duo); fill-opacity: 0.22; stroke: none; }
+.wl-duo .accent { stroke: var(--wl-duo); stroke-width: 1.9; }
+.wl-duo .solid { fill: var(--wl-duo); stroke: var(--wl-duo); }
+
+/* Rejim almashganda yangi ko'rinish tugmadan doira bo'lib ochiladi */
+.wl-switching *, .wl-switching *::before, .wl-switching *::after { transition: none !important; }
+.wl-switching::view-transition-old(root) { animation: none; }
+.wl-switching::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation: wl-vt 0.6s var(--wl-ease) both;
+}
+@keyframes wl-vt {
+  from { clip-path: circle(0 at var(--wl-vt-x) var(--wl-vt-y)); }
+  to { clip-path: circle(var(--wl-vt-r) at var(--wl-vt-x) var(--wl-vt-y)); }
 }
 
 html {
@@ -12,8 +157,8 @@ html {
 
 body {
   font-family: var(--font-sans);
-  background-color: #050505;
-  color: #fff;
+  background-color: var(--color-page);
+  color: var(--color-white);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -258,7 +403,7 @@ h1, h2, h3 {
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.04);
+  background: color-mix(in srgb, var(--color-white) 4%, transparent);
 }
 ::-webkit-scrollbar-thumb {
   background-color: rgba(34, 197, 94, 0.35);
@@ -294,7 +439,7 @@ h1, h2, h3 {
 
   /* Blur o'chgach shaffof qolib ketadigan joylarga to'qroq fon beramiz */
   .wl-solid-mobile {
-    background-color: rgba(5, 5, 5, 0.96) !important;
+    background-color: color-mix(in srgb, var(--color-page) 96%, transparent) !important;
   }
 }
 

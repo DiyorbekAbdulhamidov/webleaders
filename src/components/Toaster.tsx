@@ -96,7 +96,7 @@ export default function Toaster() {
       {list.map(item => (
         <div
           key={item.id}
-          className={`animate-fade-in-up pointer-events-auto flex items-center gap-3 w-full sm:w-auto sm:max-w-sm px-4 py-3.5 rounded-2xl bg-[#0a0a0a] border text-sm text-gray-200 shadow-[0_12px_40px_rgba(0,0,0,0.6)] ${styles[item.kind].ring}`}
+          className={`animate-fade-in-up pointer-events-auto flex items-center gap-3 w-full sm:w-auto sm:max-w-sm px-4 py-3.5 rounded-2xl bg-[#0a0a0a] light:bg-raised border text-sm text-gray-200 shadow-[0_12px_40px_rgba(0,0,0,0.6)] ${styles[item.kind].ring}`}
         >
           {styles[item.kind].icon}
           <span className="flex-1 leading-snug">{item.message}</span>

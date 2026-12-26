@@ -26,6 +26,7 @@ export default function ServiceDetail({ text, cases, others }: Props) {
 
   return (
     <article className="relative pt-32 pb-24 bg-black text-white overflow-hidden">
+      <div className="wl-aurora" />
       <div className="wl-glow-faint absolute top-0 left-1/3 w-[600px] h-[500px] max-w-full pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-6 relative z-10">
@@ -65,7 +66,7 @@ export default function ServiceDetail({ text, cases, others }: Props) {
 
           {/* O'ng: narx va buyurtma */}
           <div className="lg:col-span-2">
-            <div className="lg:sticky lg:top-28 rounded-3xl border border-green-500/20 bg-white/[0.02] p-8">
+            <div className="wl-card lg:sticky lg:top-28 rounded-3xl border border-green-500/20 bg-white/[0.02] p-8">
               <dl className="space-y-6 mb-8">
                 {[[l.price, text.price], [l.term, text.term]].map(([label, value]) => (
                   <div key={label} className="border-b border-white/[0.06] pb-6">
@@ -112,7 +113,7 @@ export default function ServiceDetail({ text, cases, others }: Props) {
               <Reveal
                 key={s.slug}
                 delay={i * 0.05}
-                className="rounded-2xl border border-white/[0.06] bg-white/[0.01] hover:bg-white/[0.04] hover:border-green-500/40 transition-colors duration-500"
+                className="wl-card rounded-2xl border border-white/[0.06] bg-white/[0.01] hover:bg-white/[0.04] hover:border-green-500/40 transition-colors duration-500"
               >
                 <Link href={href(`/services/${s.slug}`)} className="group block p-6">
                   <h3 className="flex items-center justify-between gap-4 text-lg font-semibold mb-2 group-hover:text-green-400 transition-colors">

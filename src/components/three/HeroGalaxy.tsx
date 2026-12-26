@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react'
 import * as THREE from 'three'
 import { createRenderer, startRenderLoop } from './createRenderer'
 
-export default function HeroGalaxy() {
+export default function HeroGalaxy({ light = false }: { light?: boolean }) {
   const containerRef = useRef<HTMLDivElement | null>(null)
 
   useEffect(() => {
@@ -24,8 +24,8 @@ export default function HeroGalaxy() {
     const positions = new Float32Array(count * 3)
     const colors = new Float32Array(count * 3)
 
-    const colorInside = new THREE.Color('#22c55e')
-    const colorOutside = new THREE.Color('#011c15')
+    const colorInside = new THREE.Color(light ? '#15803d' : '#22c55e')
+    const colorOutside = new THREE.Color(light ? '#9fd8b4' : '#011c15')
 
     for (let i = 0; i < count; i++) {
       const i3 = i * 3
@@ -54,10 +54,12 @@ export default function HeroGalaxy() {
     geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3))
 
     const material = new THREE.PointsMaterial({
-      size: 0.015,
+      size: light ? 0.018 : 0.015,
       sizeAttenuation: true,
       depthWrite: false,
-      blending: THREE.AdditiveBlending,
+      transparent: light,
+      opacity: light ? 0.75 : 1,
+      blending: light ? THREE.NormalBlending : THREE.AdditiveBlending,
       vertexColors: true
     })
 
@@ -108,7 +110,7 @@ export default function HeroGalaxy() {
       material.dispose()
       renderer.dispose()
     }
-  }, [])
+  }, [light])
 
   return <div ref={containerRef} className="absolute inset-0 z-0" />
 }

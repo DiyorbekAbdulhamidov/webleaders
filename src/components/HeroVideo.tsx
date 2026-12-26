@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { ArrowUpRight, FolderOpen } from 'lucide-react'
 import { useLanguage } from '@/context/LanguageContext'
 import { use3DEnabled } from '@/hooks/use3DEnabled'
+import { useTheme } from '@/hooks/useTheme'
 
 // three.js faqat desktopda, alohida chunk sifatida yuklanadi
 const HeroGalaxy = dynamic(() => import('@/components/three/HeroGalaxy'), { ssr: false })
@@ -12,12 +13,13 @@ const HeroGalaxy = dynamic(() => import('@/components/three/HeroGalaxy'), { ssr:
 export default function HeroVideo() {
   const { t, href } = useLanguage()
   const enable3D = use3DEnabled()
+  const theme = useTheme()
 
   return (
     <section className="relative w-full overflow-hidden bg-black min-h-[100svh] flex flex-col">
       {/* 3D FON (faqat desktop) */}
       {enable3D ? (
-        <HeroGalaxy />
+        <HeroGalaxy key={theme} light={theme === 'light'} />
       ) : (
         /* Mobil uchun yengil gradient fon — blur emas, radial-gradient */
         <div className="absolute inset-0 z-0 pointer-events-none">
@@ -28,8 +30,9 @@ export default function HeroVideo() {
 
       {/* GRADIENT QATLAM */}
       <div className="absolute inset-0 pointer-events-none z-[1]">
-        <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/20 to-black/95" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_10%,black_100%)]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/20 to-black/95 light:hidden" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_10%,black_100%)] light:hidden" />
+        <div className="wl-hero-veil absolute inset-0 hidden light:block" />
       </div>
 
       {/* KONTENT — animatsiya CSS orqali, JS kutmasdan darhol chiqadi */}
@@ -38,7 +41,7 @@ export default function HeroVideo() {
         <div className="w-full max-w-[1200px] mx-auto text-center flex flex-col items-center">
 
           {/* Badge */}
-          <div className="wl-reveal mb-6 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-md">
+          <div className="wl-reveal mb-6 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 light:bg-raised/80 border border-white/10 light:border-green-500/25 backdrop-blur-md">
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500" />
@@ -75,7 +78,7 @@ export default function HeroVideo() {
           <div className="wl-reveal wl-delay-3 flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
             <Link
               href={href('/contact')}
-              className="group w-full sm:w-auto h-14 px-9 rounded-full bg-green-500 text-black font-bold text-sm tracking-wide shadow-[0_4px_30px_rgba(34,197,94,0.35)] hover:bg-green-400 hover:scale-[1.03] active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-2"
+              className="group w-full sm:w-auto h-14 px-9 rounded-full bg-green-500 text-black font-bold text-sm tracking-wide shadow-[0_4px_30px_rgba(34,197,94,0.35)] light:shadow-[0_10px_28px_-8px_rgba(21,128,61,0.55)] hover:bg-green-400 hover:scale-[1.03] active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-2"
             >
               {t.hero.btnPrimary}
               <ArrowUpRight size={18} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -83,7 +86,7 @@ export default function HeroVideo() {
 
             <Link
               href={href('/portfolio')}
-              className="w-full sm:w-auto h-14 px-9 rounded-full bg-transparent text-white font-medium text-sm tracking-wide border border-white/15 hover:bg-white/5 hover:border-white/30 transition-all duration-300 flex items-center justify-center gap-2"
+              className="w-full sm:w-auto h-14 px-9 rounded-full bg-transparent light:bg-raised/70 text-white font-medium text-sm tracking-wide border border-white/15 hover:bg-white/5 hover:border-white/30 transition-all duration-300 flex items-center justify-center gap-2"
             >
               <FolderOpen size={17} className="text-green-400" />
               {t.hero.btnSecondary}
@@ -93,7 +96,7 @@ export default function HeroVideo() {
       </div>
 
       {/* STATISTIKA BAND */}
-      <div className="wl-reveal wl-delay-4 relative z-10 w-full border-t border-white/[0.06] bg-black/40 backdrop-blur-md">
+      <div className="wl-reveal wl-delay-4 relative z-10 w-full border-t border-white/[0.06] bg-black/40 light:bg-raised/70 backdrop-blur-md">
         <div className="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 divide-x divide-white/[0.05]">
           {t.hero.stats.map((stat, i) => (
             <div key={i} className="flex flex-col items-center justify-center py-6 px-4">

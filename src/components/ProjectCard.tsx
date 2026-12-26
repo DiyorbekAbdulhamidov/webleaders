@@ -24,7 +24,7 @@ export default function ProjectCard({ project, index = 0 }: { project: Project; 
     <Reveal
       delay={(index % 6) * 0.05}
       onMouseMove={handleMouseMove}
-      className="group relative bg-white/[0.01] rounded-2xl border border-white/[0.08] overflow-hidden transition-all duration-500 hover:border-green-500/30 hover:-translate-y-1.5 hover:shadow-[0_20px_40px_-20px_rgba(34,197,94,0.15)]"
+      className="wl-card group relative bg-white/[0.01] rounded-2xl border border-white/[0.08] overflow-hidden transition-all duration-500 hover:border-green-500/30 hover:-translate-y-1.5 hover:shadow-[0_20px_40px_-20px_rgba(34,197,94,0.15)]"
     >
       {/* Spotlight hover effekti */}
       <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-30 bg-[radial-gradient(400px_circle_at_var(--mouse-x)_var(--mouse-y),rgba(34,197,94,0.06),transparent_80%)]" />
@@ -42,10 +42,10 @@ export default function ProjectCard({ project, index = 0 }: { project: Project; 
           ) : (
             <div className="flex items-center justify-center h-full text-gray-700 text-xs font-mono">NO_PREVIEW</div>
           )}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#090909] via-transparent to-transparent opacity-80" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#090909] via-transparent to-transparent opacity-80 light:hidden" />
 
           {/* Kategoriya belgisi */}
-          <div className="absolute top-4 left-4 px-2.5 py-1 bg-black/70 backdrop-blur-md rounded-md border border-white/[0.08]">
+          <div className="absolute top-4 left-4 px-2.5 py-1 bg-black/70 light:bg-raised/90 backdrop-blur-md rounded-md border border-white/[0.08]">
             <span className="text-[10px] font-semibold text-green-400 uppercase tracking-widest">
               {project.category[language].split(' ')[0]}
             </span>
@@ -53,7 +53,7 @@ export default function ProjectCard({ project, index = 0 }: { project: Project; 
 
           {/* Jonli sayt belgisi */}
           {project.url && (
-            <div className="absolute top-4 right-4 px-2.5 py-1 bg-green-500/90 backdrop-blur-md rounded-md flex items-center gap-1.5">
+            <div className="absolute top-4 right-4 px-2.5 py-1 bg-green-500/90 light:bg-green-500 backdrop-blur-md rounded-md flex items-center gap-1.5">
               <span className="relative flex h-1.5 w-1.5">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-black opacity-60" />
                 <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-black" />
@@ -95,7 +95,7 @@ export default function ProjectCard({ project, index = 0 }: { project: Project; 
           href={project.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="absolute bottom-6 right-6 z-40 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-[10px] font-bold text-gray-300 uppercase tracking-wider opacity-0 group-hover:opacity-100 hover:bg-green-500 hover:text-black hover:border-green-500 transition-all duration-300"
+          className="absolute bottom-6 right-6 z-40 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.04] light:bg-raised border border-white/10 text-[10px] font-bold text-gray-300 uppercase tracking-wider opacity-0 group-hover:opacity-100 hover:bg-green-500 hover:text-black hover:border-green-500 transition-all duration-300"
           onClick={(e) => e.stopPropagation()}
         >
           <Globe size={11} />

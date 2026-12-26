@@ -34,7 +34,7 @@ export default function FAQSection({ items }: { items?: { q: string; a: string }
               <Reveal
                 key={i}
                 delay={i * 0.05}
-                className={`rounded-2xl border transition-colors duration-300 overflow-hidden ${isOpen
+                className={`wl-card rounded-2xl border transition-colors duration-300 overflow-hidden ${isOpen
                   ? 'bg-white/[0.03] border-green-500/25'
                   : 'bg-white/[0.01] border-white/[0.06] hover:border-white/[0.12]'
                   }`}

@@ -10,7 +10,7 @@ export default function PortfolioPreview({ projects }: { projects: Project[] }) 
   const { t, href } = useLanguage()
 
   return (
-    <section id="projects" className="relative py-24 bg-black text-white overflow-hidden">
+    <section id="projects" className="wl-band relative py-24 bg-black text-white overflow-hidden">
       <div className="wl-glow-faint absolute top-0 left-1/4 w-[500px] h-[500px] max-w-full pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-6 relative z-10">

@@ -5,12 +5,13 @@ import * as THREE from 'three'
 import { createRenderer, startRenderLoop } from './createRenderer'
 
 interface EngineProps {
+  light?: boolean
   hoveredIndex: number | null
   globalMouse: { x: number; y: number }
 }
 
 // --- 🌌 THREE.JS 3D CYBERNETIC QUANTUM CORE ENGINE ---
-export default function QuantumCore({ hoveredIndex, globalMouse }: EngineProps) {
+export default function QuantumCore({ hoveredIndex, globalMouse, light = false }: EngineProps) {
   const containerRef = useRef<HTMLDivElement | null>(null)
   const stateRef = useRef({ hoveredIndex, globalMouse })
 
@@ -44,7 +45,7 @@ export default function QuantumCore({ hoveredIndex, globalMouse }: EngineProps) 
     // Core 1: Popular Plan (Complex Glowing Icosahedron Matrix)
     const core1 = new THREE.Group()
     const geom1 = new THREE.IcosahedronGeometry(1.2, 1)
-    const mat1 = new THREE.MeshBasicMaterial({ color: 0x22c55e, wireframe: true, transparent: true, opacity: 0.35 })
+    const mat1 = new THREE.MeshBasicMaterial({ color: light ? 0x15803d : 0x22c55e, wireframe: true, transparent: true, opacity: 0.35 })
     core1.add(new THREE.Mesh(geom1, mat1))
 
     // Core 2: Premium Plan (Hyper-Dimensional Torus Knot)
@@ -69,7 +70,7 @@ export default function QuantumCore({ hoveredIndex, globalMouse }: EngineProps) 
       partPositions[i] = (Math.random() - 0.5) * 15
     }
     partGeom.setAttribute('position', new THREE.BufferAttribute(partPositions, 3))
-    const partMat = new THREE.PointsMaterial({ size: 0.03, color: 0x22c55e, transparent: true, opacity: 0.2 })
+    const partMat = new THREE.PointsMaterial({ size: 0.03, color: light ? 0x15803d : 0x22c55e, transparent: true, opacity: 0.2 })
     const starField = new THREE.Points(partGeom, partMat)
     scene.add(starField)
 
@@ -103,7 +104,7 @@ export default function QuantumCore({ hoveredIndex, globalMouse }: EngineProps) 
             targetZ = 2.5
             targetOpacity = 0.85
             rotationSpeed = 2.5 // Aylanish daxshatli darajada tezlashadi
-            material.color.setHex(0x22c55e) // Rangi och neon yashilga o'tadi
+            material.color.setHex(light ? 0x15803d : 0x22c55e) // Rangi och neon yashilga o'tadi
           } else {
             // Tanlanmagan yadrolar orqa planga qochib, g'oyib bo'lish darajasiga keladi
             targetZ = -4
@@ -112,7 +113,7 @@ export default function QuantumCore({ hoveredIndex, globalMouse }: EngineProps) 
         } else {
           // Sichqoncha chiqib ketganda ranglarni qaytarish
           if (idx === 0) material.color.setHex(0x16a34a)
-          if (idx === 1) material.color.setHex(0x22c55e)
+          if (idx === 1) material.color.setHex(light ? 0x15803d : 0x22c55e)
           if (idx === 2) material.color.setHex(0x059669)
         }
 
@@ -161,7 +162,7 @@ export default function QuantumCore({ hoveredIndex, globalMouse }: EngineProps) 
       partMat.dispose()
       renderer.dispose()
     }
-  }, [])
+  }, [light])
 
   return <div ref={containerRef} className="absolute inset-0 z-0 pointer-events-none opacity-70" />
 }

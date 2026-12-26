@@ -3,26 +3,21 @@
 import React, { useRef, useState } from 'react'
 import dynamic from 'next/dynamic'
 import Reveal from '@/components/Reveal'
-import { ShieldCheck, Smartphone, Users, Rocket, Timer, Handshake, Star, CheckCircle2, type LucideIcon } from 'lucide-react'
+import { Star } from 'lucide-react'
+import { CareIcon, ContractIcon, DevicesIcon, GrowthIcon, SpeedIcon, TeamIcon, type DuoIcon } from '@/components/icons/duo'
 import { useLanguage } from '@/context/LanguageContext'
 import { use3DEnabled } from '@/hooks/use3DEnabled'
+import { useTheme } from '@/hooks/useTheme'
 
 // three.js faqat desktopda, alohida chunk sifatida yuklanadi
 const GravityFabric = dynamic(() => import('@/components/three/GravityFabric'), { ssr: false })
 
-const icons = [
-  ShieldCheck,
-  Smartphone,
-  Users,
-  Rocket,
-  Timer,
-  Handshake
-]
+const icons = [TeamIcon, DevicesIcon, GrowthIcon, SpeedIcon, ContractIcon, CareIcon]
 
 interface GlassCardProps {
   item: { title: string; desc: string }
   index: number
-  Icon: LucideIcon
+  Icon: DuoIcon
   onCardHover: (active: boolean) => void
 }
 
@@ -73,15 +68,15 @@ const GlassCard = ({ item, index, Icon, onCardHover }: GlassCardProps) => {
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
         onMouseEnter={() => onCardHover(true)}
-        className="wl-tilt-inner relative h-full bg-white/[0.02] backdrop-blur-2xl border border-white/[0.06] rounded-[2rem] p-8 flex flex-col justify-between overflow-hidden hover:bg-white/[0.05] hover:border-green-500/30 shadow-[0_12px_40px_0_rgba(0,0,0,0.5)]"
+        className="wl-card wl-tilt-inner relative h-full bg-white/[0.02] backdrop-blur-2xl border border-white/[0.06] rounded-[2rem] p-8 flex flex-col justify-between overflow-hidden hover:bg-white/[0.05] hover:border-green-500/30 shadow-[0_12px_40px_0_rgba(0,0,0,0.5)]"
       >
         <div className="wl-noise absolute inset-0 opacity-[0.02] pointer-events-none mix-blend-overlay" />
         <div className="wl-glow absolute -top-20 -right-20 w-40 h-40 pointer-events-none" />
 
         <div className="relative z-10 flex flex-col h-full">
           <div className="flex items-start justify-between mb-8">
-            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-white/5 to-transparent border border-white/[0.08] flex items-center justify-center text-gray-400 group-hover:scale-110 group-hover:border-green-500/40 group-hover:text-green-400 transition-all duration-500 shadow-inner">
-              <Icon size={26} strokeWidth={1.5} />
+            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-white/5 light:from-green-500/15 to-transparent border border-white/[0.08] light:border-green-500/15 flex items-center justify-center text-gray-200 group-hover:scale-110 group-hover:border-green-500/40 transition-all duration-500 shadow-inner light:shadow-none">
+              <Icon className="w-8 h-8" />
             </div>
             <div className="w-1.5 h-1.5 rounded-full bg-white/10 group-hover:bg-green-500 group-hover:scale-125 transition-all duration-500 shadow-[0_0_12px_rgba(34,197,94,0.6)]" />
           </div>
@@ -107,6 +102,7 @@ export default function WhyChooseUs() {
   const sectionRef = useRef<HTMLElement>(null)
   const [mousePos, setMousePos] = useState({ x: 0, y: 0, active: false })
   const enable3D = use3DEnabled()
+  const theme = useTheme()
 
   // 3D fon faqat desktopda ishlaydi — mobilda sichqoncha kuzatuvchisini
   // umuman ulamaymiz (ortiqcha React render bo'lmasin)
@@ -131,7 +127,7 @@ export default function WhyChooseUs() {
     >
 
       {/* 🔮 THREE.JS ACTIVE QUANTUM FABRIC (faqat desktop) */}
-      {enable3D && <GravityFabric mousePos={mousePos} />}
+      {enable3D && <GravityFabric key={theme} light={theme === 'light'} mousePos={mousePos} />}
 
       {/* Atmospheric Vignette Overlay */}
       <div className="absolute inset-0 bg-gradient-to-b from-black via-transparent to-black pointer-events-none z-[1]" />
@@ -142,7 +138,7 @@ export default function WhyChooseUs() {
         {/* HEADER */}
         <div className="flex flex-col lg:flex-row items-start lg:items-end justify-between mb-24 gap-8 border-b border-white/[0.05] pb-12">
           <div className="max-w-2xl">
-            <Reveal variant="left" className="flex items-center gap-3 text-green-500 mb-6">
+            <Reveal variant="left" className="flex items-center gap-3 text-green-500 light:text-green-400 mb-6">
               <div className="px-3 py-1 rounded-full bg-green-950/40 border border-green-500/20 backdrop-blur-md flex items-center gap-2">
                 <Star size={12} fill="currentColor" />
                 <span className="text-[9px] font-bold uppercase tracking-[0.25em]">{t.whyUs.badge}</span>
@@ -169,9 +165,6 @@ export default function WhyChooseUs() {
             <p className="text-gray-400 text-sm md:text-base leading-relaxed font-light">
               {t.whyUs.desc}
             </p>
-            <div className="flex items-center gap-2 text-green-400 text-xs font-bold uppercase tracking-widest font-mono">
-              <CheckCircle2 size={14} /> {'// CRITICAL_SUCCESS_RATE_100%'}
-            </div>
           </Reveal>
         </div>
 
@@ -182,7 +175,7 @@ export default function WhyChooseUs() {
               key={idx}
               item={item}
               index={idx}
-              Icon={icons[idx] || ShieldCheck}
+              Icon={icons[idx] || CareIcon}
               onCardHover={(active) => setMousePos(prev => ({ ...prev, active }))}
             />
           ))}

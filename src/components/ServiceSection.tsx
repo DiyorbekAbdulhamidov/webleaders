@@ -4,29 +4,16 @@ import { useState } from 'react'
 import Link from 'next/link'
 import dynamic from 'next/dynamic'
 import Reveal from '@/components/Reveal'
-import {
-  MonitorSmartphone,
-  Smartphone,
-  LayoutDashboard,
-  SearchCheck,
-  ShoppingCart,
-  LifeBuoy,
-  ArrowUpRight
-} from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
+import { MobileIcon, SearchIcon, ShopIcon, SupportIcon, SystemIcon, WebIcon } from '@/components/icons/duo'
 import { useLanguage } from '@/context/LanguageContext'
 import { use3DEnabled } from '@/hooks/use3DEnabled'
+import { useTheme } from '@/hooks/useTheme'
 
 // three.js faqat desktopda, alohida chunk sifatida yuklanadi
 const ServicesCanvas = dynamic(() => import('@/components/three/ServicesCanvas'), { ssr: false })
 
-const icons = [
-  MonitorSmartphone,
-  Smartphone,
-  LayoutDashboard,
-  SearchCheck,
-  ShoppingCart,
-  LifeBuoy
-]
+const icons = [WebIcon, MobileIcon, SystemIcon, SearchIcon, ShopIcon, SupportIcon]
 
 /** Kartalar tartibida (i18n: services.list) */
 const slugs = ['sayt-yaratish', 'mobil-ilova', 'crm-erp', 'seo', 'internet-dokon', 'texnik-yordam']
@@ -36,12 +23,14 @@ export default function ServicesSection({ asPage = false }: { asPage?: boolean }
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
   const HeadingTag = asPage ? 'h1' : 'h2'
   const enable3D = use3DEnabled()
+  const theme = useTheme()
 
   return (
     <section id="services" className={`relative ${asPage ? 'pt-36 pb-24' : 'py-24'} bg-black text-white overflow-hidden`}>
+      {asPage && <div className="wl-aurora" />}
 
       {/* 🌀 THE HIGH-END INTERACTIVE 3D ENGINE (faqat desktop) */}
-      {enable3D && <ServicesCanvas hoveredIndex={hoveredIndex} />}
+      {enable3D && <ServicesCanvas key={theme} light={theme === 'light'} hoveredIndex={hoveredIndex} />}
 
       {/* Cyber overlay elements */}
       <div className="wl-noise absolute inset-0 opacity-5 pointer-events-none z-[1]" />
@@ -79,15 +68,15 @@ export default function ServicesSection({ asPage = false }: { asPage?: boolean }
                 delay={index * 0.08}
                 onMouseEnter={() => setHoveredIndex(index)}
                 onMouseLeave={() => setHoveredIndex(null)}
-                className="group relative bg-white/[0.01] hover:bg-white/[0.04] backdrop-blur-md border border-white/[0.06] hover:border-green-500/40 rounded-3xl p-8 transition-colors duration-500 overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.5)]"
+                className="wl-card group relative bg-white/[0.01] hover:bg-white/[0.04] backdrop-blur-md border border-white/[0.06] hover:border-green-500/40 rounded-3xl p-8 transition-colors duration-500 overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.5)]"
               >
                 {/* Micro Glow Effect inside the card */}
                 <div className="absolute inset-0 bg-gradient-to-br from-green-500/0 via-transparent to-transparent group-hover:from-green-500/[0.08] transition-all duration-700 pointer-events-none" />
 
                 {/* Header: Icon & Arrow */}
                 <div className="flex justify-between items-start mb-8 relative z-10" style={{ transform: 'translateZ(20px)' }}>
-                  <div className="w-14 h-14 bg-white/5 border border-white/10 rounded-2xl flex items-center justify-center text-gray-400 group-hover:bg-green-500 group-hover:text-black group-hover:border-green-500 transition-all duration-500 shadow-[0_0_20px_rgba(255,255,255,0.02)] group-hover:shadow-[0_0_25px_rgba(34,197,94,0.4)]">
-                    <Icon strokeWidth={1.2} className="w-7 h-7 transition-transform duration-500 group-hover:scale-110" />
+                  <div className="w-14 h-14 bg-white/5 light:bg-green-500/10 border border-white/10 light:border-green-500/15 rounded-2xl flex items-center justify-center text-gray-200 group-hover:border-green-500/50 group-hover:bg-green-500/10 transition-all duration-500">
+                    <Icon className="w-8 h-8 transition-transform duration-500 group-hover:scale-110" />
                   </div>
 
                   <div className="w-10 h-10 rounded-full border border-white/5 bg-white/[0.02] flex items-center justify-center text-white/20 group-hover:text-white group-hover:border-white/20 group-hover:bg-white/5 transition-all duration-300 cursor-pointer">

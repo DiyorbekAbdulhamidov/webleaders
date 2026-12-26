@@ -5,7 +5,7 @@ import * as THREE from 'three'
 import { createRenderer, startRenderLoop } from './createRenderer'
 
 // --- 🌌 THREE.JS GRAVITY WELL CYBER-FABRIC ENGINE ---
-export default function GravityFabric({ mousePos }: { mousePos: { x: number; y: number; active: boolean } }) {
+export default function GravityFabric({ mousePos, light = false }: { mousePos: { x: number; y: number; active: boolean }; light?: boolean }) {
   const containerRef = useRef<HTMLDivElement | null>(null)
   const mouseRef = useRef(mousePos)
 
@@ -73,10 +73,10 @@ export default function GravityFabric({ mousePos }: { mousePos: { x: number; y: 
 
     // To'r materiali (Neon Yashil va nozik kiber uslub)
     const material = new THREE.LineBasicMaterial({
-      color: 0x22c55e,
+      color: light ? 0x15803d : 0x22c55e,
       transparent: true,
       opacity: 0.15,
-      blending: THREE.AdditiveBlending
+      blending: light ? THREE.NormalBlending : THREE.AdditiveBlending
     })
 
     const gridLines = new THREE.LineSegments(geometry, material)
@@ -168,7 +168,7 @@ export default function GravityFabric({ mousePos }: { mousePos: { x: number; y: 
       material.dispose()
       renderer.dispose()
     }
-  }, [])
+  }, [light])
 
   return <div ref={containerRef} className="absolute inset-0 z-0 pointer-events-none opacity-80" />
 }

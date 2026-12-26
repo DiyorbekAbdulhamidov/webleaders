@@ -8,6 +8,7 @@ import { href as langHref, stripLang } from '@/i18n/paths'
 import type { Lang } from '@/i18n'
 import { usePathname } from 'next/navigation'
 import { ArrowUpRight, Phone } from 'lucide-react'
+import ThemeToggle from '@/components/ThemeToggle'
 
 const langOptions: { lang: Lang; code: string; label: string }[] = [
   { lang: 'uz', code: 'UZ', label: "O'zbekcha" },
@@ -80,7 +81,7 @@ export default function Header() {
       {/* Animatsiya CSS orqali — header JS kelmasidan ko'rinadi */}
       <header
         className={`wl-reveal-down fixed top-0 left-0 right-0 z-[100] transition-all duration-500 ${scrolled || isOpen
-          ? 'wl-solid-mobile bg-[#050505]/70 backdrop-blur-xl border-b border-white/[0.05] py-3'
+          ? 'wl-solid-mobile bg-page/70 backdrop-blur-xl border-b border-white/[0.05] py-3'
           : 'bg-transparent border-b border-transparent py-5'
           }`}
       >
@@ -90,15 +91,25 @@ export default function Header() {
           <Link href={href('/')} className="relative z-[101] flex items-center" aria-label="Webleaders — Bosh sahifa">
             <div className="relative w-[150px] h-[38px] flex items-center">
               {!imageError ? (
-                <Image
-                  src="/logo.png"
-                  alt="Webleaders logo"
-                  width={150}
-                  height={32}
-                  className="object-contain transition-opacity duration-300 hover:opacity-80"
-                  priority
-                  onError={() => setImageError(true)}
-                />
+                <>
+                  <Image
+                    src="/logo.png"
+                    alt="Webleaders logo"
+                    width={150}
+                    height={32}
+                    className="object-contain transition-opacity duration-300 hover:opacity-80 light:hidden"
+                    priority
+                    onError={() => setImageError(true)}
+                  />
+                  <Image
+                    src="/logo-light.png"
+                    alt="Webleaders logo"
+                    width={150}
+                    height={32}
+                    className="hidden object-contain transition-opacity duration-300 hover:opacity-80 light:block"
+                    priority
+                  />
+                </>
               ) : (
                 <span className="text-lg font-bold uppercase tracking-[0.25em] text-white">
                   WEB<span className="text-green-500">LEADERS</span>
@@ -108,13 +119,13 @@ export default function Header() {
           </Link>
 
           {/* DESKTOP NAV */}
-          <nav className="hidden lg:flex items-center gap-10" aria-label="Asosiy navigatsiya">
-            <div className="flex items-center gap-8">
+          <nav className="hidden lg:flex items-center gap-5 xl:gap-10 whitespace-nowrap" aria-label="Asosiy navigatsiya">
+            <div className="flex items-center gap-4 xl:gap-8">
               {navLinks.map((link) => (
                 <Link
                   key={link.href}
                   href={href(link.href)}
-                  className={`relative text-[11px] font-semibold tracking-[0.2em] uppercase transition-colors duration-300 py-1 group ${isActive(link.href) ? 'text-white' : 'text-gray-400 hover:text-white'
+                  className={`relative text-[11px] font-semibold tracking-[0.1em] xl:tracking-[0.2em] uppercase transition-colors duration-300 py-1 group ${isActive(link.href) ? 'text-white' : 'text-gray-400 hover:text-white'
                     }`}
                 >
                   {link.label}
@@ -141,7 +152,7 @@ export default function Header() {
               <div
                 data-open={isLangMenuOpen}
                 onMouseLeave={() => setIsLangMenuOpen(false)}
-                className="wl-pop absolute top-full right-0 mt-4 w-32 bg-[#09090b] border border-white/[0.08] rounded-xl shadow-2xl p-1 z-50 overflow-hidden"
+                className="wl-pop absolute top-full right-0 mt-4 w-32 bg-[#09090b] light:bg-raised border border-white/[0.08] rounded-xl shadow-2xl p-1 z-50 overflow-hidden"
               >
                 {langOptions.map((langOpt) => (
                   <Link
@@ -161,10 +172,12 @@ export default function Header() {
               </div>
             </div>
 
+            <ThemeToggle className="xl:-mx-3" />
+
             {/* CTA */}
             <Link
               href={href('/contact')}
-              className="group px-6 py-2.5 bg-green-500 text-black text-[10px] font-bold tracking-[0.2em] uppercase rounded-full hover:bg-green-400 hover:shadow-[0_0_25px_rgba(34,197,94,0.4)] transition-all duration-300 flex items-center gap-1.5"
+              className="group px-5 xl:px-6 py-2.5 bg-green-500 text-black text-[10px] font-bold tracking-[0.2em] uppercase rounded-full hover:bg-green-400 hover:shadow-[0_0_25px_rgba(34,197,94,0.4)] transition-all duration-300 flex items-center gap-1.5"
             >
               {t.nav.btn}
               <ArrowUpRight size={13} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -172,25 +185,28 @@ export default function Header() {
           </nav>
 
           {/* HAMBURGER */}
-          <button
-            onClick={() => setIsOpen(!isOpen)}
-            className="lg:hidden relative z-[101] flex flex-col justify-center items-center w-8 h-8 gap-[6px] cursor-pointer"
-            aria-label={isOpen ? 'Menyuni yopish' : 'Menyuni ochish'}
-            aria-expanded={isOpen}
-          >
-            <span className={`w-6 h-[2px] bg-white rounded-full transition-all duration-300 ${isOpen ? 'rotate-45 translate-y-[4px]' : ''}`} />
-            <span className={`w-6 h-[2px] bg-white rounded-full transition-all duration-300 ${isOpen ? '-rotate-45 -translate-y-[4px]' : ''}`} />
-          </button>
+          <div className="lg:hidden relative z-[101] flex items-center gap-3">
+            <ThemeToggle />
+            <button
+              onClick={() => setIsOpen(!isOpen)}
+              className="flex flex-col justify-center items-center w-8 h-8 gap-[6px] cursor-pointer"
+              aria-label={isOpen ? 'Menyuni yopish' : 'Menyuni ochish'}
+              aria-expanded={isOpen}
+            >
+              <span className={`w-6 h-[2px] bg-white rounded-full transition-all duration-300 ${isOpen ? 'rotate-45 translate-y-[4px]' : ''}`} />
+              <span className={`w-6 h-[2px] bg-white rounded-full transition-all duration-300 ${isOpen ? '-rotate-45 -translate-y-[4px]' : ''}`} />
+            </button>
+          </div>
         </div>
       </header>
 
       {/* MOBILE FULLSCREEN MENU — CSS transform bilan, JS animatsiyasiz */}
       <div
         data-open={isOpen}
-        className="wl-sheet fixed inset-0 z-[99] bg-[#060607] px-7 pt-28 pb-10 lg:hidden flex flex-col justify-between overflow-y-auto"
+        className="wl-sheet fixed inset-0 z-[99] bg-[#060607] light:bg-page px-7 pt-28 pb-10 lg:hidden flex flex-col justify-between overflow-y-auto"
       >
         {/* Nozik gradient fon */}
-        <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
           <div className="wl-glow-soft absolute -top-32 -right-32 w-[400px] h-[400px] rounded-full" />
           <div className="wl-glow-deep absolute bottom-0 left-0 w-[300px] h-[300px] rounded-full" />
         </div>

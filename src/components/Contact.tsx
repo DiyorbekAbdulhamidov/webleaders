@@ -137,7 +137,7 @@ export default function Contact({ asPage = false }: { asPage?: boolean }) {
   }
 
   return (
-    <section id="contact" className={`relative bg-black text-white ${asPage ? 'pt-36 pb-24' : 'py-24'} overflow-hidden`}>
+    <section id="contact" className={`wl-band relative bg-black text-white ${asPage ? 'pt-36 pb-24' : 'py-24'} overflow-hidden`}>
       <div className="wl-glow-deep absolute top-0 right-0 w-[600px] h-[600px] max-w-full pointer-events-none" />
       <div className="wl-glow-white absolute bottom-0 left-0 w-[400px] h-[400px] max-w-full pointer-events-none" />
 
@@ -166,8 +166,8 @@ export default function Contact({ asPage = false }: { asPage?: boolean }) {
                 { icon: Mail, label: t.contactSection.infoEmail, value: 'info@webleaders.uz', href: 'mailto:info@webleaders.uz' }
               ].map((item, index) => (
                 <div key={index} className="flex items-start gap-5 group cursor-pointer">
-                  <div className="w-14 h-14 bg-white/5 rounded-2xl flex items-center justify-center text-green-400 group-hover:bg-green-500 group-hover:text-black transition-all duration-300 border border-white/10">
-                    <item.icon size={24} />
+                  <div className="w-14 h-14 bg-white/5 rounded-2xl flex items-center justify-center text-green-400 light:bg-raised group-hover:bg-green-500 light:group-hover:bg-green-500 group-hover:text-black transition-all duration-300 border border-white/10">
+                    <item.icon size={24} strokeWidth={1.7} className="fill-green-500/20" />
                   </div>
                   <div>
                     <h4 className="text-gray-400 text-sm mb-1 uppercase tracking-wider">{item.label}</h4>
@@ -189,7 +189,7 @@ export default function Contact({ asPage = false }: { asPage?: boolean }) {
           <Reveal variant="right" delay={0.2} className="relative">
             <div className="absolute inset-0 bg-gradient-to-r from-green-500/20 to-blue-500/20 blur-3xl opacity-30 -z-10" />
 
-            <form onSubmit={handleSubmit} className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-8 md:p-10 shadow-2xl">
+            <form onSubmit={handleSubmit} className="wl-card bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-8 md:p-10 shadow-2xl">
               <h3 className="text-2xl font-bold mb-8">{t.contactSection.formTitle}</h3>
 
               <div className="space-y-6">
@@ -206,7 +206,7 @@ export default function Contact({ asPage = false }: { asPage?: boolean }) {
                       onFocus={() => setFocused('name')}
                       onBlur={() => setFocused(null)}
                       autoComplete="name"
-                      className={`w-full bg-[#0a0a0a] border rounded-xl px-5 py-4 text-white placeholder-gray-600 focus:outline-none transition-all duration-300 ${focused === 'name' ? 'border-green-500 shadow-[0_0_20px_rgba(34,197,94,0.1)]' : 'border-white/10 hover:border-white/20'}`}
+                      className={`w-full bg-[#0a0a0a] light:bg-page border rounded-xl px-5 py-4 text-white placeholder-gray-600 focus:outline-none transition-all duration-300 ${focused === 'name' ? 'border-green-500 shadow-[0_0_20px_rgba(34,197,94,0.1)]' : 'border-white/10 hover:border-white/20'}`}
                     />
                   </div>
                 </div>
@@ -226,7 +226,7 @@ export default function Contact({ asPage = false }: { asPage?: boolean }) {
                       autoComplete="tel"
                       maxLength={PHONE_MAX_LENGTH}
                       placeholder="+998 90 123-45-67"
-                      className={`w-full bg-[#0a0a0a] border rounded-xl px-5 py-4 text-white placeholder-gray-600 focus:outline-none transition-all duration-300 ${focused === 'phone' ? 'border-green-500 shadow-[0_0_20px_rgba(34,197,94,0.1)]' : 'border-white/10 hover:border-white/20'}`}
+                      className={`w-full bg-[#0a0a0a] light:bg-page border rounded-xl px-5 py-4 text-white placeholder-gray-600 focus:outline-none transition-all duration-300 ${focused === 'phone' ? 'border-green-500 shadow-[0_0_20px_rgba(34,197,94,0.1)]' : 'border-white/10 hover:border-white/20'}`}
                     />
                   </div>
                 </div>
@@ -250,7 +250,7 @@ export default function Contact({ asPage = false }: { asPage?: boolean }) {
                       onChange={handleChange}
                       onFocus={() => setFocused('message')}
                       onBlur={() => setFocused(null)}
-                      className={`w-full bg-[#0a0a0a] border rounded-xl px-5 py-4 text-white placeholder-gray-600 focus:outline-none transition-all duration-300 resize-none ${focused === 'message' ? 'border-green-500 shadow-[0_0_20px_rgba(34,197,94,0.1)]' :
+                      className={`w-full bg-[#0a0a0a] light:bg-page border rounded-xl px-5 py-4 text-white placeholder-gray-600 focus:outline-none transition-all duration-300 resize-none ${focused === 'message' ? 'border-green-500 shadow-[0_0_20px_rgba(34,197,94,0.1)]' :
                         form.message.length >= MESSAGE_LIMIT ? 'border-red-500/50' : 'border-white/10 hover:border-white/20'
                         }`}
                     />

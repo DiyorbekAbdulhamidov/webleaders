@@ -10,7 +10,8 @@ export const uz = {
     portfolio: 'Portfolio',
     pricing: 'Narxlar',
     contact: 'Aloqa',
-    btn: 'Buyurtma berish'
+    btn: 'Buyurtma berish',
+    theme: 'Yorug‘ yoki tungi rejim'
   },
   hero: {
     badge: 'Webleaders — Raqamli Transformatsiya Bo‘yicha Strategik Hamkor',
